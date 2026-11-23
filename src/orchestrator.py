@@ -124,11 +124,13 @@ def _run_sequential_fallback(state: SpeechAnalysisState, verbose: bool,
 
 def analyze_video_pipeline(video_path: str, config: Dict, output_dir: str = "results",
                            speaker: str | None = None, verbose: bool = True,
-                           architecture: str = "pipeline") -> SpeechAnalysisState:
+                           architecture: str = "pipeline",
+                           speech_year: int | None = None) -> SpeechAnalysisState:
     """Main execution portal for analyzing speech documents and video assets."""
     if architecture not in SUPPORTED_ARCHITECTURES:
         raise ValueError(f"Arquitectura no soportada: {architecture}. Use una de {SUPPORTED_ARCHITECTURES}.")
     working_dir = Path(output_dir) / Path(video_path).stem
+    configured_year = (config.get("audit") or {}).get("speech_year") if isinstance(config, dict) else None
     
     # Inicialización del diccionario con la clave exacta 'video' requerida por ingestion_agent.py
     state: SpeechAnalysisState = {
@@ -137,6 +139,7 @@ def analyze_video_pipeline(video_path: str, config: Dict, output_dir: str = "res
         "working_dir": str(working_dir),
         "config": config,
         "architecture": architecture,
+        "speech_year": speech_year if speech_year is not None else configured_year,
         "logs": [],
         "errors": [],
     }

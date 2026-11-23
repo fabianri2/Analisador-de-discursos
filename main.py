@@ -49,6 +49,7 @@ def cmd_analyze(args: argparse.Namespace):
             speaker=args.speaker, 
             verbose=not args.silent,
             architecture=getattr(args, "arquitectura", "pipeline"),
+            speech_year=getattr(args, "periodo", None),
         )
         
         verdict = state_result.get("verdict", {})
@@ -117,6 +118,12 @@ def main(argv: list[str] | None = None) -> int:
     analyze_parser.add_argument("--speaker")
     analyze_parser.add_argument("--output", default="results")
     analyze_parser.add_argument("--silent", action="store_true")
+    analyze_parser.add_argument(
+        "--periodo",
+        type=int,
+        default=None,
+        help="Año del discurso (N) para anclar la evidencia RAG al benchmark formulado en N ± 1",
+    )
     analyze_parser.add_argument(
         "--arquitectura",
         choices=["pipeline", "plan-and-execute", "supervisor"],

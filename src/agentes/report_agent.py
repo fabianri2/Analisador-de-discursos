@@ -576,6 +576,7 @@ def report_generator_agent(state: Any) -> dict:
         "duration_seconds": real_duration,
         "transcription_source": state.get("transcription_source", "fallback"),
         "architecture": resolved_architecture,
+        "speech_year": state.get("speech_year"),
         "supervisor_metrics": state.get("supervisor_metrics"),
         "supervisor_trace": state.get("supervisor_trace", []),
         "hitl_approved": bool(state.get("hitl_approved") or resolved_architecture == "supervisor-hitl"),

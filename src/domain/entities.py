@@ -86,6 +86,7 @@ class AnalysisRequest:
     output_dir: str = "results"
     algorithm_mode: AlgorithmMode = AlgorithmMode.HEURISTIC
     verbose: bool = True
+    speech_year: Optional[int] = None
 
 
 @dataclass

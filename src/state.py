@@ -12,6 +12,7 @@ class SpeechAnalysisState(TypedDict, total=False):
     working_dir: str
     config: Dict[str, Any]
     speech_id: str
+    speech_year: int
     
     # Reducers for parallel nodes
     logs: Annotated[List[str], operator.add]

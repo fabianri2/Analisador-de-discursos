@@ -46,6 +46,10 @@ class AnalyzeSpeechUseCase(ISpeechAnalysisUseCase):
         elif not judge_cfg.get("trained_model_path"):
             judge_cfg["trained_model_path"] = "models/classifier.joblib"
 
+        # Periodo del discurso: ancla la recuperación RAG a la ventana [N, N+1]
+        if request.speech_year is not None:
+            config.setdefault("audit", {})["speech_year"] = int(request.speech_year)
+
         raw_state = self._pipeline_gateway.run_pipeline(
             video_path=request.video_path,
             config=config,
