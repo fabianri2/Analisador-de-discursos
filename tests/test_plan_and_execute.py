@@ -103,6 +103,40 @@ class PlanAndExecuteTest(unittest.TestCase):
         self.assertEqual(len(verdict["critical_findings"]), 1)
         self.assertIn("Plan de verificación", _compile_html_template(state, verdict))
 
+    def test_plan_emits_sector_audit_sections_like_the_factual_agent(self):
+        """Plan-and-Execute debe alimentar las mismas secciones transversales del dashboard.
+
+        Tarjetas por sector (cumplimiento + línea de tiempo), contraste ChromaDB izq/der y
+        omisiones críticas: antes solo las emitía factual_agent (pipeline/supervisor).
+        """
+        state = _build_state(SPEECH_TEXTS)
+        output = plan_and_execute_agent(state)
+
+        for key in ("sector_audit_cards", "omitted_topics", "left_wing_evidence", "right_wing_evidence"):
+            self.assertIn(key, output, f"falta la sección '{key}' en la salida de plan-and-execute")
+
+        cards = output["sector_audit_cards"]
+        self.assertTrue(cards, "el discurso menciona al menos un sector auditable")
+        for field in (
+            "sector",
+            "promise_excerpt",
+            "timestamp_start",
+            "estado_actual",
+            "evidencia_actual",
+            "source",
+            "timeline",
+            "discrepancy_score",
+            "mentions",
+        ):
+            self.assertIn(field, cards[0], f"la tarjeta sectorial no expone '{field}'")
+
+        metrics_block = output["factual_rag_metrics"]
+        self.assertEqual(metrics_block["sector_audit_cards"], cards)
+        self.assertEqual(metrics_block["omitted_topics"], output["omitted_topics"])
+        self.assertIn("omitted_sectors_count", metrics_block["summary"])
+        self.assertIn("compliance_breakdown", metrics_block["summary"])
+        self.assertEqual(output["plan_metrics"]["sectors_detected"], len(cards))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,6 +25,7 @@ from ..agentes.factual_agent import (
     _find_matching_benchmarks,
     _normalize_for_matching,
     _slugify_topic,
+    build_sector_audit_payload,
 )
 
 AGENT_NAME = "PlanAndExecute"
@@ -254,6 +255,11 @@ def plan_and_execute_agent(state: Dict[str, Any]) -> dict:
     plan = execute_plan(plan, state)
     rows = _build_rows(state, plan)
 
+    # Las secciones transversales (tarjetas sectoriales, contraste de espectro y omisiones)
+    # se derivan de las mismas filas puntuadas por el plan, para que el dashboard y el
+    # reporte HTML muestren la misma información que el pipeline y el supervisor.
+    audit_payload = build_sector_audit_payload(state, rows)
+
     resolved = [step for step in plan if step["status"] == "resuelto"]
     replanned = [step for step in plan if step["replanned"]]
     unresolved = [step for step in plan if step["status"] != "resuelto"]
@@ -277,6 +283,7 @@ def plan_and_execute_agent(state: Dict[str, Any]) -> dict:
         "temperature": None,  # se informa None para dejar explícito que no hay muestreo
         "duration_s": round(time.time() - started_at, 3),
         "planner": "rule-based (keywords estrictos + replanificación temática)",
+        "sectors_detected": len(audit_payload["sector_audit_cards"]),
     }
 
     print(
@@ -295,14 +302,25 @@ def plan_and_execute_agent(state: Dict[str, Any]) -> dict:
                 "unique_topics_count": len(topics),
                 "critical_topics_count": len(critical_topics),
                 "repeated_mentions_count": sum(count - 1 for count in topic_counts.values() if count > 1),
+                **audit_payload["summary_extras"],
             },
             "markers_direction": {"factual_discrepancy": +1},
+            "left_wing_evidence": audit_payload["left_wing_evidence"],
+            "right_wing_evidence": audit_payload["right_wing_evidence"],
+            "omitted_topics": audit_payload["omitted_topics"],
+            "sector_audit_cards": audit_payload["sector_audit_cards"],
         },
         "plan": _public_plan(plan),
         "plan_metrics": metrics,
+        "sector_audit_cards": audit_payload["sector_audit_cards"],
+        "left_wing_evidence": audit_payload["left_wing_evidence"],
+        "right_wing_evidence": audit_payload["right_wing_evidence"],
+        "omitted_topics": audit_payload["omitted_topics"],
         "logs": [
             f"[{AGENT_NAME}] {metrics['planned_steps']} pasos planificados, "
             f"{metrics['resolved_steps']} resueltos, {metrics['replanned_steps']} replanificados, "
-            f"cobertura {metrics['coverage'] * 100:.0f}%."
+            f"cobertura {metrics['coverage'] * 100:.0f}%, "
+            f"{metrics['sectors_detected']} sectores auditados, "
+            f"omisiones: {len(audit_payload['omitted_topics'])}."
         ],
     }
