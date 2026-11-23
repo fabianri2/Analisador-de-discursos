@@ -46,13 +46,19 @@ python main.py analyze videos/discurso.mp4 --output results --speaker "NombrePre
 ```bash
 python main.py analyze videos/discurso.mp4 --arquitectura plan-and-execute --output results
 ```
-El planner descompone el discurso en pasos de verificación, el executor los resuelve contra los benchmarks documentales y el replanner reformula los pasos sin evidencia. Las métricas del plan (pasos, cobertura, replanificaciones) quedan en `result.json` y en una sección del reporte HTML.
+El planner descompone el discurso en pasos de verificación, el executor los resuelve contra los benchmarks documentales y el replanner reformula los pasos sin evidencia. Las métricas del plan (pasos, cobertura, replanificaciones) quedan en `result.json` y en una sección del reporte HTML. Además emite las mismas secciones transversales que el pipeline y el supervisor —`sector_audit_cards` (cumplimiento actual y línea de tiempo por sector), contraste ChromaDB izquierda/derecha y `omitted_topics`—, de modo que el dashboard web y el reporte HTML muestran la información sectorial completa en cualquiera de las arquitecturas.
 
 ### 1.c Ejecutar con la arquitectura Multi-Agente Supervisor (Clean Architecture):
 ```bash
 python main.py analyze "videos/Discurso Dina Boluarte 30 de enero de 2023.srt" --arquitectura supervisor --speaker "Dina Boluarte"
 ```
 El Agente Supervisor dirige dinámicamente el grafo en topología en estrella (*Hub-and-Spoke*) bajo separación estricta de capas (`domain` → `application` → `adapters` → `infrastructure`), exportando `supervisor_metrics` y `supervisor_trace` en `result.json` y `report.html`.
+
+### 1.c.b Anclar la evidencia al periodo del discurso (`--periodo`):
+```bash
+python main.py analyze "videos/discurso_2026.srt" --arquitectura supervisor --speaker "Keiko Fujimori" --periodo 2026
+```
+La recuperación RAG exige que el benchmark oficial se haya formulado en el año del discurso `N ± 1`; entre los compatibles prefiere el mismo gobierno, luego el año más cercano y finalmente la menor distancia vectorial. Si el corpus no cubre ese periodo, la tarjeta sectorial se marca `estado_actual: "Sin datos"` con `coherencia: "sin_benchmark"` y **no se reutiliza** evidencia de otro gobierno. En la interfaz web el año se deduce del propio origen —fecha de publicación del video de YouTube, año en el título del enlace, nombre del archivo, transcripción o gobierno del orador— y se muestra como una línea discreta bajo la sección de carga, con un ajuste manual opcional. El corpus vectorial actual cubre los gobiernos de 2016 a 2023; para auditar discursos posteriores hay que ingerir sus benchmarks con `ingest_chroma.py`.
 
 ### 1.d Ejecutar la Interfaz Web (Streamlit bajo Clean Architecture):
 ```bash
