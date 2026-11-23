@@ -5,9 +5,17 @@ Presentación (app.py) -> Aplicación (AnalyzeSpeechUseCase) -> Adaptadores -> I
 """
 from __future__ import annotations
 
+import html
 import json
 import re
+import urllib.request
+from datetime import datetime
+from functools import lru_cache
+from pathlib import Path
+
 from youtube_transcript_api import YouTubeTranscriptApi
+
+from src.domain.periods import government_start_year, year_from_text
 
 
 def _extract_youtube_id(url_or_id: str) -> str | None:
@@ -17,6 +25,65 @@ def _extract_youtube_id(url_or_id: str) -> str | None:
         return match.group(1)
     cleaned = url_or_id.strip()
     return cleaned if re.fullmatch(r"[0-9A-Za-z_-]{11}", cleaned) else None
+
+
+@lru_cache(maxsize=64)
+def _youtube_metadata(video_id: str) -> dict:
+    """Título y año de publicación del video (oEmbed + página del video), con caché."""
+    metadata = {"title": "", "upload_year": None}
+    try:
+        oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={video_id}&format=json"
+        with urllib.request.urlopen(oembed_url, timeout=8) as response:
+            metadata["title"] = json.loads(response.read().decode("utf-8")).get("title", "")
+    except Exception:
+        pass
+    try:
+        request = urllib.request.Request(
+            f"https://www.youtube.com/watch?v={video_id}",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "es-PE,es;q=0.9"},
+        )
+        with urllib.request.urlopen(request, timeout=8) as response:
+            page = response.read().decode("utf-8", errors="ignore")
+        match = re.search(r'"(?:uploadDate|publishDate)":"(\d{4})-\d{2}-\d{2}', page)
+        if match:
+            metadata["upload_year"] = int(match.group(1))
+    except Exception:
+        pass
+    return metadata
+
+
+def _detect_speech_year(*, youtube_url: str = "", filename: str = "",
+                        transcript_text: str = "", speaker: str = "") -> tuple[int, str]:
+    """Deduce el año del discurso a partir del origen y, si no hay pistas, usa el año actual."""
+    video_id = _extract_youtube_id(youtube_url) if youtube_url else None
+    if video_id:
+        info = _youtube_metadata(video_id)
+        if info["upload_year"]:
+            return int(info["upload_year"]), "fecha de publicación del video"
+        hinted = year_from_text(youtube_url, info["title"])
+        if hinted:
+            return hinted, "título del enlace de YouTube"
+    hinted = year_from_text(filename)
+    if hinted:
+        return hinted, "nombre del archivo"
+    hinted = year_from_text(transcript_text)
+    if hinted:
+        return hinted, "transcripción"
+    start_year = government_start_year(speaker)
+    if start_year:
+        return start_year, f"inicio del gobierno de {speaker.strip()}"
+    return datetime.now().year, "año actual (sin pistas en el origen)"
+
+
+def _read_subtitle_text(path: str) -> str:
+    """Lee los primeros caracteres de un subtítulo para buscar referencias de año."""
+    subtitle = Path(path)
+    if subtitle.suffix.lower() not in (".srt", ".vtt"):
+        return ""
+    try:
+        return subtitle.read_text(encoding="utf-8", errors="ignore")[:20_000]
+    except OSError:
+        return ""
 
 
 def _seconds_to_srt_time(seconds: float) -> str:
@@ -104,6 +171,13 @@ ARCHITECTURE_OPTIONS = {
     "plan-and-execute": "Plan-and-Execute (Planner / Executor / Replanner)",
 }
 
+ARCHITECTURE_SHORT_LABELS = {
+    "supervisor": "Supervisor Multi-Agente",
+    "supervisor-hitl": "Supervisor + Human-in-the-Loop (HITL)",
+    "pipeline": "Pipeline Paralelo",
+    "plan-and-execute": "Plan-and-Execute",
+}
+
 ALGORITHM_MODES = {
     "Modo Heurístico Documental": AlgorithmMode.HEURISTIC,
     "Clasificador Machine Learning": AlgorithmMode.ML,
@@ -180,9 +254,48 @@ def _render_plan_panel(result: AnalysisExecutionResult) -> None:
         )
 
 
+TIMELINE_STYLES = """
+<style>
+.tl-track{display:flex;gap:12px;position:relative;margin:6px 0 2px;padding:4px 2px 8px;overflow-x:auto}
+.tl-track::before{content:"";position:absolute;left:9px;right:9px;top:17px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#2563eb,#3b82f6 55%,rgba(59,130,246,.22))}
+.tl-step{position:relative;flex:1 1 0;min-width:200px;padding-top:32px}
+.tl-node{position:absolute;top:10px;left:1px;width:14px;height:14px;border-radius:50%;
+  background:#2563eb;border:3px solid var(--background-color,#fff);
+  box-shadow:0 0 0 2px rgba(37,99,235,.28)}
+.tl-date{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#2563eb;margin:0 0 6px}
+.tl-card{background:var(--secondary-background-color,rgba(128,128,128,.08));
+  border:1px solid rgba(128,128,128,.18);border-radius:10px;padding:10px 13px;
+  font-size:.9rem;line-height:1.5;color:var(--text-color,#31333f);
+  transition:transform .16s ease,box-shadow .16s ease}
+.tl-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.18)}
+</style>
+"""
+
+
+def _render_timeline_html(timeline: list) -> str:
+    """Línea de tiempo horizontal: riel, un nodo por hito y tarjetas legibles."""
+    steps = []
+    for position, hito in enumerate(timeline, start=1):
+        raw = str(hito)
+        head, separator, tail = raw.partition("|")
+        fecha = head.strip() if separator else f"Hito {position}"
+        detalle = tail.strip() if separator else raw.strip()
+        steps.append(
+            '<div class="tl-step">'
+            '<span class="tl-node"></span>'
+            f'<div class="tl-date">{html.escape(fecha)}</div>'
+            f'<div class="tl-card">{html.escape(detalle)}</div>'
+            "</div>"
+        )
+    return f'<div class="tl-track">{"".join(steps)}</div>'
+
+
 def _render_chromadb_and_omissions(result: AnalysisExecutionResult) -> None:
     """Muestra auditoría RAG por sector (cumplimiento actual + línea de tiempo), omisiones y contraste político."""
     st.subheader("🏛️ Auditoría Factual RAG por Sector, Cumplimiento Actual y Línea de Tiempo")
+    st.markdown(TIMELINE_STYLES, unsafe_allow_html=True)
 
     cards = result.sector_audit_cards or []
     if not cards:
@@ -201,10 +314,13 @@ def _render_chromadb_and_omissions(result: AnalysisExecutionResult) -> None:
 
         for card in filtered_cards:
             estado = card.get("estado_actual", "Parcial")
+            sin_benchmark = card.get("coherencia") == "sin_benchmark"
             if estado == "Cumplido":
                 badge = "🟢 CUMPLIDO"
             elif estado == "Incumplido":
                 badge = "🔴 INCUMPLIDO"
+            elif sin_benchmark or estado == "Sin datos":
+                badge = "⚪ SIN EVIDENCIA DEL PERIODO"
             else:
                 badge = "🟡 CUMPLIMIENTO PARCIAL"
 
@@ -215,18 +331,38 @@ def _render_chromadb_and_omissions(result: AnalysisExecutionResult) -> None:
                 h_col2.metric("Discrepancia Factual", f"{card.get('discrepancy_score', 0):.1f}/100")
 
                 st.markdown(f"**Afirmación en el discurso (seg. {card.get('timestamp_start', 0):.1f}s):** *“{card.get('promise_excerpt', '')}”*")
+
+                if sin_benchmark:
+                    st.warning(
+                        "No se presenta evidencia oficial porque el corpus vectorial no cubre el periodo "
+                        "de este discurso. El sistema no reutiliza benchmarks de otro gobierno."
+                    )
+                    continue
+
+                periodo = card.get("benchmark_period") or {}
+                coherencia = card.get("coherencia")
+                if coherencia == "periodo_verificado" and periodo:
+                    st.caption(
+                        f"Benchmark verificado del periodo {periodo.get('from')}–{periodo.get('to')} · "
+                        f"{card.get('source', 'Fuente Oficial')}"
+                    )
+                elif coherencia == "gobierno_verificado":
+                    st.caption(
+                        f"Benchmark del gobierno de {card.get('benchmark_government', 'N/D')} · "
+                        f"{card.get('source', 'Fuente Oficial')} (año del discurso no especificado)"
+                    )
                 st.markdown(f"**Evidencia Oficial Actual ({card.get('source', 'Fuente Oficial')}):** {card.get('evidencia_actual', '')}")
+
+                if card.get("coherencia") == "sin_verificacion_periodo":
+                    st.warning(
+                        "Benchmark recuperado por similitud semántica: no se pudo verificar que corresponda "
+                        "al gobierno ni al periodo del discurso."
+                    )
 
                 timeline = card.get("timeline") or []
                 if timeline:
-                    st.markdown("**⏳ Línea de Tiempo Histórica del Compromiso:**")
-                    t_cols = st.columns(len(timeline))
-                    for idx, hito in enumerate(timeline):
-                        partes = hito.split("|", 1)
-                        fecha = partes[0].strip() if len(partes) > 1 else f"Hito {idx + 1}"
-                        detalle = partes[1].strip() if len(partes) > 1 else hito
-                        with t_cols[idx]:
-                            st.info(f"**{fecha}**\n\n{detalle}")
+                    st.markdown("**⏳ Línea de Tiempo Histórica del Compromiso**")
+                    st.markdown(_render_timeline_html(timeline), unsafe_allow_html=True)
 
     st.markdown("---")
     col_omit, col_spec = st.columns([1, 2])
@@ -387,10 +523,39 @@ def main() -> None:
         or selected_input_path is not None
     )
 
+    # Periodo del discurso: se deduce del propio origen y se muestra de forma discreta.
+    detected_filename = ""
+    detected_transcript = ""
+    if uploaded_payload is not None:
+        detected_filename = uploaded_payload[0]
+        detected_transcript = uploaded_payload[1][:20_000].decode("utf-8", errors="ignore")
+    elif selected_input_path:
+        detected_filename = Path(selected_input_path).name
+        detected_transcript = _read_subtitle_text(selected_input_path)
+
+    detected_year, year_source = _detect_speech_year(
+        youtube_url=youtube_url if source_mode.startswith("🌐") else "",
+        filename=detected_filename,
+        transcript_text=detected_transcript,
+        speaker=speaker,
+    )
+    speech_year = detected_year
+    st.caption(f"📅 Periodo de auditoría: **{detected_year}** · {year_source}")
+    with st.expander("Ajustar periodo manualmente", expanded=False):
+        speech_year = st.number_input(
+            "Año del discurso (N)",
+            min_value=2016,
+            max_value=2030,
+            value=detected_year,
+            step=1,
+            key=f"periodo_manual_{detected_year}",
+        )
+
     if can_run and st.button("🚀 Iniciar Auditoría Forense Computacional"):
-        with st.spinner("Ejecutando flujo bajo Clean Architecture..."):
+        arch_label = ARCHITECTURE_SHORT_LABELS.get(architecture, architecture)
+        with st.spinner(f"Ejecutando flujo bajo {arch_label}..."):
             try:
-                st.write(f"1️⃣ Preparando entrada para arquitectura **{architecture}**...")
+                st.write(f"1️⃣ Preparando entrada para la arquitectura **{arch_label}**...")
                 if source_mode == "🌐 Enlace de YouTube (Discursos largos)":
                     yt_filename, yt_bytes = _fetch_youtube_as_srt_bytes(youtube_url)
                     target_path = persist_uploaded_media(yt_filename, yt_bytes)
@@ -408,6 +573,7 @@ def main() -> None:
                     output_dir="results",
                     algorithm_mode=ALGORITHM_MODES[algo_label],
                     verbose=False,
+                    speech_year=int(speech_year),
                 )
                 result = use_case.execute(request)
                 st.session_state["last_analysis_result"] = result
