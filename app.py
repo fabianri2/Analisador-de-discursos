@@ -563,19 +563,24 @@ def main() -> None:
         detected_filename = Path(selected_input_path).name
         detected_transcript = _read_subtitle_text(selected_input_path)
 
-    detected_year, year_source = _detect_speech_year(
-        youtube_url=youtube_url if source_mode.startswith("🌐") else "",
-        filename=detected_filename,
-        transcript_text=detected_transcript,
-        speaker=speaker,
-    )
     detected_speaker, speaker_source = _detect_speaker_name(
         youtube_url=youtube_url if source_mode.startswith("🌐") else "",
         filename=detected_filename,
         transcript_text=detected_transcript,
         manual_speaker=speaker,
-        detected_year=detected_year,
+        detected_year=None,
     )
+    detected_year, year_source = _detect_speech_year(
+        youtube_url=youtube_url if source_mode.startswith("🌐") else "",
+        filename=detected_filename,
+        transcript_text=detected_transcript,
+        speaker=detected_speaker or speaker,
+    )
+    if not detected_speaker:
+        detected_speaker, speaker_source = _detect_speaker_name(
+            manual_speaker=speaker,
+            detected_year=detected_year,
+        )
     speech_year = detected_year
     speaker_badge = f"🎙️ Orador: **{detected_speaker}** ({speaker_source})" if detected_speaker else "🎙️ Orador: *No detectado*"
     st.caption(f"📅 Periodo de auditoría: **{detected_year}** · {year_source} · {speaker_badge}")
