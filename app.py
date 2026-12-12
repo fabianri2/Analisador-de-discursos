@@ -52,6 +52,36 @@ def _youtube_metadata(video_id: str) -> dict:
     return metadata
 
 
+def _detect_speaker_name(*, youtube_url: str = "", filename: str = "", transcript_text: str = "", manual_speaker: str = "", detected_year: int | None = None) -> tuple[str | None, str]:
+    if manual_speaker and manual_speaker.strip():
+        return manual_speaker.strip(), "ingresado manualmente"
+    yt_title = _fetch_youtube_metadata(youtube_url).get("title", "") if youtube_url.strip() else ""
+    combined = f"{yt_title} {filename} {transcript_text[:4000]}".lower()
+    candidates = [
+        ("Dina Boluarte", ["dina boluarte", "boluarte"]),
+        ("Pedro Castillo", ["pedro castillo", "castillo"]),
+        ("Francisco Sagasti", ["francisco sagasti", "sagasti"]),
+        ("Martín Vizcarra", ["martín vizcarra", "martin vizcarra", "vizcarra"]),
+        ("Pedro Pablo Kuczynski", ["pedro pablo kuczynski", "kuczynski", "ppk"]),
+        ("Keiko Fujimori", ["keiko fujimori", "fujimori"]),
+        ("Ollanta Humala", ["ollanta humala", "humala"]),
+    ]
+    for canonical, aliases in candidates:
+        if any(a in combined for a in aliases):
+            return canonical, "detectado automáticamente del origen"
+    if detected_year:
+        if detected_year >= 2023:
+            return "Dina Boluarte", f"deducido por periodo ({detected_year})"
+        if detected_year == 2022:
+            return "Pedro Castillo", f"deducido por periodo ({detected_year})"
+        if detected_year == 2021:
+            return "Francisco Sagasti", f"deducido por periodo ({detected_year})"
+        if detected_year in (2019, 2020):
+            return "Martín Vizcarra", f"deducido por periodo ({detected_year})"
+        if detected_year in (2017, 2018):
+            return "Pedro Pablo Kuczynski", f"deducido por periodo ({detected_year})"
+    return None, "no especificado"
+
 def _detect_speech_year(*, youtube_url: str = "", filename: str = "",
                         transcript_text: str = "", speaker: str = "") -> tuple[int, str]:
     """Deduce el año del discurso a partir del origen y, si no hay pistas, usa el año actual."""
@@ -539,8 +569,16 @@ def main() -> None:
         transcript_text=detected_transcript,
         speaker=speaker,
     )
+    detected_speaker, speaker_source = _detect_speaker_name(
+        youtube_url=youtube_url if source_mode.startswith("🌐") else "",
+        filename=detected_filename,
+        transcript_text=detected_transcript,
+        manual_speaker=speaker,
+        detected_year=detected_year,
+    )
     speech_year = detected_year
-    st.caption(f"📅 Periodo de auditoría: **{detected_year}** · {year_source}")
+    speaker_badge = f"🎙️ Orador: **{detected_speaker}** ({speaker_source})" if detected_speaker else "🎙️ Orador: *No detectado*"
+    st.caption(f"📅 Periodo de auditoría: **{detected_year}** · {year_source} · {speaker_badge}")
     with st.expander("Ajustar periodo manualmente", expanded=False):
         speech_year = st.number_input(
             "Año del discurso (N)",
@@ -568,7 +606,7 @@ def main() -> None:
                 use_case = create_speech_analysis_use_case()
                 request = AnalysisRequest(
                     video_path=target_path,
-                    speaker=speaker.strip() or None,
+                    speaker=detected_speaker,
                     architecture=architecture,
                     output_dir="results",
                     algorithm_mode=ALGORITHM_MODES[algo_label],
