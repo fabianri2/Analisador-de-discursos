@@ -55,7 +55,8 @@ def _youtube_metadata(video_id: str) -> dict:
 def _detect_speaker_name(*, youtube_url: str = "", filename: str = "", transcript_text: str = "", manual_speaker: str = "", detected_year: int | None = None) -> tuple[str | None, str]:
     if manual_speaker and manual_speaker.strip():
         return manual_speaker.strip(), "ingresado manualmente"
-    yt_title = _fetch_youtube_metadata(youtube_url).get("title", "") if youtube_url.strip() else ""
+    vid = _extract_youtube_id(youtube_url) if youtube_url.strip() else None
+    yt_title = _youtube_metadata(vid).get("title", "") if vid else ""
     combined = f"{yt_title} {filename} {transcript_text[:4000]}".lower()
     candidates = [
         ("Dina Boluarte", ["dina boluarte", "boluarte"]),
@@ -297,7 +298,7 @@ TIMELINE_STYLES = """
   color:#2563eb;margin:0 0 6px}
 .tl-card{background:var(--secondary-background-color,rgba(128,128,128,.08));
   border:1px solid rgba(128,128,128,.18);border-radius:10px;padding:10px 13px;
-  font-size:.9rem;line-height:1.5;color:var(--text-color,#31333f);
+  font-size:.9rem;line-height:1.5;color:#f1f5f9 !important;
   transition:transform .16s ease,box-shadow .16s ease}
 .tl-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.18)}
 </style>
