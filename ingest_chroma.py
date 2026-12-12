@@ -25,6 +25,104 @@ YOUTUBE_SOURCES = [
 
 # 2. Base documental RAG: Benchmarks oficiales + Prensa por Sector
 RAG_KNOWLEDGE_BASE = [
+    # --- GOBIERNO PEDRO PABLO KUCZYNSKI (2016-2018) ---
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de crecimiento económico del PBI al 5% anual, formalización laboral y reducción del IGV.",
+        "tipo": "benchmark_oficial",
+        "sector": "Economía",
+        "espectro": "oficial",
+        "fuente": "BCRP / MEF — Reporte de Inflación 2016-2018",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "El PBI creció 4,0% en 2016 y 2,5% en 2017 afectado por El Niño Costero y Lava Jato; no se concretó la rebaja del IGV.",
+        "hito_1": "28 Jul 2016 | Mensaje a la Nación propone meta de crecimiento de 5% anual y reducción gradual del IGV.",
+        "hito_2": "Mar 2017 | Fenómeno de El Niño Costero y paralización de megaproyectos desaceleran el PBI a 2,5%.",
+        "hito_3": "Mar 2018 | MEF ajusta marco macroeconómico tras renuncia presidencial y crisis política."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de revolución social en salud pública, universalización del SIS y destrabe de hospitales.",
+        "tipo": "benchmark_oficial",
+        "sector": "Salud",
+        "espectro": "oficial",
+        "fuente": "MINSA / Contraloría General de la República (2016-2018)",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "Se amplió cobertura del SIS y vacunación, pero persistieron brechas de abastecimiento y retrasos en hospitales regionales.",
+        "hito_1": "28 Jul 2016 | Compromiso de modernizar hospitales públicos y cerrar brechas de atención primaria.",
+        "hito_2": "Oct 2016 | Reorganización del Seguro Integral de Salud (SIS) y auditoría de deudas hospitalarias.",
+        "hito_3": "Mar 2018 | Balance de gestión muestra avances en inmunizaciones pero proyectos hospitalarios aún en ejecución."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de acceso universal a educación de calidad, aumento salarial docente y fortalecimiento universitario.",
+        "tipo": "benchmark_oficial",
+        "sector": "Educación",
+        "espectro": "oficial",
+        "fuente": "MINEDU / SUNEDU — Memoria Institucional 2016-2018",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "Se incrementó el piso salarial docente y avanzó el licenciamiento universitario, aunque la huelga magisterial de 2017 afectó el calendario escolar.",
+        "hito_1": "28 Jul 2016 | Anuncio de incremento progresivo del sueldo mínimo docente y continuidad de reforma educativa.",
+        "hito_2": "Ago 2017 | Huelga nacional magisterial paraliza clases por más de dos meses y concluye con acuerdo salarial.",
+        "hito_3": "Mar 2018 | Piso salarial docente elevado a S/ 2 000 y avance en licenciamiento de universidades."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de reducir la inseguridad ciudadana, reorganizar la Policía Nacional y combatir el crimen organizado.",
+        "tipo": "benchmark_oficial",
+        "sector": "Seguridad",
+        "espectro": "oficial",
+        "fuente": "MININTER / INEI — Estadísticas de Seguridad Ciudadana 2016-2018",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "Se implementó el programa de recompensas y megaoperativos contra bandas criminales, aunque la percepción de inseguridad siguió alta.",
+        "hito_1": "28 Jul 2016 | Declaratoria de emergencia en seguridad y lanzamiento del sistema de recompensas.",
+        "hito_2": "Ene 2017 | Reestructuración de cuadros policiales y ejecución de más de 80 megaoperativos.",
+        "hito_3": "Mar 2018 | Victimización nacional se reduce ligeramente de 28,8% a 26,4% según INEI."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de agua potable y saneamiento al 100% para todos los peruanos al Bicentenario 2021.",
+        "tipo": "benchmark_oficial",
+        "sector": "Agua y Saneamiento",
+        "espectro": "oficial",
+        "fuente": "MVCS / SUNASS — Plan Nacional de Saneamiento 2017-2021",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "Se aprobó el Plan Nacional de Saneamiento y destrabaron obras iniciales, pero El Niño Costero destruyó redes en la costa norte.",
+        "hito_1": "28 Jul 2016 | Compromiso emblemático de llevar agua y desagüe al 100% de hogares urbanos y rurales.",
+        "hito_2": "Mar 2017 | El Niño Costero colapsa sistemas de agua en Piura, Lambayeque y La Libertad.",
+        "hito_3": "Mar 2018 | Avance focalizado en proyectos de Lima y provincias sin alcanzar la meta total."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de lucha frontal contra la corrupción, muerte civil para corruptos y transparencia estatal.",
+        "tipo": "benchmark_oficial",
+        "sector": "Anticorrupción",
+        "espectro": "oficial",
+        "fuente": "PCM / Ministerio de Justicia / Diario Oficial El Peruano (2016-2018)",
+        "estado_actual": "Incumplido",
+        "evidencia_actual": "Se promulgó el D.L. 1295 de muerte civil, pero el propio mandatario renunció en marzo de 2018 tras revelaciones del caso Odebrecht y Kenjivideos.",
+        "hito_1": "Oct 2016 | Promulgación del Decreto Legislativo 1295 que establece la muerte civil para funcionarios corruptos.",
+        "hito_2": "Dic 2017 | Primer pedido de vacancia presidencial en el Congreso por vínculos de consultoras con Odebrecht.",
+        "hito_3": "21 Mar 2018 | Renuncia de Pedro Pablo Kuczynski a la Presidencia de la República antes del segundo voto de vacancia."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de destrabe de grandes proyectos de infraestructura, carreteras, tren de cercanías y reconstrucción con cambios.",
+        "tipo": "benchmark_oficial",
+        "sector": "Infraestructura",
+        "espectro": "oficial",
+        "fuente": "MTC / Autoridad para la Reconstrucción con Cambios (2016-2018)",
+        "estado_actual": "Parcialmente cumplido",
+        "evidencia_actual": "Se creó la Autoridad para la Reconstrucción con Cambios en 2017, pero proyectos como Chinchero y Gasoducto Sur quedaron paralizados.",
+        "hito_1": "28 Jul 2016 | Anuncio de destrabe inmediato de 25 mil millones de dólares en obras de infraestructura.",
+        "hito_2": "Abr 2017 | Creación de la Autoridad para la Reconstrucción con Cambios tras El Niño Costero.",
+        "hito_3": "Mar 2018 | Bajo nivel de ejecución financiera en reconstrucción y paralización del Aeropuerto de Chinchero."
+    },
+    {
+        "text": "Promesa presidencial de Pedro Pablo Kuczynski (2016-2018) de reforma política, fortalecimiento institucional y gobernabilidad democrática.",
+        "tipo": "benchmark_oficial",
+        "sector": "Reforma Constitucional",
+        "espectro": "oficial",
+        "fuente": "PCM / Congreso de la República (2016-2018)",
+        "estado_actual": "Incumplido",
+        "evidencia_actual": "El enfrentamiento permanente entre Ejecutivo y mayoría parlamentaria derivó en censuras ministeriales y la renuncia presidencial en 2018.",
+        "hito_1": "28 Jul 2016 | Llamado al diálogo y concertación nacional con el Congreso de la República.",
+        "hito_2": "Sep 2017 | Congreso niega cuestión de confianza al gabinete Zavala provocando crisis ministerial.",
+        "hito_3": "Mar 2018 | Sucesión constitucional hacia el vicepresidente Martín Vizcarra."
+    },
+
     # --- SECTOR 1: REFORMA CONSTITUCIONAL ---
     {
         "text": "Promesa presidencial de adelanto de elecciones generales para 2023 y recorte de mandato ejecutivo y congresal.",
