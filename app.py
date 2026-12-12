@@ -79,7 +79,7 @@ def _detect_speaker_name(*, youtube_url: str = "", filename: str = "", transcrip
             return "Francisco Sagasti", f"deducido por periodo ({detected_year})"
         if detected_year in (2019, 2020):
             return "Martín Vizcarra", f"deducido por periodo ({detected_year})"
-        if detected_year in (2017, 2018):
+        if detected_year in (2016, 2017, 2018):
             return "Pedro Pablo Kuczynski", f"deducido por periodo ({detected_year})"
     return None, "no especificado"
 
@@ -577,6 +577,17 @@ def main() -> None:
         transcript_text=detected_transcript,
         speaker=detected_speaker or speaker,
     )
+    gov_limits = {
+        "Pedro Pablo Kuczynski": (2016, 2018),
+        "Martín Vizcarra": (2018, 2020),
+        "Francisco Sagasti": (2020, 2021),
+        "Pedro Castillo": (2021, 2022),
+    }
+    if detected_speaker in gov_limits:
+        g_start, g_end = gov_limits[detected_speaker]
+        if detected_year < g_start or detected_year > g_end:
+            detected_year = g_start
+            year_source = f"mandato de {detected_speaker} ({g_start}–{g_end})" 
     if not detected_speaker:
         detected_speaker, speaker_source = _detect_speaker_name(
             manual_speaker=speaker,
