@@ -185,8 +185,12 @@ def _fetch_youtube_as_srt_bytes(url_or_id: str) -> tuple[str, bytes]:
     return f"youtube_{video_id}.srt", "\n".join(srt_lines).encode("utf-8")
 
 
-import streamlit as st
-import streamlit.components.v1 as components
+try:
+    import streamlit as st
+    import streamlit.components.v1 as components
+except ModuleNotFoundError:
+    st = None
+    components = None
 
 from src.adapters.analysis_gateway import (
     create_speech_analysis_use_case,
