@@ -23,7 +23,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements-render.txt ]; then pip install -r requirements-render.txt; elif [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest httpx
+          pip install pytest httpx imageio-ffmpeg
 
       - name: Ejecutar suite completa de pruebas (Unitarias, Agénticas y E2E)
         run: |
