@@ -4,7 +4,7 @@
 # Análisis numérico y clasificador
 numpy>=1.26,<2.1
 pandas>=2.2
-scikit-learn>=1.5
+scikit-learn>=1.7.2,<1.8
 joblib>=1.4
 
 # Orquestación del grafo multiagente
