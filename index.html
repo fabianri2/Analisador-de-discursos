@@ -1,124 +1,441 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auditoría Forense de Discurso – Dina Boluarte</title><style>
-:root{--bg:#f7f6f2;--card:#fff;--tx:#1d1d1b;--mut:#6b6a65;--ln:#e4e2db;--ac:#1f4e79;
---ok:#2e7d4f;--mid:#b7791f;--bad:#b23a2e;--base:#a9a79f}
-@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--tx:#ecebe6;--mut:#a3a29c;
---ln:#33353a;--ac:#7fb0dd;--ok:#5fbf86;--mid:#e0a84a;--bad:#e2705f;--base:#5d5f63}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);
-font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:960px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}
-.mut{color:var(--mut);font-size:13px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px;margin-top:16px}
-.hero{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
-.cifra{font-size:54px;font-weight:700;line-height:1}
-.etq{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;margin-top:8px}
-.verdad{color:var(--ok)}.engano{color:var(--bad)}.neutro{color:var(--mid)}
-.fam{display:grid;grid-template-columns:180px 1fr 36px;gap:10px;align-items:center;margin:8px 0}
-.barra{height:8px;background:var(--ln);border-radius:4px;overflow:hidden}
-.barra i{display:block;height:100%;background:var(--ac)}
-svg{width:100%;height:auto}.eje{font-size:11px;fill:var(--mut)}
-.umbral{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}.base{stroke:var(--ln)}
-.b-bajo{fill:var(--ok)}.b-medio{fill:var(--mid)}.b-alto{fill:var(--bad)}
-.ley span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;color:var(--mut)}
-.ley i{width:10px;height:10px;border-radius:2px;display:inline-block}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--ln)}
-tr.alto td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
-ul{padding-left:20px}li{margin-bottom:12px}.t{font-size:13px;color:var(--mut)}
-.tema{color:var(--ac)}.rep{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;
-font-size:11px;background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--mid)}
-.aviso{border-left:4px solid var(--mid)}
-.spectrum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.spectrum-col{background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--ln)}
-.spec-item{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--ln)}
-.spec-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.badge-izq{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.badge-der{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
-.omit-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
-.log-list{list-style:none;padding:0;margin:12px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
-.log-item{padding:6px 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.log-item:last-child{border-bottom:none}
-.log-sup{color:var(--ac);font-weight:600}
-.log-agent{color:var(--ok);font-weight:600}
-.log-time{color:var(--mut);font-size:11px;white-space:nowrap}
-details summary{cursor:pointer;font-weight:600}
-@media (max-width:700px){.hero,.spectrum-grid{grid-template-columns:1fr}.cifra{font-size:44px}}
-</style></head><body><main>
-<h1>Reporte Forense Agéntico: Dina Boluarte</h1>
-<div class="mut">Archivo original: Discurso Dina Boluarte 30 de enero de 2023.srt · Duración real: 06:58 · Ejecutado el 11/11/2026 01:04</div>
-
-<section class="card hero">
-    <div class="cifra neutro">47%</div>
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Analizador Agéntico Multiagente de Discursos Presidenciales</title>
+  <style>
+    :root{
+      --bg:#0e1117;--sidebar:#161b22;--card:#1c212b;--card2:#232936;--tx:#f1f5f9;--mut:#94a3b8;
+      --ln:#2d3545;--ac:#3b82f6;--ac-hover:#2563eb;--ok:#22c55e;--mid:#eab308;--bad:#ef4444
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;min-height:100vh}
+    aside{width:310px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--ln);padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+    main{flex:1;padding:26px 32px 64px;max-width:1280px;overflow-x:hidden}
+    h1{font-size:24px;margin:0 0 6px}
+    h2{font-size:18px;margin:0 0 12px}
+    h3{font-size:15.5px;margin:0 0 8px}
+    .mut{color:var(--mut);font-size:13px}
+    hr{border:none;border-top:1px solid var(--ln);margin:18px 0}
+    label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:5px}
+    input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:13.5px}
+    input:focus,select:focus{outline:none;border-color:var(--ac)}
+    .info-box{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:11px 12px;font-size:12.5px;color:#bfdbfe;line-height:1.45}
+    .warn-box{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#fef08a;margin:8px 0}
+    .ok-box{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#bbf7d0;margin:8px 0}
+    .bad-box{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#fecaca;margin:8px 0}
+    .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;margin-top:14px}
+    .radio-group{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+    .radio-pill{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--card2);cursor:pointer;font-size:13.5px;font-weight:500}
+    .radio-pill input{width:auto;margin:0}
+    .radio-pill.active{border-color:var(--ac);background:rgba(59,130,246,.15)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:none;background:var(--ac);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+    .btn:hover{background:var(--ac-hover)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn-sec{background:var(--card2);border:1px solid var(--ln);color:var(--tx);font-size:13px;padding:8px 13px;margin-right:8px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+    .kpi{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+    .kpi-val{font-size:26px;font-weight:700;margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+    th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--ln)}
+    th{color:var(--mut);font-weight:600;background:var(--card2)}
+    .tl-track{display:flex;gap:12px;position:relative;margin:8px 0 4px;padding:4px 2px 10px;overflow-x:auto}
+    .tl-track::before{content:"";position:absolute;left:9px;right:9px;top:17px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2563eb,#3b82f6 55%,rgba(59,130,246,.22))}
+    .tl-step{position:relative;flex:1 1 0;min-width:210px;padding-top:32px}
+    .tl-node{position:absolute;top:10px;left:1px;width:14px;height:14px;border-radius:50%;background:#2563eb;border:3px solid var(--card);box-shadow:0 0 0 2px rgba(37,99,235,.35)}
+    .tl-date{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#60a5fa;margin:0 0 6px}
+    .tl-card{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:10px 13px;font-size:.88rem;line-height:1.5;color:var(--tx)}
+    .two-col{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}
+    .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .spec-col{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:14px}
+    .spec-item{border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:10px}
+    .spec-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    iframe{width:100%;height:780px;border:1px solid var(--ln);border-radius:10px;background:#fff;margin-top:10px}
+    details{background:var(--card2);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin-top:10px}
+    details summary{cursor:pointer;font-weight:600;font-size:13.5px}
+    .hidden{display:none}
+    @media (max-width:920px){body{flex-direction:column}aside{width:100%}.two-col,.spec-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <aside>
+    <h2 style="margin:0">⚙️ Configuración</h2>
     <div>
-        <h2>Dictamen General: <span class="neutro">Discrepancia Moderada / Alertas Factuales</span></h2>
-        <p class="mut" style="margin:0">Confianza del sistema: 80% · Método: Algoritmo Heurístico Agéntico Multi-Modal</p>
+      <label for="speakerInput">Nombre del Orador / Presidente (opcional)</label>
+      <input type="text" id="speakerInput" placeholder="Ej. Francisco Sagasti, Martín Vizcarra, Dina Boluarte...">
     </div>
-</section>
-
-<section class="card aviso">
-    <b>Metodología de Lectura Regulatoria:</b> <span class="mut">Este reporte es una auditoría algorítmica de consistencia factual, presupuestal y de contraste mediático. Un índice de opacidad o desviación elevado indica que las afirmaciones macroeconómicas, jurídicas o sociales del ejecutivo presentan discrepancias estadísticas frente a las memorias anuales del BCRP, partidas del MEF y fuentes periodísticas contrastadas en ChromaDB. Los resultados sirven de apoyo para que el ciudadano saque sus propias conclusiones.</span>
-</section>
-
-<section class="card aviso" style="border-left-color:var(--bad)">
-    <h2>Auditoría de Omisiones Críticas en el Discurso</h2>
-    <p class="mut" style="margin:0 0 10px">Los siguientes sectores prioritarios del país <b>no fueron mencionados</b> en ningún segmento de la intervención:</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="omit-pill">⚠ Salud Pública y Hospitales</span><span class="omit-pill">⚠ Desarrollo Territorial Andino y Regiones</span><span class="omit-pill">⚠ Educación e Infraestructura Escolar</span><span class="omit-pill">⚠ Reactivación Agraria e Hídrica</span></div>
-</section>
-
-<section class="card">
-    <h2>Contraste de Espectro Político (ChromaDB: Izquierda vs. Derecha)</h2>
-    <p class="mut" style="margin:0 0 12px">Recuperación vectorial cruzada de medios independientes, análisis en YouTube y prensa tradicional para contraste ciudadano.</p>
-    <div class="spectrum-grid">
-        <div class="spectrum-col">
-            <h3 style="margin:0 0 8px;font-size:15px;color:var(--bad)">Perspectiva Izquierda / Oposición Crítica</h3>
-            <div class="spec-item"><span class="badge-izq">Podcast Político (YouTube)</span><div class="t" style="margin-top:4px">Tema: <b>Seguridad y Paz Social</b> · Relevancia: 54%</div><p style="margin:6px 0 0">“una actividad oficial en la Plaza de Armas dijo que la elección ha sido hasta el 28 de julio del 2026 y hay que obedecer lo que indica la Constitución ha quedado bastante Claro que no buscará ningún adelanto de elecciones por la tarde la presidenta voló arte Tuvo una serie de reuniones con las bancadas del Congreso se reunió con la bancada de avanza país luego con la de cambio democrático Juntos por el Perú después con la de somos Perú y finalmente”</p></div><div class="spec-item"><span class="badge-izq">Análisis Crítico / Canal Curwen (YouTube)</span><div class="t" style="margin-top:4px">Tema: <b>Cronograma Electoral y Mandato Presidencial</b> · Relevancia: 74%</div><p style="margin:6px 0 0">“El Ejecutivo prometió adelanto de elecciones para el 2023, pero desde el Congreso y Palacio se bloqueó cualquier reforma constitucional para quedarse hasta el 2026.”</p></div><div class="spec-item"><span class="badge-izq">Análisis Crítico / Canal Curwen (YouTube)</span><div class="t" style="margin-top:4px">Tema: <b>Reforma Constitucional</b> · Relevancia: 59%</div><p style="margin:6px 0 0">“El Ejecutivo condicionó el adelanto de elecciones al Congreso y evadió su responsabilidad política frente a los fallecidos en las protestas del sur andino.”</p></div>
-        </div>
-        <div class="spectrum-col">
-            <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac)">Perspectiva Derecha / Prensa Oficialista</h3>
-            <div class="spec-item"><span class="badge-der">Prensa Nacional (YouTube)</span><div class="t" style="margin-top:4px">Tema: <b>Seguridad y Paz Social</b> · Relevancia: 55%</div><p style="margin:6px 0 0">“también en las regiones de cusco puno Lima ayacucho lambayeque y la libertad beneficiando a más de 10,000 trabajadores directos e indirectos en las zonas aledañas la lucha frontal contra la corrupción no se detiene y se da contra cualquiera de sus manifestaciones así nuestro gobierno por primera vez efectuó un cambio fundamental en la forma como se vendían los boletos para ingresar al santuario histórico tras ello la periodista de bonker Juliana”</p></div><div class="spec-item"><span class="badge-der">Juliana Oxenford / Análisis de Coyuntura</span><div class="t" style="margin-top:4px">Tema: <b>Cronograma Electoral y Mandato Presidencial</b> · Relevancia: 62%</div><p style="margin:6px 0 0">“La presidenta presentó una iniciativa legislativa con carácter de urgencia para adelantar las elecciones generales a 2023 y pacificar el país.”</p></div><div class="spec-item"><span class="badge-der">Juliana Oxenford / Análisis de Coyuntura</span><div class="t" style="margin-top:4px">Tema: <b>Reforma Constitucional</b> · Relevancia: 61%</div><p style="margin:6px 0 0">“El debate sobre reformas constitucionales debe canalizarse estrictamente dentro del marco democrático del Congreso sin ceder ante presiones de una Asamblea Constituyente.”</p></div>
-        </div>
+    <div>
+      <label for="archSelect">Arquitectura Agéntica</label>
+      <select id="archSelect">
+        <option value="supervisor">Supervisor Multi-Agente (Clean Architecture — Hub &amp; Spoke)</option>
+        <option value="supervisor-hitl">Supervisor + Human-in-the-Loop (HITL)</option>
+        <option value="pipeline">Pipeline Paralelo / Secuencial</option>
+        <option value="plan-and-execute">Plan-and-Execute (Planner / Executor / Replanner)</option>
+      </select>
     </div>
-</section>
-
-<section class="card">
-    <h2>Índice Medio por Familias de Agentes</h2>
-    <div class="fam"><span>Sentimiento Político</span><div class="barra"><i style="width:13%"></i></div><b>13</b></div><div class="fam"><span>Densidad Lingüística</span><div class="barra"><i style="width:22%"></i></div><b>22</b></div><div class="fam"><span>Opacidad Sintáctica</span><div class="barra"><i style="width:62%"></i></div><b>62</b></div><div class="fam"><span>Extracción de Promesas</span><div class="barra"><i style="width:17%"></i></div><b>17</b></div><div class="fam"><span>Auditoría Factual (RAG)</span><div class="barra"><i style="width:22%"></i></div><b>22</b></div>
-</section>
-
-<section class="card">
-    <h2>Línea de Tiempo de Consistencia Factual</h2>
-    <svg viewBox="0 0 900 220" role="img" aria-label="Índice de desviación por segmento">
-<line class="umbral" x1="36" x2="864" y1="87.8" y2="87.8"/>
-<line class="umbral" x1="36" x2="864" y1="124.8" y2="124.8"/>
-<text class="eje" x="30" y="91.8" text-anchor="end">65</text>
-<text class="eje" x="30" y="128.8" text-anchor="end">40</text>
-<line class="base" x1="36" x2="864" y1="184.0" y2="184.0"/>
-<rect class="b-bajo" x="49.7" y="158.1" width="16.4" height="25.9"><title>Seg. 0 (00:06): Índice 18/100 | Factual 12/100</title></rect><rect class="b-alto" x="67.1" y="77.4" width="9.6" height="106.6"><title>Seg. 1 (00:15): Índice 46/100 | Factual 72/100</title></rect><rect class="b-bajo" x="77.7" y="142.3" width="15.5" height="41.7"><title>Seg. 2 (00:21): Índice 28/100 | Factual 32/100</title></rect><rect class="b-bajo" x="94.2" y="150.1" width="12.2" height="33.9"><title>Seg. 3 (00:29): Índice 23/100 | Factual 12/100</title></rect><rect class="b-bajo" x="107.4" y="156.5" width="18.0" height="27.5"><title>Seg. 4 (00:36): Índice 19/100 | Factual 12/100</title></rect><rect class="b-bajo" x="126.4" y="156.9" width="16.7" height="27.1"><title>Seg. 5 (00:45): Índice 18/100 | Factual 12/100</title></rect><rect class="b-bajo" x="144.1" y="150.6" width="17.4" height="33.4"><title>Seg. 6 (00:54): Índice 23/100 | Factual 12/100</title></rect><rect class="b-bajo" x="162.5" y="145.4" width="14.3" height="38.6"><title>Seg. 7 (01:04): Índice 26/100 | Factual 12/100</title></rect><rect class="b-bajo" x="177.9" y="156.1" width="17.9" height="27.9"><title>Seg. 8 (01:11): Índice 19/100 | Factual 12/100</title></rect><rect class="b-bajo" x="196.7" y="145.2" width="15.0" height="38.8"><title>Seg. 9 (01:21): Índice 26/100 | Factual 12/100</title></rect><rect class="b-bajo" x="212.7" y="157.6" width="10.9" height="26.4"><title>Seg. 10 (01:29): Índice 18/100 | Factual 12/100</title></rect><rect class="b-bajo" x="224.6" y="148.1" width="18.1" height="35.9"><title>Seg. 11 (01:35): Índice 24/100 | Factual 12/100</title></rect><rect class="b-alto" x="243.6" y="50.8" width="16.6" height="133.2"><title>Seg. 12 (01:45): Índice 63/100 | Factual 90/100</title></rect><rect class="b-bajo" x="261.3" y="153.8" width="10.0" height="30.2"><title>Seg. 13 (01:53): Índice 20/100 | Factual 12/100</title></rect><rect class="b-bajo" x="272.2" y="135.0" width="19.0" height="49.0"><title>Seg. 14 (01:59): Índice 33/100 | Factual 12/100</title></rect><rect class="b-alto" x="292.2" y="68.6" width="17.7" height="115.4"><title>Seg. 15 (02:09): Índice 58/100 | Factual 78/100</title></rect><rect class="b-bajo" x="311.0" y="143.8" width="17.3" height="40.2"><title>Seg. 16 (02:19): Índice 27/100 | Factual 12/100</title></rect><rect class="b-bajo" x="329.2" y="132.5" width="15.0" height="51.5"><title>Seg. 17 (02:28): Índice 35/100 | Factual 35/100</title></rect><rect class="b-bajo" x="345.3" y="145.6" width="15.5" height="38.4"><title>Seg. 18 (02:36): Índice 26/100 | Factual 12/100</title></rect><rect class="b-bajo" x="362.0" y="144.0" width="16.8" height="40.0"><title>Seg. 19 (02:44): Índice 27/100 | Factual 12/100</title></rect><rect class="b-bajo" x="379.8" y="155.6" width="12.0" height="28.4"><title>Seg. 20 (02:53): Índice 19/100 | Factual 12/100</title></rect><rect class="b-medio" x="392.8" y="113.7" width="15.2" height="70.3"><title>Seg. 21 (03:00): Índice 48/100 | Factual 40/100</title></rect><rect class="b-bajo" x="409.0" y="125.5" width="10.8" height="58.5"><title>Seg. 22 (03:08): Índice 40/100 | Factual 40/100</title></rect><rect class="b-bajo" x="420.8" y="145.2" width="16.2" height="38.8"><title>Seg. 23 (03:14): Índice 26/100 | Factual 12/100</title></rect><rect class="b-bajo" x="438.0" y="135.1" width="20.3" height="48.9"><title>Seg. 24 (03:23): Índice 33/100 | Factual 40/100</title></rect><rect class="b-bajo" x="459.2" y="156.1" width="12.0" height="27.9"><title>Seg. 25 (03:34): Índice 19/100 | Factual 12/100</title></rect><rect class="b-bajo" x="472.3" y="145.6" width="19.8" height="38.4"><title>Seg. 26 (03:40): Índice 26/100 | Factual 12/100</title></rect><rect class="b-bajo" x="493.1" y="150.6" width="14.6" height="33.4"><title>Seg. 27 (03:51): Índice 23/100 | Factual 12/100</title></rect><rect class="b-bajo" x="508.6" y="125.4" width="14.7" height="58.6"><title>Seg. 28 (03:59): Índice 40/100 | Factual 32/100</title></rect><rect class="b-bajo" x="524.3" y="141.1" width="13.3" height="42.9"><title>Seg. 29 (04:07): Índice 29/100 | Factual 12/100</title></rect><rect class="b-bajo" x="538.6" y="159.1" width="12.1" height="24.9"><title>Seg. 30 (04:14): Índice 17/100 | Factual 12/100</title></rect><rect class="b-bajo" x="551.7" y="153.3" width="11.2" height="30.7"><title>Seg. 31 (04:20): Índice 21/100 | Factual 12/100</title></rect><rect class="b-bajo" x="563.9" y="136.6" width="15.6" height="47.4"><title>Seg. 32 (04:27): Índice 32/100 | Factual 12/100</title></rect><rect class="b-medio" x="580.5" y="124.6" width="14.8" height="59.4"><title>Seg. 33 (04:35): Índice 40/100 | Factual 35/100</title></rect><rect class="b-bajo" x="596.3" y="160.3" width="9.8" height="23.7"><title>Seg. 34 (04:43): Índice 16/100 | Factual 12/100</title></rect><rect class="b-bajo" x="607.1" y="135.0" width="14.0" height="49.0"><title>Seg. 35 (04:48): Índice 33/100 | Factual 35/100</title></rect><rect class="b-bajo" x="622.2" y="134.6" width="16.1" height="49.4"><title>Seg. 36 (04:56): Índice 33/100 | Factual 40/100</title></rect><rect class="b-bajo" x="639.2" y="140.3" width="18.6" height="43.7"><title>Seg. 37 (05:05): Índice 30/100 | Factual 35/100</title></rect><rect class="b-bajo" x="658.8" y="160.9" width="18.5" height="23.1"><title>Seg. 38 (05:15): Índice 16/100 | Factual 12/100</title></rect><rect class="b-bajo" x="681.5" y="133.1" width="11.3" height="50.9"><title>Seg. 39 (05:26): Índice 34/100 | Factual 35/100</title></rect><rect class="b-bajo" x="693.8" y="141.9" width="16.9" height="42.1"><title>Seg. 40 (05:32): Índice 28/100 | Factual 12/100</title></rect><rect class="b-bajo" x="711.7" y="155.2" width="13.6" height="28.8"><title>Seg. 41 (05:41): Índice 19/100 | Factual 12/100</title></rect><rect class="b-bajo" x="726.4" y="151.3" width="13.9" height="32.7"><title>Seg. 42 (05:49): Índice 22/100 | Factual 12/100</title></rect><rect class="b-bajo" x="741.3" y="155.6" width="13.9" height="28.4"><title>Seg. 43 (05:56): Índice 19/100 | Factual 12/100</title></rect><rect class="b-bajo" x="756.2" y="140.4" width="13.6" height="43.6"><title>Seg. 44 (06:04): Índice 29/100 | Factual 35/100</title></rect><rect class="b-bajo" x="771.0" y="150.6" width="11.8" height="33.4"><title>Seg. 45 (06:11): Índice 23/100 | Factual 12/100</title></rect><rect class="b-bajo" x="783.8" y="126.4" width="15.9" height="57.6"><title>Seg. 46 (06:18): Índice 39/100 | Factual 35/100</title></rect><rect class="b-bajo" x="800.8" y="152.3" width="14.2" height="31.7"><title>Seg. 47 (06:26): Índice 21/100 | Factual 12/100</title></rect><rect class="b-bajo" x="815.9" y="158.9" width="18.8" height="25.1"><title>Seg. 48 (06:34): Índice 17/100 | Factual 12/100</title></rect><rect class="b-bajo" x="835.8" y="144.7" width="17.3" height="39.3"><title>Seg. 49 (06:44): Índice 27/100 | Factual 14/100</title></rect><rect class="b-bajo" x="854.1" y="158.1" width="8.9" height="25.9"><title>Seg. 50 (06:53): Índice 18/100 | Factual 12/100</title></rect><text class="eje" x="36" y="208" text-anchor="middle">00:00</text><text class="eje" x="202" y="208" text-anchor="middle">01:23</text><text class="eje" x="367" y="208" text-anchor="middle">02:47</text><text class="eje" x="533" y="208" text-anchor="middle">04:11</text><text class="eje" x="698" y="208" text-anchor="middle">05:35</text><text class="eje" x="864" y="208" text-anchor="middle">06:58</text></svg>
-    <div class="ley" style="margin-top:10px">
-        <span><i style="background:var(--ok)"></i>Consistente</span>
-        <span><i style="background:var(--mid)"></i>Desviación Moderada</span>
-        <span><i style="background:var(--bad)"></i>Desviación Crítica</span>
+    <div>
+      <label for="algoSelect">Criterio Algorítmico</label>
+      <select id="algoSelect">
+        <option value="heuristic">Modo Heurístico Documental</option>
+        <option value="ml">Clasificador Machine Learning</option>
+      </select>
     </div>
-</section>
-
-
-<section class="card">
-    <h2>Segmentos con Discrepancias Críticas (Cruce MEF/BCRP)</h2>
-    <p class="mut" style="margin:0 0 6px">Se muestra un solo hallazgo por tema regulatorio: si la misma promesa se repite en varios segmentos, se agrupa en la primera mención.</p>
-    <ul><li><div class="t">01:45–01:53 · <b class="tema">Cronograma Electoral y Mandato Presidencial</b> <span class="rep">Mismo tema en 5 segmentos</span></div><div class="t">Discrepancia Factual: <b style="color:var(--bad)">90/100</b> · Índice Compuesto: 63/100</div><p>“la responsabilidad de aprobar el adelanto de elecciones para este año 2023. Por ello anuncio que”</p><p class="det" style="color:var(--bad);margin:4px 0 0"><b>Hallazgo RAG (JNE / ONPE / Diario Oficial El Peruano):</b> La promesa categórica de elecciones generales en 2023 y recorte de mandato no se concretó formalmente en el año fiscal auditado.</p></li><li><div class="t">02:09–02:19 · <b class="tema">Reforma Constitucional</b> <span class="rep">Mismo tema en 8 segmentos</span></div><div class="t">Discrepancia Factual: <b style="color:var(--bad)">78/100</b> · Índice Compuesto: 58/100</div><p>“con carácter urgencia. La primera debatir una reforma constitucional para que las elecciones”</p><p class="det" style="color:var(--bad);margin:4px 0 0"><b>Hallazgo RAG (Archivo Digital de la Legislatura del Congreso de la República):</b> La iniciativa de reforma total de la carta de 1993 no superó las comisiones dictaminadoras ni fue promulgada.</p></li><li><div class="t">00:15–00:21 · <b class="tema">Seguridad y Paz Social</b> <span class="rep">Mismo tema en 3 segmentos</span></div><div class="t">Discrepancia Factual: <b style="color:var(--bad)">72/100</b> · Índice Compuesto: 46/100</div><p>“visto envuelto en una espiral de violencia que ha perjudicado a todo el Perú, pero sobre”</p><p class="det" style="color:var(--bad);margin:4px 0 0"><b>Hallazgo RAG (Defensoría del Pueblo):</b> Los registros oficiales constataron 49 civiles fallecidos en enfrentamientos y paralización de corredores viales clave.</p></li></ul>
-</section>
-
-<section class="card">
-    <h2>Transcripción y Mapeo Secuencial de Opacidad</h2>
-    <table><thead><tr><th>Tiempo</th><th>Índice</th><th>Hallazgo</th><th>Texto del Segmento</th></tr></thead>
-    <tbody><tr class=""><td>00:06</td><td>18</td><td><span class="mut">—</span></td><td>queridos compatriotas. En los últimos días, como todos lo hemos apreciado, el país se ha</td></tr><tr class=""><td>00:15</td><td>46</td><td><span class="tema">Seguridad y Paz Social</span></td><td>visto envuelto en una espiral de violencia que ha perjudicado a todo el Perú, pero sobre</td></tr><tr class=""><td>00:21</td><td>28</td><td><span class="mut">Reitera: Seguridad y Paz Social</span></td><td>todo a los más desfaborecidos. Pudimos apreciar con indignación que nuestra Policía Nacional</td></tr><tr class=""><td>00:29</td><td>23</td><td><span class="mut">—</span></td><td>ha sido agredida a Manzalba por un grupo organizado de individuos que quieren sembrar el cao</td></tr><tr class=""><td>00:36</td><td>19</td><td><span class="mut">—</span></td><td>celudio entre los peruanos. A esa misma hora, el Congreso de la República de Batía el adelanto</td></tr><tr class=""><td>00:45</td><td>18</td><td><span class="mut">—</span></td><td>de elecciones al 2023 y, como ya sabemos, a esta hora un debate estere que no se ha llegado</td></tr><tr class=""><td>00:54</td><td>23</td><td><span class="mut">—</span></td><td>a nada concreto, excepto la reconsideración que mañana va a debatirse y que esperamos merezca</td></tr><tr class=""><td>01:04</td><td>26</td><td><span class="mut">—</span></td><td>a una segunda reflexión, dada la gravedad de la situación. Reitero que este vacío es inaceptable</td></tr><tr class=""><td>01:11</td><td>19</td><td><span class="mut">—</span></td><td>para el Perú. Las autoridades que representamos al Estado tenemos el deber de proteger a todas</td></tr><tr class=""><td>01:21</td><td>26</td><td><span class="mut">—</span></td><td>y todos los peruanos, salvaguardando la seguridad del país y garantizando la tranquilidad y la</td></tr><tr class=""><td>01:29</td><td>18</td><td><span class="mut">—</span></td><td>paso social de nuestro querido Perú y esta responsabilidad no lo exceptúa al Congreso</td></tr><tr class=""><td>01:35</td><td>24</td><td><span class="mut">—</span></td><td>de la República, hermanas y hermanos. Depende única y exclusivamente del Congreso de la República,</td></tr><tr class=""><td>01:45</td><td>63</td><td><span class="tema">Cronograma Electoral y Mandato Presidencial</span></td><td>la responsabilidad de aprobar el adelanto de elecciones para este año 2023. Por ello anuncio que</td></tr><tr class=""><td>01:53</td><td>20</td><td><span class="mut">—</span></td><td>de no prosperar el consenso en el Congreso el día de mañana para debatir el adelanto</td></tr><tr class=""><td>01:59</td><td>33</td><td><span class="mut">—</span></td><td>de elecciones al 2023, el ejecutivo estará presentando inmediatamente dos iniciativas legislativas</td></tr><tr class=""><td>02:09</td><td>58</td><td><span class="tema">Reforma Constitucional</span></td><td>con carácter urgencia. La primera debatir una reforma constitucional para que las elecciones</td></tr><tr class=""><td>02:19</td><td>27</td><td><span class="mut">—</span></td><td>generales sean indefectiblemente este año 2023. La primera vuelta en octubre y la segunda</td></tr><tr class=""><td>02:28</td><td>35</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>de ser el caso en diciembre. Estas cuestiones implican, como es evidente, una reforma constitucional</td></tr><tr class=""><td>02:36</td><td>26</td><td><span class="mut">—</span></td><td>que incorpore disposiciones transitorias especiales a efecto de regular la situación de excepción</td></tr><tr class=""><td>02:44</td><td>27</td><td><span class="mut">—</span></td><td>descrita. La propuesta aborda fundamentalmente los siguientes supuestos. Se establece el recorto</td></tr><tr class=""><td>02:53</td><td>19</td><td><span class="mut">—</span></td><td>del periodo presidencial de los congresistas de la República y de los representantes ante el</td></tr><tr class=""><td>03:00</td><td>48</td><td><span class="mut">Reitera: Cronograma Electoral y Mandato Presidencial</span></td><td>Parlamento Andino, elegidos en las elecciones generales del 2021. Se dispone además que</td></tr><tr class=""><td>03:08</td><td>40</td><td><span class="mut">Reitera: Cronograma Electoral y Mandato Presidencial</span></td><td>el presidente de la República convoque a elecciones generales para el segundo domingo</td></tr><tr class=""><td>03:14</td><td>26</td><td><span class="mut">—</span></td><td>de octubre de este año 2023. El Congreso de la República puede aprobar otras leyes necesarias</td></tr><tr class=""><td>03:23</td><td>33</td><td><span class="mut">Reitera: Cronograma Electoral y Mandato Presidencial</span></td><td>para la realización de las elecciones generales del 2023. Hasta el 28 de febrero de este año,</td></tr><tr class=""><td>03:34</td><td>19</td><td><span class="mut">—</span></td><td>no siendo de aplicación el plazo dispuesto en el artículo 4 de la ley orgánica de lecciones</td></tr><tr class=""><td>03:40</td><td>26</td><td><span class="mut">—</span></td><td>estimados compatriotas. Esta propuesta normativa responde a la imperiosa necesidad de mejorar los</td></tr><tr class=""><td>03:51</td><td>23</td><td><span class="mut">—</span></td><td>niveles de legitimidad democrática de la representación política del país, situación que va a permitir</td></tr><tr class=""><td>03:59</td><td>40</td><td><span class="mut">Reitera: Seguridad y Paz Social</span></td><td>a la población canalizar institucionalmente y no por la violencia sus principales demandas</td></tr><tr class=""><td>04:07</td><td>29</td><td><span class="mut">—</span></td><td>a la agenda política nacional. La segunda propuesta es un proyecto de ley que está destinado</td></tr><tr class=""><td>04:14</td><td>17</td><td><span class="mut">—</span></td><td>a sanjar de una vez por todas el debate sobre la reforma de la Constitución tema que es permanentemente</td></tr><tr class=""><td>04:20</td><td>21</td><td><span class="mut">—</span></td><td>utilizado por algunas fuerzas políticas para menos cavar cualquier salida democrática la</td></tr><tr class=""><td>04:27</td><td>32</td><td><span class="mut">—</span></td><td>actual situación. Concretamente me refiero de proponer que el próximo Congreso elegido le encarga</td></tr><tr class=""><td>04:35</td><td>40</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>la Comisión de Constitución la Reforma Total de la Constitución de 1993. Este proyecto de ley</td></tr><tr class=""><td>04:43</td><td>16</td><td><span class="mut">—</span></td><td>calza perfectamente en la expectativa que tiene el otro sector del Congreso que también</td></tr><tr class=""><td>04:48</td><td>33</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>quiere hacer reformas políticas mediante una asamblea constituyente. Como ya lo dije, ya no habría</td></tr><tr class=""><td>04:56</td><td>33</td><td><span class="mut">Reitera: Cronograma Electoral y Mandato Presidencial</span></td><td>más pretextos para que esto se ve este adelanto de elecciones este 2023. ¿Qué proponemos?</td></tr><tr class=""><td>05:05</td><td>30</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>En primer lugar, que el proceso de reforma total de la Constitución de 1993 tiene su vaso legal</td></tr><tr class=""><td>05:15</td><td>16</td><td><span class="mut">—</span></td><td>en la ley que está vigente, la 27.600 publicada el 16 de diciembre del 2001 y que dice esta ley.</td></tr><tr class=""><td>05:26</td><td>34</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>Que el Congreso proponga un proyecto de reforma total de la Constitución tomando en cuenta la</td></tr><tr class=""><td>05:32</td><td>28</td><td><span class="mut">—</span></td><td>Constitución histórica del Perú. Tras su aprobación, por el Congreso será sometida referéndum para</td></tr><tr class=""><td>05:41</td><td>19</td><td><span class="mut">—</span></td><td>que el pueblo decida si la reforma total se aprueba o no. La propuesta del ejecutivo con esta iniciativa</td></tr><tr class=""><td>05:49</td><td>22</td><td><span class="mut">—</span></td><td>legislativa busca una amplia participación de la ciudadanía en especial de aquellos sectores</td></tr><tr class=""><td>05:56</td><td>19</td><td><span class="mut">—</span></td><td>más excluidos de la sociedad. De este modo, todas las personas e instituciones podrán presentar</td></tr><tr class=""><td>06:04</td><td>29</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>sus anteproyectos o sus aportes al Congreso de la República. Además, la Comisión de Constitución</td></tr><tr class=""><td>06:11</td><td>23</td><td><span class="mut">—</span></td><td>deberá promover la participación activa de la población en el debate para el diseño y</td></tr><tr class=""><td>06:18</td><td>39</td><td><span class="mut">Reitera: Reforma Constitucional</span></td><td>aprobación de la reforma constitucional. Señoras y señores congresistas, tienen que entender</td></tr><tr class=""><td>06:26</td><td>21</td><td><span class="mut">—</span></td><td>su responsabilidad histórica. El día de mañana tienen la oportunidad de ganarse la confianza</td></tr><tr class=""><td>06:34</td><td>17</td><td><span class="mut">—</span></td><td>del país, atendiendo esta demanda tan esperada por el pueblo peruano. Voten por el Perú, a favor del</td></tr><tr class=""><td>06:44</td><td>27</td><td><span class="mut">—</span></td><td>país adelantando las elecciones al 2023 y, digamos, le al Perú entero con la más alta responsabilidad</td></tr><tr class=""><td>06:53</td><td>18</td><td><span class="mut">—</span></td><td>que nos vamos todos. Muchas gracias. Buenas noches.</td></tr></tbody></table>
-</section>
-
-<section class="card">
-    <details><summary>Bitácora de Ejecución del Sistema (LangGraph Logs)</summary>
-    <ul class="log-list"><li class="log-item"><span><span class="log-sup">[Supervisor c1] -&gt; ingestion_transcription: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.</span></span></li><li class="log-item"><span><span class="log-agent">[Transcription] 51 segmentos cargados desde Discurso Dina Boluarte 30 de enero de 2023.srt</span></span></li><li class="log-item"><span><span class="log-sup">[Supervisor c2] -&gt; promise_extraction: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.</span></span></li><li class="log-item"><span><span class="log-agent">[PromiseExtractor] 25 promesas y compromisos de Estado detectados.</span></span></li><li class="log-item"><span><span class="log-sup">[Supervisor c3] -&gt; linguistic_analysis: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.</span></span></li><li class="log-item"><span><span class="log-agent">[Linguistic] 749 palabras analizadas en categorías LIWC.</span></span></li><li class="log-item"><span>[linguistic_analysis] 0.03s</span></li><li class="log-item"><span><span class="log-sup">[Supervisor c4] -&gt; syntactic_analysis: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.</span></span></li><li class="log-item"><span><span class="log-agent">[Syntactic] Opacidad media Fog Index: 61.5/100</span></span></li><li class="log-item"><span><span class="log-sup">[Supervisor c5] -&gt; factual_audit: Métricas estilísticas completas y 25 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.</span></span></li><li class="log-item"><span><span class="log-agent">[FactualAlignment] Cruce RAG MEF/BCRP + ChromaDB: discrepancia media 22.2/100, contraste político (3 izq / 3 der), sectores omitidos: Salud Pública y Hospitales, Desarrollo Territorial Andino y Regiones, Educación e Infraestructura Escolar, Reactivación Agraria e Hídrica.</span></span></li><li class="log-item"><span>[factual_audit] 1.25s</span></li><li class="log-item"><span><span class="log-sup">[Supervisor c6] -&gt; judge_consolidation: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.</span></span></li><li class="log-item"><span><span class="log-agent">[Juez] Orquestación cerrada por Algoritmo Heurístico Agéntico Multi-Modal: Índice=47.4 -&gt; neutral</span></span></li><li class="log-item"><span>[judge_consolidation] 0.04s</span></li><li class="log-item"><span><span class="log-sup">[Supervisor c7] -&gt; report_generation: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.</span></span></li></ul>
-    <h3>Alertas de Degradación Controlada</h3><ul><li>Falla de inferencia en el modelo de Machine Learning: &#x27;LogisticRegression&#x27; object has no attribute &#x27;multi_class&#x27;</li></ul>
+    <details>
+      <summary>📅 Ajustar periodo manualmente</summary>
+      <div style="margin-top:10px">
+        <label for="yearInput">Año del discurso (N) — vacío = autodetectar</label>
+        <input type="number" id="yearInput" min="2016" max="2030" placeholder="Autodetectar del origen">
+      </div>
     </details>
-</section>
-</main></body></html>
+    <div class="info-box">
+      <strong>Capas Clean Architecture activas:</strong><br>
+      <code>Presentación (Web)</code> → <code>Aplicación (UseCase)</code> → <code>Adaptadores</code> → <code>Infraestructura (LangGraph)</code>
+    </div>
+    <a class="btn btn-sec" href="reporte_estatico.html" target="_blank" style="text-align:center;justify-content:center">📊 Ver Reporte Estático (index.html)</a>
+    <div class="mut" id="apiHealthBadge">Conectando con backend Azure...</div>
+  </aside>
+
+  <main>
+    <h1>🎙️ Analizador Agéntico Multiagente de Discursos Presidenciales</h1>
+    <div class="mut">Interfaz Web bajo Clean Architecture · Orquestación Multi-Agente, ChromaDB RAG y Reporte Forense</div>
+    <hr>
+
+    <div class="card">
+      <h3>📁 Cargar Archivo Multimedia, YouTube o Corpus</h3>
+      <div class="radio-group" id="sourceRadios">
+        <label class="radio-pill active" onclick="seleccionarModo('youtube', this)">
+          <input type="radio" name="srcMode" value="youtube" checked> 🌐 Enlace de YouTube (Discursos largos)
+        </label>
+        <label class="radio-pill" onclick="seleccionarModo('corpus', this)">
+          <input type="radio" name="srcMode" value="corpus"> 📂 Corpus local (videos/)
+        </label>
+        <label class="radio-pill" onclick="seleccionarModo('upload', this)">
+          <input type="radio" name="srcMode" value="upload"> ⬆️ Subir archivo (.mp4 / .srt)
+        </label>
+      </div>
+
+      <div id="box-youtube">
+        <label for="ytUrlInput">Pega el enlace del video presidencial en YouTube</label>
+        <input type="text" id="ytUrlInput" placeholder="https://youtube.com...">
+        <div class="mut" style="margin-top:6px">✅ Se extraerán automáticamente los subtítulos completos del discurso sin límite de duración.</div>
+      </div>
+
+      <div id="box-corpus" class="hidden">
+        <label for="corpusSelect">Archivos disponibles en videos/</label>
+        <select id="corpusSelect"><option value="">Cargando corpus desde Azure...</option></select>
+      </div>
+
+      <div id="box-upload" class="hidden">
+        <label for="fileInput">Selecciona un video presidencial (.mp4, .mkv, .webm) o subtítulos (.srt, .vtt)</label>
+        <input type="file" id="fileInput" accept=".mp4,.mkv,.mov,.avi,.webm,.srt,.vtt">
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn" id="btnRun" onclick="iniciarAuditoria()">🚀 Iniciar Auditoría Forense Computacional</button>
+      </div>
+      <div id="statusArea" style="margin-top:12px"></div>
+    </div>
+        <div id="dashboard" class="hidden">
+      <hr>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="mut">Dictamen</div><div class="kpi-val" id="kLabel">-</div></div>
+        <div class="kpi"><div class="mut">Índice IOF</div><div class="kpi-val" id="kIof">-</div></div>
+        <div class="kpi"><div class="mut">Confianza</div><div class="kpi-val" id="kConf">-</div></div>
+        <div class="kpi"><div class="mut">Arquitectura</div><div class="kpi-val" style="font-size:18px" id="kArch">-</div></div>
+      </div>
+
+      <div id="hitlBanner" class="ok-box hidden"></div>
+
+      <div id="supervisorPanel" class="card hidden">
+        <h2>🧭 Gobernanza del Agente Supervisor (Clean Architecture)</h2>
+        <div class="kpi-grid" id="supKpis"></div>
+        <div id="supTableContainer" style="overflow-x:auto"></div>
+      </div>
+
+      <div id="planPanel" class="card hidden">
+        <h2>🗺️ Plan de Verificación (Plan-and-Execute)</h2>
+        <div class="kpi-grid" id="planKpis"></div>
+        <div id="planTableContainer" style="overflow-x:auto"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏛️ Auditoría Factual RAG por Sector, Cumplimiento Actual y Línea de Tiempo</h2>
+        <div id="sectorFilterBox" class="hidden" style="max-width:340px;margin-bottom:14px">
+          <label for="sectorFilter">Filtrar auditoría por sector gubernamental:</label>
+          <select id="sectorFilter" onchange="filtrarSectores()"></select>
+        </div>
+        <div id="sectorCardsContainer"></div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="card" style="margin-top:0">
+          <h2>🚨 Omisiones Sectoriales</h2>
+          <div id="omissionsContainer"></div>
+        </div>
+        <div class="card" style="margin-top:0">
+          <h2>⚖️ Contraste ChromaDB (Izquierda vs. Derecha)</h2>
+          <div class="spec-grid">
+            <div class="spec-col">
+              <h3>🔴 Perspectiva Izquierda / Crítica</h3>
+              <div id="leftWingContainer"></div>
+            </div>
+            <div class="spec-col">
+              <h3>🔵 Perspectiva Derecha / Oficialista</h3>
+              <div id="rightWingContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🖥️ Vista Previa del Dashboard Forense (report.html) y Datos</h2>
+        <div style="margin-bottom:10px">
+          <button class="btn btn-sec" onclick="descargarJson()">⬇️ Descargar result.json</button>
+          <button class="btn btn-sec" onclick="descargarHtml()">⬇️ Descargar report.html</button>
+        </div>
+        <iframe id="reportFrame" title="Reporte Forense"></iframe>
+      </div>
+    </div>
+  </main>
+<script>
+  const API_BASE = "https://auditoria-discursos-upao-brb0a6c9h9a5bnfw.brazilsouth-01.azurewebsites.net/";
+  let currentMode = "youtube";
+  let lastResult = null;
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  }
+
+  function seleccionarModo(mode, el) {
+    currentMode = mode;
+    document.querySelectorAll(".radio-pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    ["youtube","corpus","upload"].forEach(m => {
+      document.getElementById("box-" + m).classList.toggle("hidden", m !== mode);
+    });
+  }
+
+  async function inicializar() {
+    const badge = document.getElementById("apiHealthBadge");
+    try {
+      const res = await fetch(`${API_BASE}/`);
+      if (res.ok) badge.innerHTML = `<span style="color:#4ade80">● Backend Azure Activo</span>`;
+    } catch (e) {
+      badge.innerHTML = `<span style="color:#f87171">● Sin conexión a Azure</span>`;
+    }
+
+    try {
+      const vRes = await fetch(`${API_BASE}/api/videos`);
+      const files = await vRes.json();
+      const sel = document.getElementById("corpusSelect");
+      sel.innerHTML = files.length
+        ? files.map(f => `<option value="${esc(f)}" ${f.includes("Dina Boluarte") ? "selected" : ""}>${esc(f)}</option>`).join("")
+        : `<option value="">No hay archivos en videos/</option>`;
+    } catch (e) {
+      document.getElementById("corpusSelect").innerHTML = `<option value="">Error cargando corpus</option>`;
+    }
+  }
+
+  async function iniciarAuditoria() {
+    const btn = document.getElementById("btnRun");
+    const status = document.getElementById("statusArea");
+    const arch = document.getElementById("archSelect").value;
+    const algo = document.getElementById("algoSelect").value;
+    const speaker = document.getElementById("speakerInput").value.trim() || null;
+    const yearVal = parseInt(document.getElementById("yearInput").value) || null;
+
+    btn.disabled = true;
+    status.innerHTML = `<div class="info-box">⏳ Ejecutando flujo bajo <strong>${esc(arch)}</strong> e invocando agentes especialistas en Azure...</div>`;
+
+    try {
+      let payload = { speaker, architecture: arch, algorithm_mode: algo, speech_year: yearVal, output_dir: "results" };
+
+      if (currentMode === "youtube") {
+        const url = document.getElementById("ytUrlInput").value.trim();
+        if (!url) throw new Error("Pega un enlace de YouTube válido.");
+        payload.youtube_url = url;
+      } else if (currentMode === "upload") {
+        const fileInput = document.getElementById("fileInput");
+        if (!fileInput.files.length) throw new Error("Selecciona un archivo .mp4 o .srt primero.");
+        status.innerHTML = `<div class="info-box">⬆️ Subiendo archivo al servidor Azure...</div>`;
+        const fd = new FormData();
+        fd.append("file", fileInput.files[0]);
+        const upRes = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: fd });
+        const upData = await upRes.json();
+        if (!upRes.ok) throw new Error(upData.detail || "Error al subir el archivo.");
+        payload.video_path = upData.video_path;
+      } else {
+        const vp = document.getElementById("corpusSelect").value;
+        if (!vp) throw new Error("Selecciona un archivo del corpus.");
+        payload.video_path = vp;
+      }
+
+      const res = await fetch(`${API_BASE}/api/analizar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "No se pudo completar el análisis.");
+
+      lastResult = data;
+      renderizarResultados(data);
+      status.innerHTML = `<div class="ok-box">✅ ¡Auditoría Finalizada con Éxito! · Orador: <strong>${esc(data.speaker)}</strong> · Periodo: <strong>${esc(data.resolved_year || yearVal || "Auto")}</strong></div>`;
+    } catch (err) {
+      status.innerHTML = `<div class="bad-box">❌ No se pudo completar el análisis: ${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderizarResultados(r) {
+    document.getElementById("dashboard").classList.remove("hidden");
+    const v = r.verdict || {};
+    const label = String(v.label || "N/A").toUpperCase();
+    const kLabel = document.getElementById("kLabel");
+    kLabel.textContent = label;
+    kLabel.style.color = label === "TRUTH" ? "var(--ok)" : label === "DEVIATION" ? "var(--bad)" : "var(--mid)";
+
+    const op = v.opacity_index;
+    document.getElementById("kIof").textContent = (typeof op === "number") ? `${op.toFixed(1)}/100` : "n/d";
+    const conf = (typeof v.confidence === "number") ? `${Math.round(v.confidence * 100)}%` : "80%";
+    document.getElementById("kConf").textContent = conf;
+    document.getElementById("kArch").textContent = r.architecture || "-";
+
+    const hitl = document.getElementById("hitlBanner");
+    if (r.hitl_approved || r.architecture === "supervisor-hitl") {
+      hitl.classList.remove("hidden");
+      hitl.innerHTML = `🛡️ <strong>Control Perimetral Human-in-the-Loop (HITL) Activo:</strong> Estado: <strong>${esc(r.hitl_status || "APPROVED")}</strong> · Validado por: <strong>${esc(r.hitl_reviewer || "Auditor Forense Institucional")}</strong> · Checkpoint: <code>${esc(r.hitl_checkpoint || "pre_report_approval")}</code>`;
+    } else {
+      hitl.classList.add("hidden");
+    }
+
+    const supPanel = document.getElementById("supervisorPanel");
+    const trace = r.supervisor_trace || [];
+    const metrics = r.supervisor_metrics || {};
+    if (trace.length || Object.keys(metrics).length || ["supervisor","supervisor-hitl"].includes(r.architecture)) {
+      supPanel.classList.remove("hidden");
+      const workers = metrics.workers_called || trace.map(s => s.assigned_worker || s.next_worker).filter(w => w && w !== "FINISH");
+      document.getElementById("supKpis").innerHTML = `
+        <div class="kpi"><div class="mut">Ciclos de control</div><div class="kpi-val">${metrics.total_cycles || trace.length}</div></div>
+        <div class="kpi"><div class="mut">Especialistas convocados</div><div class="kpi-val">${workers.length}</div></div>
+        <div class="kpi"><div class="mut">Alertas críticas</div><div class="kpi-val">${metrics.critical_discrepancies_detected || 0}</div></div>
+        <div class="kpi"><div class="mut">Topología</div><div class="kpi-val" style="font-size:18px">Hub &amp; Spoke</div></div>`;
+      const rows = trace.map(s => `<tr><td>${esc(s.cycle)}</td><td>${esc(s.phase)}</td><td><strong>${esc(s.assigned_worker || s.next_worker || s.worker || "-")}</strong></td><td>${s.critical_alert ? "⚠ CRÍTICA" : "Normal"}</td><td>${esc(s.rationale)}</td></tr>`).join("");
+      document.getElementById("supTableContainer").innerHTML = `<table class="tbl"><thead><tr><th>Ciclo</th><th>Fase</th><th>Especialista</th><th>Alerta</th><th>Motivo / Directiva</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      supPanel.classList.add("hidden");
+    }
+
+    const planPanel = document.getElementById("planPanel");
+    if (r.plan_metrics) {
+      planPanel.classList.remove("hidden");
+      const pm = r.plan_metrics;
+      document.getElementById("planKpis").innerHTML = `
+        <div class="kpi"><div class="mut">Pasos planificados</div><div class="kpi-val">${pm.planned_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Pasos resueltos</div><div class="kpi-val">${pm.resolved_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Replanificaciones</div><div class="kpi-val">${pm.replanned_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Cobertura</div><div class="kpi-val">${Math.round((pm.coverage || 0) * 100)}%</div></div>`;
+      const prows = (r.plan || []).map(st => `<tr><td>${esc(st.step)}</td><td>${esc(String(st.claim || "").slice(0, 120))}</td><td>${esc(st.resolution || st.status)}</td><td>${esc(st.source || "—")}</td></tr>`).join("");
+      document.getElementById("planTableContainer").innerHTML = `<table class="tbl"><thead><tr><th>Paso</th><th>Afirmación</th><th>Resolución</th><th>Fuente</th></tr></thead><tbody>${prows}</tbody></table>`;
+    } else {
+      planPanel.classList.add("hidden");
+    }
+
+    const cards = r.sector_audit_cards || [];
+    const filterBox = document.getElementById("sectorFilterBox");
+    if (cards.length) {
+      filterBox.classList.remove("hidden");
+      const sectors = ["Todos los sectores", ...new Set(cards.map(c => c.sector || "General"))];
+      document.getElementById("sectorFilter").innerHTML = sectors.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    } else {
+      filterBox.classList.add("hidden");
+    }
+    pintarTarjetasSectores(cards);
+
+    const omits = r.omitted_topics || [];
+    document.getElementById("omissionsContainer").innerHTML = omits.length
+      ? omits.map(t => `<div class="warn-box">⚠️ Sector omitido: <strong>${esc(t)}</strong></div>`).join("")
+      : `<div class="ok-box">✅ El discurso cubrió todos los sectores críticos monitoreados.</div>`;
+
+    const left = r.left_wing_evidence || [];
+    const right = r.right_wing_evidence || [];
+    document.getElementById("leftWingContainer").innerHTML = left.length
+      ? left.map(i => `<div class="spec-item"><div class="mut">${esc(i.source_channel || "Fuente")} · ${esc(i.related_topic || "General")}</div><p style="margin:5px 0 0">“${esc(i.excerpt)}”</p></div>`).join("")
+      : `<div class="mut">Sin evidencias recuperadas en este eje.</div>`;
+
+    document.getElementById("rightWingContainer").innerHTML = right.length
+      ? right.map(i => `<div class="spec-item"><div class="mut">${esc(i.source_channel || "Fuente")} · ${esc(i.related_topic || "General")}</div><p style="margin:5px 0 0">“${esc(i.excerpt)}”</p></div>`).join("")
+      : `<div class="mut">Sin evidencias recuperadas en este eje.</div>`;
+          const iframe = document.getElementById("reportFrame");
+    if (r.report_html_content) {
+      iframe.srcdoc = r.report_html_content;
+    } else if (r.report_html_path) {
+      iframe.src = `${API_BASE}/api/reporte-html?path=${encodeURIComponent(r.report_html_path)}`;
+    }
+  }
+
+  function filtrarSectores() {
+    if (!lastResult) return;
+    const sel = document.getElementById("sectorFilter").value;
+    const cards = lastResult.sector_audit_cards || [];
+    pintarTarjetasSectores(sel === "Todos los sectores" ? cards : cards.filter(c => c.sector === sel));
+  }
+
+  function pintarTarjetasSectores(cards) {
+    const container = document.getElementById("sectorCardsContainer");
+    if (!cards.length) {
+      container.innerHTML = `<div class="info-box">No se detectaron promesas sectoriales específicas en este fragmento del discurso.</div>`;
+      return;
+    }
+    container.innerHTML = cards.map(c => {
+      const est = c.estado_actual || "Parcial";
+      const badge = est === "Cumplido" ? "🟢 CUMPLIDO" : est === "Incumplido" ? "🔴 INCUMPLIDO" : est === "Sin datos" ? "⚪ SIN EVIDENCIA" : "🟡 CUMPLIMIENTO PARCIAL";
+      const tl = (c.timeline || []).map((h, idx) => {
+        const parts = String(h).split("|");
+        const fecha = parts.length > 1 ? parts[0].trim() : `Hito ${idx + 1}`;
+        const det = parts.length > 1 ? parts.slice(1).join("|").trim() : String(h);
+        return `<div class="tl-step"><span class="tl-node"></span><div class="tl-date">${esc(fecha)}</div><div class="tl-card">${esc(det)}</div></div>`;
+      }).join("");
+
+      return `
+        <div class="card" style="background:var(--card2)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <h3 style="margin:0">📌 Sector: ${esc(c.sector)} — ${badge}</h3>
+            <span class="mut">Discrepancia Factual: <strong>${Number(c.discrepancy_score || 0).toFixed(1)}/100</strong></span>
+          </div>
+          <p><strong>Afirmación en el discurso (seg. ${Number(c.timestamp_start || 0).toFixed(1)}s):</strong> <em>“${esc(c.promise_excerpt)}”</em></p>
+          <p><strong>Evidencia Oficial Actual (${esc(c.source || "Fuente Oficial")}):</strong> ${esc(c.evidencia_actual || "")}</p>
+          ${tl ? `<div><strong>⏳ Línea de Tiempo Histórica del Compromiso</strong><div class="tl-track">${tl}</div></div>` : ""}
+        </div>`;
+    }).join("");
+  }
+
+  function descargarJson() {
+    if (!lastResult) return;
+    const payload = lastResult.report_json_data || lastResult;
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "result.json";
+    a.click();
+  }
+
+  function descargarHtml() {
+    if (!lastResult || !lastResult.report_html_content) return;
+    const blob = new Blob([lastResult.report_html_content], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "report.html";
+    a.click();
+  }
+
+  window.addEventListener("DOMContentLoaded", inicializar);
+</script>
+</body>
+</html>
+
+
+
+
