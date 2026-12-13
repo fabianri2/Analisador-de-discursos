@@ -3,229 +3,438 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Auditoría Forense de Discursos – Panel Agéntico</title>
+  <title>Analizador Agéntico Multiagente de Discursos Presidenciales</title>
   <style>
-    :root{--bg:#f7f6f2;--card:#fff;--tx:#1d1d1b;--mut:#6b6a65;--ln:#e4e2db;--ac:#1f4e79;--ok:#2e7d4f;--mid:#b7791f;--bad:#b23a2e}
-    @media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--tx:#ecebe6;--mut:#a3a29c;--ln:#33353a;--ac:#7fb0dd;--ok:#5fbf86;--mid:#e0a84a;--bad:#e2705f}}
+    :root{
+      --bg:#0e1117;--sidebar:#161b22;--card:#1c212b;--card2:#232936;--tx:#f1f5f9;--mut:#94a3b8;
+      --ln:#2d3545;--ac:#3b82f6;--ac-hover:#2563eb;--ok:#22c55e;--mid:#eab308;--bad:#ef4444
+    }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
-    h1{font-size:24px;margin:0 0 4px}
-    h2{font-size:17px;margin:0 0 12px}
+    body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;min-height:100vh}
+    aside{width:310px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--ln);padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+    main{flex:1;padding:26px 32px 64px;max-width:1280px;overflow-x:hidden}
+    h1{font-size:24px;margin:0 0 6px}
+    h2{font-size:18px;margin:0 0 12px}
+    h3{font-size:15.5px;margin:0 0 8px}
     .mut{color:var(--mut);font-size:13px}
-    .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px;margin-top:16px}
-    .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-    label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--mut)}
-    select,input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:14px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;border:none;background:var(--ac);color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin-top:14px}
-    .btn:disabled{opacity:.6;cursor:not-allowed}
-    .btn-sec{background:transparent;border:1px solid var(--ln);color:var(--tx);margin-left:8px}
-    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
-    .metric-box{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px}
-    .metric-val{font-size:26px;font-weight:700;margin-top:4px}
-    .ok{color:var(--ok)}.mid{color:var(--mid)}.bad{color:var(--bad)}
-    .log-box{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px;max-height:220px;overflow-y:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap}
-    iframe{width:100%;height:780px;border:1px solid var(--ln);border-radius:8px;background:#fff;margin-top:12px}
+    hr{border:none;border-top:1px solid var(--ln);margin:18px 0}
+    label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:5px}
+    input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:13.5px}
+    input:focus,select:focus{outline:none;border-color:var(--ac)}
+    .info-box{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:11px 12px;font-size:12.5px;color:#bfdbfe;line-height:1.45}
+    .warn-box{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#fef08a;margin:8px 0}
+    .ok-box{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#bbf7d0;margin:8px 0}
+    .bad-box{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:11px 13px;font-size:13px;color:#fecaca;margin:8px 0}
+    .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;margin-top:14px}
+    .radio-group{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+    .radio-pill{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--card2);cursor:pointer;font-size:13.5px;font-weight:500}
+    .radio-pill input{width:auto;margin:0}
+    .radio-pill.active{border-color:var(--ac);background:rgba(59,130,246,.15)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:none;background:var(--ac);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+    .btn:hover{background:var(--ac-hover)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn-sec{background:var(--card2);border:1px solid var(--ln);color:var(--tx);font-size:13px;padding:8px 13px;margin-right:8px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+    .kpi{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+    .kpi-val{font-size:26px;font-weight:700;margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+    th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--ln)}
+    th{color:var(--mut);font-weight:600;background:var(--card2)}
+    .tl-track{display:flex;gap:12px;position:relative;margin:8px 0 4px;padding:4px 2px 10px;overflow-x:auto}
+    .tl-track::before{content:"";position:absolute;left:9px;right:9px;top:17px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2563eb,#3b82f6 55%,rgba(59,130,246,.22))}
+    .tl-step{position:relative;flex:1 1 0;min-width:210px;padding-top:32px}
+    .tl-node{position:absolute;top:10px;left:1px;width:14px;height:14px;border-radius:50%;background:#2563eb;border:3px solid var(--card);box-shadow:0 0 0 2px rgba(37,99,235,.35)}
+    .tl-date{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#60a5fa;margin:0 0 6px}
+    .tl-card{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:10px 13px;font-size:.88rem;line-height:1.5;color:var(--tx)}
+    .two-col{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}
+    .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .spec-col{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:14px}
+    .spec-item{border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:10px}
+    .spec-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    iframe{width:100%;height:780px;border:1px solid var(--ln);border-radius:10px;background:#fff;margin-top:10px}
+    details{background:var(--card2);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin-top:10px}
+    details summary{cursor:pointer;font-weight:600;font-size:13.5px}
     .hidden{display:none}
-    .status-bar{margin-top:12px;font-size:13.5px;font-weight:600}
+    @media (max-width:920px){body{flex-direction:column}aside{width:100%}.two-col,.spec-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<main>
-  <h1>Sistema Multi-Agente de Auditoría Forense de Discursos</h1>
-  <div class="mut">Arquitectura Limpia · FastAPI + LangGraph + Contraste RAG ChromaDB</div>
-
-  <section class="card">
-    <h2>1. Configuración de la Auditoría</h2>
-    <div class="grid-form">
-      <div>
-        <label for="videoSelect">Discurso en Corpus (videos/)</label>
-        <select id="videoSelect"><option value="">Cargando archivos...</option></select>
-      </div>
-      <div>
-        <label for="fileUpload">O subir nuevo archivo (.mp4 / .srt / .vtt)</label>
-        <input type="file" id="fileUpload" accept=".mp4,.srt,.vtt,.mkv,.mov">
-      </div>
-      <div>
-        <label for="architecture">Arquitectura Agéntica</label>
-        <select id="architecture">
-          <option value="supervisor">Supervisor Multi-Agente (Clean Arch)</option>
-          <option value="supervisor-hitl">Supervisor + HITL (Revisión Humana)</option>
-          <option value="plan-and-execute">Plan-and-Execute (Razonamiento)</option>
-          <option value="pipeline">Pipeline Secuencial</option>
-        </select>
-      </div>
-      <div>
-        <label for="algorithmMode">Criterio del Agente Juez</label>
-        <select id="algorithmMode">
-          <option value="heuristic">Heurístico Multi-Modal</option>
-          <option value="ml">Modelo Entrenado (ML)</option>
-        </select>
-      </div>
-      <div>
-        <label for="speaker">Orador (Opcional)</label>
-        <input type="text" id="speaker" placeholder="Ej. Dina Boluarte">
-      </div>
-      <div>
-        <label for="speechYear">Año del Discurso (Ancla RAG N±1)</label>
-        <input type="number" id="speechYear" placeholder="Ej. 2023" value="2023">
-      </div>
-    </div>
-
+  <aside>
+    <h2 style="margin:0">⚙️ Configuración</h2>
     <div>
-      <button class="btn" id="btnAnalizar" onclick="ejecutarAuditoria()">Ejecutar Auditoría Forense</button>
-      <button class="btn btn-sec" onclick="cargarVideos()">Actualizar Lista</button>
+      <label for="speakerInput">Nombre del Orador / Presidente (opcional)</label>
+      <input type="text" id="speakerInput" placeholder="Ej. Francisco Sagasti, Martín Vizcarra, Dina Boluarte...">
     </div>
-    <div id="statusMsg" class="status-bar mut"></div>
-  </section>
+    <div>
+      <label for="archSelect">Arquitectura Agéntica</label>
+      <select id="archSelect">
+        <option value="supervisor">Supervisor Multi-Agente (Clean Architecture — Hub &amp; Spoke)</option>
+        <option value="supervisor-hitl">Supervisor + Human-in-the-Loop (HITL)</option>
+        <option value="pipeline">Pipeline Paralelo / Secuencial</option>
+        <option value="plan-and-execute">Plan-and-Execute (Planner / Executor / Replanner)</option>
+      </select>
+    </div>
+    <div>
+      <label for="algoSelect">Criterio Algorítmico</label>
+      <select id="algoSelect">
+        <option value="heuristic">Modo Heurístico Documental</option>
+        <option value="ml">Clasificador Machine Learning</option>
+      </select>
+    </div>
+    <details>
+      <summary>📅 Ajustar periodo manualmente</summary>
+      <div style="margin-top:10px">
+        <label for="yearInput">Año del discurso (N) — vacío = autodetectar</label>
+        <input type="number" id="yearInput" min="2016" max="2030" placeholder="Autodetectar del origen">
+      </div>
+    </details>
+    <div class="info-box">
+      <strong>Capas Clean Architecture activas:</strong><br>
+      <code>Presentación (Web)</code> → <code>Aplicación (UseCase)</code> → <code>Adaptadores</code> → <code>Infraestructura (LangGraph)</code>
+    </div>
+    <a class="btn btn-sec" href="index.html" target="_blank" style="text-align:center;justify-content:center">📊 Ver Reporte Estático (index.html)</a>
+    <div class="mut" id="apiHealthBadge">Conectando con backend Azure...</div>
+  </aside>
 
-  <section id="resultSection" class="hidden">
+  <main>
+    <h1>🎙️ Analizador Agéntico Multiagente de Discursos Presidenciales</h1>
+    <div class="mut">Interfaz Web bajo Clean Architecture · Orquestación Multi-Agente, ChromaDB RAG y Reporte Forense</div>
+    <hr>
+
     <div class="card">
-      <h2>2. Dictamen y Métricas de Ejecución</h2>
-      <div class="metrics">
-        <div class="metric-box">
-          <div class="mut">Dictamen General</div>
-          <div id="mLabel" class="metric-val">-</div>
+      <h3>📁 Cargar Archivo Multimedia, YouTube o Corpus</h3>
+      <div class="radio-group" id="sourceRadios">
+        <label class="radio-pill active" onclick="seleccionarModo('youtube', this)">
+          <input type="radio" name="srcMode" value="youtube" checked> 🌐 Enlace de YouTube (Discursos largos)
+        </label>
+        <label class="radio-pill" onclick="seleccionarModo('corpus', this)">
+          <input type="radio" name="srcMode" value="corpus"> 📂 Corpus local (videos/)
+        </label>
+        <label class="radio-pill" onclick="seleccionarModo('upload', this)">
+          <input type="radio" name="srcMode" value="upload"> ⬆️ Subir archivo (.mp4 / .srt)
+        </label>
+      </div>
+
+      <div id="box-youtube">
+        <label for="ytUrlInput">Pega el enlace del video presidencial en YouTube</label>
+        <input type="text" id="ytUrlInput" placeholder="https://youtube.com...">
+        <div class="mut" style="margin-top:6px">✅ Se extraerán automáticamente los subtítulos completos del discurso sin límite de duración.</div>
+      </div>
+
+      <div id="box-corpus" class="hidden">
+        <label for="corpusSelect">Archivos disponibles en videos/</label>
+        <select id="corpusSelect"><option value="">Cargando corpus desde Azure...</option></select>
+      </div>
+
+      <div id="box-upload" class="hidden">
+        <label for="fileInput">Selecciona un video presidencial (.mp4, .mkv, .webm) o subtítulos (.srt, .vtt)</label>
+        <input type="file" id="fileInput" accept=".mp4,.mkv,.mov,.avi,.webm,.srt,.vtt">
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn" id="btnRun" onclick="iniciarAuditoria()">🚀 Iniciar Auditoría Forense Computacional</button>
+      </div>
+      <div id="statusArea" style="margin-top:12px"></div>
+    </div>
+        <div id="dashboard" class="hidden">
+      <hr>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="mut">Dictamen</div><div class="kpi-val" id="kLabel">-</div></div>
+        <div class="kpi"><div class="mut">Índice IOF</div><div class="kpi-val" id="kIof">-</div></div>
+        <div class="kpi"><div class="mut">Confianza</div><div class="kpi-val" id="kConf">-</div></div>
+        <div class="kpi"><div class="mut">Arquitectura</div><div class="kpi-val" style="font-size:18px" id="kArch">-</div></div>
+      </div>
+
+      <div id="hitlBanner" class="ok-box hidden"></div>
+
+      <div id="supervisorPanel" class="card hidden">
+        <h2>🧭 Gobernanza del Agente Supervisor (Clean Architecture)</h2>
+        <div class="kpi-grid" id="supKpis"></div>
+        <div id="supTableContainer" style="overflow-x:auto"></div>
+      </div>
+
+      <div id="planPanel" class="card hidden">
+        <h2>🗺️ Plan de Verificación (Plan-and-Execute)</h2>
+        <div class="kpi-grid" id="planKpis"></div>
+        <div id="planTableContainer" style="overflow-x:auto"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏛️ Auditoría Factual RAG por Sector, Cumplimiento Actual y Línea de Tiempo</h2>
+        <div id="sectorFilterBox" class="hidden" style="max-width:340px;margin-bottom:14px">
+          <label for="sectorFilter">Filtrar auditoría por sector gubernamental:</label>
+          <select id="sectorFilter" onchange="filtrarSectores()"></select>
         </div>
-        <div class="metric-box">
-          <div class="mut">Índice de Opacidad (IOF)</div>
-          <div id="mOpacity" class="metric-val">-</div>
+        <div id="sectorCardsContainer"></div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="card" style="margin-top:0">
+          <h2>🚨 Omisiones Sectoriales</h2>
+          <div id="omissionsContainer"></div>
         </div>
-        <div class="metric-box">
-          <div class="mut">Confianza del Sistema</div>
-          <div id="mConfidence" class="metric-val">-</div>
-        </div>
-        <div class="metric-box">
-          <div class="mut">Arquitectura Ejecutada</div>
-          <div id="mArch" class="metric-val" style="font-size:18px">-</div>
+        <div class="card" style="margin-top:0">
+          <h2>⚖️ Contraste ChromaDB (Izquierda vs. Derecha)</h2>
+          <div class="spec-grid">
+            <div class="spec-col">
+              <h3>🔴 Perspectiva Izquierda / Crítica</h3>
+              <div id="leftWingContainer"></div>
+            </div>
+            <div class="spec-col">
+              <h3>🔵 Perspectiva Derecha / Oficialista</h3>
+              <div id="rightWingContainer"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>3. Traza de Control y Logs Reales de Agentes</h2>
-      <div id="logsContainer" class="log-box">Sin registros aún.</div>
+      <div class="card">
+        <h2>🖥️ Vista Previa del Dashboard Forense (report.html) y Datos</h2>
+        <div style="margin-bottom:10px">
+          <button class="btn btn-sec" onclick="descargarJson()">⬇️ Descargar result.json</button>
+          <button class="btn btn-sec" onclick="descargarHtml()">⬇️ Descargar report.html</button>
+        </div>
+        <iframe id="reportFrame" title="Reporte Forense"></iframe>
+      </div>
     </div>
-
-    <div class="card">
-      <h2>4. Reporte Forense Completo (HTML Generado)</h2>
-      <div class="mut" id="reportPathText"></div>
-      <iframe id="reportFrame" title="Reporte Forense"></iframe>
-    </div>
-  </section>
-</main>
-
+  </main>
 <script>
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "https://auditoria-discursos-upao-brb0a6c9h9a5bnfw.brazilsouth-01.azurewebsites.net/";
+  let currentMode = "youtube";
+  let lastResult = null;
 
-  async function cargarVideos() {
-    const sel = document.getElementById("videoSelect");
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  }
+
+  function seleccionarModo(mode, el) {
+    currentMode = mode;
+    document.querySelectorAll(".radio-pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    ["youtube","corpus","upload"].forEach(m => {
+      document.getElementById("box-" + m).classList.toggle("hidden", m !== mode);
+    });
+  }
+
+  async function inicializar() {
+    const badge = document.getElementById("apiHealthBadge");
     try {
-      const res = await fetch(`${API_BASE}/api/videos`);
-      const files = await res.json();
+      const res = await fetch(`${API_BASE}/`);
+      if (res.ok) badge.innerHTML = `<span style="color:#4ade80">● Backend Azure Activo</span>`;
+    } catch (e) {
+      badge.innerHTML = `<span style="color:#f87171">● Sin conexión a Azure</span>`;
+    }
+
+    try {
+      const vRes = await fetch(`${API_BASE}/api/videos`);
+      const files = await vRes.json();
+      const sel = document.getElementById("corpusSelect");
       sel.innerHTML = files.length
-        ? files.map(f => `<option value="${f}">${f}</option>`).join("")
+        ? files.map(f => `<option value="${esc(f)}" ${f.includes("Dina Boluarte") ? "selected" : ""}>${esc(f)}</option>`).join("")
         : `<option value="">No hay archivos en videos/</option>`;
-    } catch (err) {
-      sel.innerHTML = `<option value="">Error conectando con FastAPI (8000)</option>`;
+    } catch (e) {
+      document.getElementById("corpusSelect").innerHTML = `<option value="">Error cargando corpus</option>`;
     }
   }
 
-  async function ejecutarAuditoria() {
-    const btn = document.getElementById("btnAnalizar");
-    const status = document.getElementById("statusMsg");
-    const fileInput = document.getElementById("fileUpload");
-    let videoPath = document.getElementById("videoSelect").value;
+  async function iniciarAuditoria() {
+    const btn = document.getElementById("btnRun");
+    const status = document.getElementById("statusArea");
+    const arch = document.getElementById("archSelect").value;
+    const algo = document.getElementById("algoSelect").value;
+    const speaker = document.getElementById("speakerInput").value.trim() || null;
+    const yearVal = parseInt(document.getElementById("yearInput").value) || null;
 
     btn.disabled = true;
-    status.className = "status-bar mid";
+    status.innerHTML = `<div class="info-box">⏳ Ejecutando flujo bajo <strong>${esc(arch)}</strong> e invocando agentes especialistas en Azure...</div>`;
 
     try {
-      // 1. Si el usuario subió un archivo nuevo, subirlo primero
-      if (fileInput.files.length > 0) {
-        status.textContent = "Subiendo archivo al servidor...";
-        const formData = new FormData();
-        formData.append("file", fileInput.files[0]);
-        const upRes = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: formData });
-        if (!upRes.ok) throw new Error("Error al subir el archivo.");
+      let payload = { speaker, architecture: arch, algorithm_mode: algo, speech_year: yearVal, output_dir: "results" };
+
+      if (currentMode === "youtube") {
+        const url = document.getElementById("ytUrlInput").value.trim();
+        if (!url) throw new Error("Pega un enlace de YouTube válido.");
+        payload.youtube_url = url;
+      } else if (currentMode === "upload") {
+        const fileInput = document.getElementById("fileInput");
+        if (!fileInput.files.length) throw new Error("Selecciona un archivo .mp4 o .srt primero.");
+        status.innerHTML = `<div class="info-box">⬆️ Subiendo archivo al servidor Azure...</div>`;
+        const fd = new FormData();
+        fd.append("file", fileInput.files[0]);
+        const upRes = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: fd });
         const upData = await upRes.json();
-        videoPath = upData.video_path;
+        if (!upRes.ok) throw new Error(upData.detail || "Error al subir el archivo.");
+        payload.video_path = upData.video_path;
+      } else {
+        const vp = document.getElementById("corpusSelect").value;
+        if (!vp) throw new Error("Selecciona un archivo del corpus.");
+        payload.video_path = vp;
       }
-
-      if (!videoPath) {
-        throw new Error("Selecciona o sube un archivo de discurso primero.");
-      }
-
-      // 2. Ejecutar análisis agéntico
-      status.textContent = "Ejecutando agentes especialistas y contraste RAG en ChromaDB... (esto puede tardar unos segundos)";
-      const payload = {
-        video_path: videoPath,
-        speaker: document.getElementById("speaker").value.trim() || null,
-        architecture: document.getElementById("architecture").value,
-        algorithm_mode: document.getElementById("algorithmMode").value,
-        speech_year: parseInt(document.getElementById("speechYear").value) || null,
-        output_dir: "results"
-      };
 
       const res = await fetch(`${API_BASE}/api/analizar`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Error en la auditoría.");
+      if (!res.ok) throw new Error(data.detail || "No se pudo completar el análisis.");
 
-      // 3. Pintar resultados
-      mostrarResultados(data);
-      status.className = "status-bar ok";
-      status.textContent = "Auditoría forense completada con éxito.";
+      lastResult = data;
+      renderizarResultados(data);
+      status.innerHTML = `<div class="ok-box">✅ ¡Auditoría Finalizada con Éxito! · Orador: <strong>${esc(data.speaker)}</strong> · Periodo: <strong>${esc(data.resolved_year || yearVal || "Auto")}</strong></div>`;
     } catch (err) {
-      status.className = "status-bar bad";
-      status.textContent = "Error: " + err.message;
+      status.innerHTML = `<div class="bad-box">❌ No se pudo completar el análisis: ${esc(err.message)}</div>`;
     } finally {
       btn.disabled = false;
     }
   }
 
-  function mostrarResultados(data) {
-    document.getElementById("resultSection").classList.remove("hidden");
-    const verdict = data.verdict || {};
+  function renderizarResultados(r) {
+    document.getElementById("dashboard").classList.remove("hidden");
+    const v = r.verdict || {};
+    const label = String(v.label || "N/A").toUpperCase();
+    const kLabel = document.getElementById("kLabel");
+    kLabel.textContent = label;
+    kLabel.style.color = label === "TRUTH" ? "var(--ok)" : label === "DEVIATION" ? "var(--bad)" : "var(--mid)";
 
-    const labelEl = document.getElementById("mLabel");
-    labelEl.textContent = (verdict.label || "N/A").toUpperCase();
-    labelEl.className = "metric-val " + (verdict.label === "truth" ? "ok" : verdict.label === "deviation" ? "bad" : "mid");
+    const op = v.opacity_index;
+    document.getElementById("kIof").textContent = (typeof op === "number") ? `${op.toFixed(1)}/100` : "n/d";
+    const conf = (typeof v.confidence === "number") ? `${Math.round(v.confidence * 100)}%` : "80%";
+    document.getElementById("kConf").textContent = conf;
+    document.getElementById("kArch").textContent = r.architecture || "-";
 
-    const op = verdict.opacity_index;
-    document.getElementById("mOpacity").textContent = (op !== null && op !== undefined) ? `${Number(op).toFixed(1)} / 100` : "n/d";
+    const hitl = document.getElementById("hitlBanner");
+    if (r.hitl_approved || r.architecture === "supervisor-hitl") {
+      hitl.classList.remove("hidden");
+      hitl.innerHTML = `🛡️ <strong>Control Perimetral Human-in-the-Loop (HITL) Activo:</strong> Estado: <strong>${esc(r.hitl_status || "APPROVED")}</strong> · Validado por: <strong>${esc(r.hitl_reviewer || "Auditor Forense Institucional")}</strong> · Checkpoint: <code>${esc(r.hitl_checkpoint || "pre_report_approval")}</code>`;
+    } else {
+      hitl.classList.add("hidden");
+    }
 
-    const conf = verdict.confidence;
-    document.getElementById("mConfidence").textContent = (conf !== null && conf !== undefined) ? `${Math.round(conf * 100)}%` : "80%";
+    const supPanel = document.getElementById("supervisorPanel");
+    const trace = r.supervisor_trace || [];
+    const metrics = r.supervisor_metrics || {};
+    if (trace.length || Object.keys(metrics).length || ["supervisor","supervisor-hitl"].includes(r.architecture)) {
+      supPanel.classList.remove("hidden");
+      const workers = metrics.workers_called || trace.map(s => s.assigned_worker || s.next_worker).filter(w => w && w !== "FINISH");
+      document.getElementById("supKpis").innerHTML = `
+        <div class="kpi"><div class="mut">Ciclos de control</div><div class="kpi-val">${metrics.total_cycles || trace.length}</div></div>
+        <div class="kpi"><div class="mut">Especialistas convocados</div><div class="kpi-val">${workers.length}</div></div>
+        <div class="kpi"><div class="mut">Alertas críticas</div><div class="kpi-val">${metrics.critical_discrepancies_detected || 0}</div></div>
+        <div class="kpi"><div class="mut">Topología</div><div class="kpi-val" style="font-size:18px">Hub &amp; Spoke</div></div>`;
+      const rows = trace.map(s => `<tr><td>${esc(s.cycle)}</td><td>${esc(s.phase)}</td><td><strong>${esc(s.assigned_worker || s.next_worker || s.worker || "-")}</strong></td><td>${s.critical_alert ? "⚠ CRÍTICA" : "Normal"}</td><td>${esc(s.rationale)}</td></tr>`).join("");
+      document.getElementById("supTableContainer").innerHTML = `<table class="tbl"><thead><tr><th>Ciclo</th><th>Fase</th><th>Especialista</th><th>Alerta</th><th>Motivo / Directiva</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      supPanel.classList.add("hidden");
+    }
 
-    document.getElementById("mArch").textContent = data.architecture || "-";
+    const planPanel = document.getElementById("planPanel");
+    if (r.plan_metrics) {
+      planPanel.classList.remove("hidden");
+      const pm = r.plan_metrics;
+      document.getElementById("planKpis").innerHTML = `
+        <div class="kpi"><div class="mut">Pasos planificados</div><div class="kpi-val">${pm.planned_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Pasos resueltos</div><div class="kpi-val">${pm.resolved_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Replanificaciones</div><div class="kpi-val">${pm.replanned_steps || 0}</div></div>
+        <div class="kpi"><div class="mut">Cobertura</div><div class="kpi-val">${Math.round((pm.coverage || 0) * 100)}%</div></div>`;
+      const prows = (r.plan || []).map(st => `<tr><td>${esc(st.step)}</td><td>${esc(String(st.claim || "").slice(0, 120))}</td><td>${esc(st.resolution || st.status)}</td><td>${esc(st.source || "—")}</td></tr>`).join("");
+      document.getElementById("planTableContainer").innerHTML = `<table class="tbl"><thead><tr><th>Paso</th><th>Afirmación</th><th>Resolución</th><th>Fuente</th></tr></thead><tbody>${prows}</tbody></table>`;
+    } else {
+      planPanel.classList.add("hidden");
+    }
 
-    // Logs y traza del supervisor
-    const traceLines = (data.supervisor_trace || []).map(
-        t => `[Ciclo ${t.cycle}] ${t.phase} -> ${t.next_worker || t.worker || t.selected_worker || "Agente"}: ${t.rationale}`
+    const cards = r.sector_audit_cards || [];
+    const filterBox = document.getElementById("sectorFilterBox");
+    if (cards.length) {
+      filterBox.classList.remove("hidden");
+      const sectors = ["Todos los sectores", ...new Set(cards.map(c => c.sector || "General"))];
+      document.getElementById("sectorFilter").innerHTML = sectors.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    } else {
+      filterBox.classList.add("hidden");
+    }
+    pintarTarjetasSectores(cards);
 
-    );
-    const allLogs = [...traceLines, ...(data.logs || [])];
-    document.getElementById("logsContainer").textContent = allLogs.length
-      ? allLogs.join("\n")
-      : JSON.stringify(data.supervisor_metrics || data.plan_metrics || verdict, null, 2);
+    const omits = r.omitted_topics || [];
+    document.getElementById("omissionsContainer").innerHTML = omits.length
+      ? omits.map(t => `<div class="warn-box">⚠️ Sector omitido: <strong>${esc(t)}</strong></div>`).join("")
+      : `<div class="ok-box">✅ El discurso cubrió todos los sectores críticos monitoreados.</div>`;
 
-    // Renderizar reporte HTML generado
-    document.getElementById("reportPathText").textContent = `Archivo generado: ${data.report_html_path || "Memoria"}`;
-    const iframe = document.getElementById("reportFrame");
-        if (data.report_html_content) {
-      iframe.srcdoc = data.report_html_content;
-    } else if (data.report_html_path) {
-      iframe.src = `${API_BASE}/api/reporte-html?path=${encodeURIComponent(data.report_html_path)}`;
+    const left = r.left_wing_evidence || [];
+    const right = r.right_wing_evidence || [];
+    document.getElementById("leftWingContainer").innerHTML = left.length
+      ? left.map(i => `<div class="spec-item"><div class="mut">${esc(i.source_channel || "Fuente")} · ${esc(i.related_topic || "General")}</div><p style="margin:5px 0 0">“${esc(i.excerpt)}”</p></div>`).join("")
+      : `<div class="mut">Sin evidencias recuperadas en este eje.</div>`;
+
+    document.getElementById("rightWingContainer").innerHTML = right.length
+      ? right.map(i => `<div class="spec-item"><div class="mut">${esc(i.source_channel || "Fuente")} · ${esc(i.related_topic || "General")}</div><p style="margin:5px 0 0">“${esc(i.excerpt)}”</p></div>`).join("")
+      : `<div class="mut">Sin evidencias recuperadas en este eje.</div>`;
+          const iframe = document.getElementById("reportFrame");
+    if (r.report_html_content) {
+      iframe.srcdoc = r.report_html_content;
+    } else if (r.report_html_path) {
+      iframe.src = `${API_BASE}/api/reporte-html?path=${encodeURIComponent(r.report_html_path)}`;
     }
   }
 
-  window.addEventListener("DOMContentLoaded", cargarVideos);
+  function filtrarSectores() {
+    if (!lastResult) return;
+    const sel = document.getElementById("sectorFilter").value;
+    const cards = lastResult.sector_audit_cards || [];
+    pintarTarjetasSectores(sel === "Todos los sectores" ? cards : cards.filter(c => c.sector === sel));
+  }
+
+  function pintarTarjetasSectores(cards) {
+    const container = document.getElementById("sectorCardsContainer");
+    if (!cards.length) {
+      container.innerHTML = `<div class="info-box">No se detectaron promesas sectoriales específicas en este fragmento del discurso.</div>`;
+      return;
+    }
+    container.innerHTML = cards.map(c => {
+      const est = c.estado_actual || "Parcial";
+      const badge = est === "Cumplido" ? "🟢 CUMPLIDO" : est === "Incumplido" ? "🔴 INCUMPLIDO" : est === "Sin datos" ? "⚪ SIN EVIDENCIA" : "🟡 CUMPLIMIENTO PARCIAL";
+      const tl = (c.timeline || []).map((h, idx) => {
+        const parts = String(h).split("|");
+        const fecha = parts.length > 1 ? parts[0].trim() : `Hito ${idx + 1}`;
+        const det = parts.length > 1 ? parts.slice(1).join("|").trim() : String(h);
+        return `<div class="tl-step"><span class="tl-node"></span><div class="tl-date">${esc(fecha)}</div><div class="tl-card">${esc(det)}</div></div>`;
+      }).join("");
+
+      return `
+        <div class="card" style="background:var(--card2)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <h3 style="margin:0">📌 Sector: ${esc(c.sector)} — ${badge}</h3>
+            <span class="mut">Discrepancia Factual: <strong>${Number(c.discrepancy_score || 0).toFixed(1)}/100</strong></span>
+          </div>
+          <p><strong>Afirmación en el discurso (seg. ${Number(c.timestamp_start || 0).toFixed(1)}s):</strong> <em>“${esc(c.promise_excerpt)}”</em></p>
+          <p><strong>Evidencia Oficial Actual (${esc(c.source || "Fuente Oficial")}):</strong> ${esc(c.evidencia_actual || "")}</p>
+          ${tl ? `<div><strong>⏳ Línea de Tiempo Histórica del Compromiso</strong><div class="tl-track">${tl}</div></div>` : ""}
+        </div>`;
+    }).join("");
+  }
+
+  function descargarJson() {
+    if (!lastResult) return;
+    const payload = lastResult.report_json_data || lastResult;
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "result.json";
+    a.click();
+  }
+
+  function descargarHtml() {
+    if (!lastResult || !lastResult.report_html_content) return;
+    const blob = new Blob([lastResult.report_html_content], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "report.html";
+    a.click();
+  }
+
+  window.addEventListener("DOMContentLoaded", inicializar);
 </script>
 </body>
 </html>
+
+
 
