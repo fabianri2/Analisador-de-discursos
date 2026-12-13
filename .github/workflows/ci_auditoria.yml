@@ -27,4 +27,4 @@ jobs:
 
       - name: Ejecutar suite completa de pruebas (Unitarias, Agénticas y E2E)
         run: |
-          pytest tests -v -s --tb=short
+          python -m pytest tests -v -s --tb=short
