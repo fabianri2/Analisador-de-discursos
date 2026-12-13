@@ -2,7 +2,7 @@
 # Instalación:  pip install -r requirements.txt
 
 # Análisis numérico y clasificador
-numpy>=2.0
+numpy>=1.26,<2.1
 pandas>=2.2
 scikit-learn>=1.5
 joblib>=1.4
@@ -23,8 +23,14 @@ faster-whisper>=1.1
 chromadb>=0.5.0
 youtube-transcript-api>=0.6.2
 
-# Interfaz Web (Capa de Presentación)
+# Interfaz Web (Streamlit y FastAPI REST)
 streamlit>=1.38.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.6.0
+python-multipart>=0.0.9
 
-# Evaluación y Monitoreo de Recursos
+# Evaluación, Monitoreo y Pruebas Automatizadas
 psutil>=5.9.0
+pytest>=8.0.0
+httpx>=0.27.0

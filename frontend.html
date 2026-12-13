@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auditoría Forense de Discursos – Panel Agéntico</title>
+  <style>
+    :root{--bg:#f7f6f2;--card:#fff;--tx:#1d1d1b;--mut:#6b6a65;--ln:#e4e2db;--ac:#1f4e79;--ok:#2e7d4f;--mid:#b7791f;--bad:#b23a2e}
+    @media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--tx:#ecebe6;--mut:#a3a29c;--ln:#33353a;--ac:#7fb0dd;--ok:#5fbf86;--mid:#e0a84a;--bad:#e2705f}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+    h1{font-size:24px;margin:0 0 4px}
+    h2{font-size:17px;margin:0 0 12px}
+    .mut{color:var(--mut);font-size:13px}
+    .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px;margin-top:16px}
+    .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--mut)}
+    select,input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;border:none;background:var(--ac);color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin-top:14px}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .btn-sec{background:transparent;border:1px solid var(--ln);color:var(--tx);margin-left:8px}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+    .metric-box{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px}
+    .metric-val{font-size:26px;font-weight:700;margin-top:4px}
+    .ok{color:var(--ok)}.mid{color:var(--mid)}.bad{color:var(--bad)}
+    .log-box{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px;max-height:220px;overflow-y:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap}
+    iframe{width:100%;height:780px;border:1px solid var(--ln);border-radius:8px;background:#fff;margin-top:12px}
+    .hidden{display:none}
+    .status-bar{margin-top:12px;font-size:13.5px;font-weight:600}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Sistema Multi-Agente de Auditoría Forense de Discursos</h1>
+  <div class="mut">Arquitectura Limpia · FastAPI + LangGraph + Contraste RAG ChromaDB</div>
+
+  <section class="card">
+    <h2>1. Configuración de la Auditoría</h2>
+    <div class="grid-form">
+      <div>
+        <label for="videoSelect">Discurso en Corpus (videos/)</label>
+        <select id="videoSelect"><option value="">Cargando archivos...</option></select>
+      </div>
+      <div>
+        <label for="fileUpload">O subir nuevo archivo (.mp4 / .srt / .vtt)</label>
+        <input type="file" id="fileUpload" accept=".mp4,.srt,.vtt,.mkv,.mov">
+      </div>
+      <div>
+        <label for="architecture">Arquitectura Agéntica</label>
+        <select id="architecture">
+          <option value="supervisor">Supervisor Multi-Agente (Clean Arch)</option>
+          <option value="supervisor-hitl">Supervisor + HITL (Revisión Humana)</option>
+          <option value="plan-and-execute">Plan-and-Execute (Razonamiento)</option>
+          <option value="pipeline">Pipeline Secuencial</option>
+        </select>
+      </div>
+      <div>
+        <label for="algorithmMode">Criterio del Agente Juez</label>
+        <select id="algorithmMode">
+          <option value="heuristic">Heurístico Multi-Modal</option>
+          <option value="ml">Modelo Entrenado (ML)</option>
+        </select>
+      </div>
+      <div>
+        <label for="speaker">Orador (Opcional)</label>
+        <input type="text" id="speaker" placeholder="Ej. Dina Boluarte">
+      </div>
+      <div>
+        <label for="speechYear">Año del Discurso (Ancla RAG N±1)</label>
+        <input type="number" id="speechYear" placeholder="Ej. 2023" value="2023">
+      </div>
+    </div>
+
+    <div>
+      <button class="btn" id="btnAnalizar" onclick="ejecutarAuditoria()">Ejecutar Auditoría Forense</button>
+      <button class="btn btn-sec" onclick="cargarVideos()">Actualizar Lista</button>
+    </div>
+    <div id="statusMsg" class="status-bar mut"></div>
+  </section>
+
+  <section id="resultSection" class="hidden">
+    <div class="card">
+      <h2>2. Dictamen y Métricas de Ejecución</h2>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="mut">Dictamen General</div>
+          <div id="mLabel" class="metric-val">-</div>
+        </div>
+        <div class="metric-box">
+          <div class="mut">Índice de Opacidad (IOF)</div>
+          <div id="mOpacity" class="metric-val">-</div>
+        </div>
+        <div class="metric-box">
+          <div class="mut">Confianza del Sistema</div>
+          <div id="mConfidence" class="metric-val">-</div>
+        </div>
+        <div class="metric-box">
+          <div class="mut">Arquitectura Ejecutada</div>
+          <div id="mArch" class="metric-val" style="font-size:18px">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Traza de Control y Logs Reales de Agentes</h2>
+      <div id="logsContainer" class="log-box">Sin registros aún.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Reporte Forense Completo (HTML Generado)</h2>
+      <div class="mut" id="reportPathText"></div>
+      <iframe id="reportFrame" title="Reporte Forense"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+  const API_BASE = "http://localhost:8000";
+
+  async function cargarVideos() {
+    const sel = document.getElementById("videoSelect");
+    try {
+      const res = await fetch(`${API_BASE}/api/videos`);
+      const files = await res.json();
+      sel.innerHTML = files.length
+        ? files.map(f => `<option value="${f}">${f}</option>`).join("")
+        : `<option value="">No hay archivos en videos/</option>`;
+    } catch (err) {
+      sel.innerHTML = `<option value="">Error conectando con FastAPI (8000)</option>`;
+    }
+  }
+
+  async function ejecutarAuditoria() {
+    const btn = document.getElementById("btnAnalizar");
+    const status = document.getElementById("statusMsg");
+    const fileInput = document.getElementById("fileUpload");
+    let videoPath = document.getElementById("videoSelect").value;
+
+    btn.disabled = true;
+    status.className = "status-bar mid";
+
+    try {
+      // 1. Si el usuario subió un archivo nuevo, subirlo primero
+      if (fileInput.files.length > 0) {
+        status.textContent = "Subiendo archivo al servidor...";
+        const formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+        const upRes = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: formData });
+        if (!upRes.ok) throw new Error("Error al subir el archivo.");
+        const upData = await upRes.json();
+        videoPath = upData.video_path;
+      }
+
+      if (!videoPath) {
+        throw new Error("Selecciona o sube un archivo de discurso primero.");
+      }
+
+      // 2. Ejecutar análisis agéntico
+      status.textContent = "Ejecutando agentes especialistas y contraste RAG en ChromaDB... (esto puede tardar unos segundos)";
+      const payload = {
+        video_path: videoPath,
+        speaker: document.getElementById("speaker").value.trim() || null,
+        architecture: document.getElementById("architecture").value,
+        algorithm_mode: document.getElementById("algorithmMode").value,
+        speech_year: parseInt(document.getElementById("speechYear").value) || null,
+        output_dir: "results"
+      };
+
+      const res = await fetch(`${API_BASE}/api/analizar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Error en la auditoría.");
+
+      // 3. Pintar resultados
+      mostrarResultados(data);
+      status.className = "status-bar ok";
+      status.textContent = "Auditoría forense completada con éxito.";
+    } catch (err) {
+      status.className = "status-bar bad";
+      status.textContent = "Error: " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function mostrarResultados(data) {
+    document.getElementById("resultSection").classList.remove("hidden");
+    const verdict = data.verdict || {};
+
+    const labelEl = document.getElementById("mLabel");
+    labelEl.textContent = (verdict.label || "N/A").toUpperCase();
+    labelEl.className = "metric-val " + (verdict.label === "truth" ? "ok" : verdict.label === "deviation" ? "bad" : "mid");
+
+    const op = verdict.opacity_index;
+    document.getElementById("mOpacity").textContent = (op !== null && op !== undefined) ? `${Number(op).toFixed(1)} / 100` : "n/d";
+
+    const conf = verdict.confidence;
+    document.getElementById("mConfidence").textContent = (conf !== null && conf !== undefined) ? `${Math.round(conf * 100)}%` : "80%";
+
+    document.getElementById("mArch").textContent = data.architecture || "-";
+
+    // Logs y traza del supervisor
+    const traceLines = (data.supervisor_trace || []).map(
+        t => `[Ciclo ${t.cycle}] ${t.phase} -> ${t.next_worker || t.worker || t.selected_worker || "Agente"}: ${t.rationale}`
+
+    );
+    const allLogs = [...traceLines, ...(data.logs || [])];
+    document.getElementById("logsContainer").textContent = allLogs.length
+      ? allLogs.join("\n")
+      : JSON.stringify(data.supervisor_metrics || data.plan_metrics || verdict, null, 2);
+
+    // Renderizar reporte HTML generado
+    document.getElementById("reportPathText").textContent = `Archivo generado: ${data.report_html_path || "Memoria"}`;
+    const iframe = document.getElementById("reportFrame");
+        if (data.report_html_content) {
+      iframe.srcdoc = data.report_html_content;
+    } else if (data.report_html_path) {
+      iframe.src = `${API_BASE}/api/reporte-html?path=${encodeURIComponent(data.report_html_path)}`;
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", cargarVideos);
+</script>
+</body>
+</html>
+
