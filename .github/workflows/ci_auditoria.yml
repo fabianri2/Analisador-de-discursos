@@ -5,26 +5,81 @@ on:
     branches: [ main, master, "**" ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-auditoria-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test-y-validacion:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Python 3.10
+      - name: Configurar Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-render.txt
 
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements-render.txt ]; then pip install -r requirements-render.txt; elif [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest httpx imageio-ffmpeg
+          pip install pytest pytest-cov httpx imageio-ffmpeg
 
-      - name: Ejecutar suite completa de pruebas (Unitarias, Agénticas y E2E)
+      - name: Ejecutar suite completa de pruebas (Unitarias, AgÃ©nticas y E2E)
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest tests -v -s --tb=short
+          set -o pipefail
+          mkdir -p reports/logs reports/coverage reports/metrics
+          python -m pytest tests -v -s --tb=short --color=no --durations=10 \
+            --cov=src \
+            --cov=api \
+            --cov=app \
+            --cov-branch \
+            --cov-report=xml:reports/coverage/coverage.xml \
+            --cov-report=json:reports/coverage/coverage.json \
+            --junitxml=reports/junit-completa.xml 2>&1 | tee reports/logs/suite-completa.log
+
+      - name: Generar resumen de calidad de la suite completa
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/resumen_calidad.py \
+            --label "suite completa" \
+            --junit reports/junit-completa.xml \
+            --coverage reports/coverage/coverage.json \
+            --log reports/logs/suite-completa.log \
+            --output-dir reports/metrics/suite-completa \
+            --run-id "${{ github.run_id }}" \
+            --run-url "$RUN_URL"
+
+      - name: Publicar resumen en el job
+        if: always()
+        run: |
+          if [ -f reports/metrics/suite-completa/summary.md ]; then
+            cat reports/metrics/suite-completa/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publicar evidencia de la suite completa
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-calidad-completa-${{ github.run_id }}
+          path: |
+            reports/logs
+            reports/coverage
+            reports/metrics
+            reports/junit-completa.xml
+          if-no-files-found: warn
