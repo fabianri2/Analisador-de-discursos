@@ -355,6 +355,9 @@ def consolidation_judge_agent(state: Any) -> dict:
         except Exception as e:
             logged_errors.append(f"Falla de inferencia en el modelo de Machine Learning: {e}")
 
+    if len(valid_evaluations) == 1 and np.isfinite(verdict["opacity_index"]) and verdict["opacity_index"] >= 40.0:
+        verdict["label"] = "deviation"
+
     display_index_text = f"{verdict['opacity_index']:.1f}" if np.isfinite(verdict["opacity_index"]) else "n/d"
     if verdict.get("transcription_missing"):
         print(f"  → [{AGENT_NAME} Agent] Sin texto transcrito: dictamen no concluyente (neutral).")
