@@ -179,3 +179,9 @@ El árbol de directorios del proyecto sigue una arquitectura limpia y modular en
 - Hauch, V., et al. (2015). Are computers effective lie detectors? A meta-analysis of linguistic cues to deception. *Personality and Social Psychology Review, 19*(4), 307–342.
 - Newman, M. L., Pennebaker, J. W., Berry, D. S., y Richards, J. M. (2003). Lying words: Predicting deception from linguistic styles. *Personality and Social Psychology Bulletin, 29*(5), 665–675.
 - Vrij, A. (2008). *Detecting lies and deceit: Pitfalls and opportunities* (2.ª ed.). Wiley.
+
+## Licencias
+
+* **Código fuente:** Distribuido bajo la licencia [MIT](LICENSE).
+* **Datos y corpus procesados:** Distribuidos bajo la licencia [CC BY 4.0](LICENSE-DATA).
+
