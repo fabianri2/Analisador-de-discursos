@@ -1,0 +1,260 @@
+{
+  "label": "E3 rendimiento",
+  "generated_at": "2026-12-16T15:17:27+00:00",
+  "git": {
+    "commit": "abe0a2e1b4387454ac87880095a02da78f64a780",
+    "branch": "quality/evidencia-ci"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "system": "Windows",
+    "release": "11"
+  },
+  "architecture": "supervisor",
+  "repeticiones": 6,
+  "discursos": [
+    {
+      "ruta": "videos/discurso_prueba.srt",
+      "speaker": "Prueba Institucional",
+      "speech_year": 2023,
+      "runs": [
+        {
+          "intento": 1,
+          "tiempo_s": 2.364,
+          "rtf": 0.0328,
+          "memoria_pico_mb": 387.5,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        },
+        {
+          "intento": 2,
+          "tiempo_s": 1.591,
+          "rtf": 0.0221,
+          "memoria_pico_mb": 389.8,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        },
+        {
+          "intento": 3,
+          "tiempo_s": 1.594,
+          "rtf": 0.0221,
+          "memoria_pico_mb": 387.6,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        },
+        {
+          "intento": 4,
+          "tiempo_s": 1.698,
+          "rtf": 0.0236,
+          "memoria_pico_mb": 389.1,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        },
+        {
+          "intento": 5,
+          "tiempo_s": 1.918,
+          "rtf": 0.0266,
+          "memoria_pico_mb": 397.8,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        },
+        {
+          "intento": 6,
+          "tiempo_s": 1.981,
+          "rtf": 0.0275,
+          "memoria_pico_mb": 406.2,
+          "duracion_s": 72.0,
+          "dictamen": "neutral",
+          "opacidad": 45.3,
+          "error": null
+        }
+      ],
+      "resumen": {
+        "corridas_ok": 6,
+        "corridas_error": 0,
+        "mediana_tiempo_s": 1.808,
+        "mediana_rtf": 0.0251,
+        "p95_rtf": 0.0328,
+        "memoria_pico_mb": 406.2
+      }
+    },
+    {
+      "ruta": "videos/Discurso Dina Boluarte 30 de enero de 2023.srt",
+      "speaker": "Dina Boluarte",
+      "speech_year": 2023,
+      "runs": [
+        {
+          "intento": 1,
+          "tiempo_s": 1.295,
+          "rtf": 0.0031,
+          "memoria_pico_mb": 413.3,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        },
+        {
+          "intento": 2,
+          "tiempo_s": 1.228,
+          "rtf": 0.0029,
+          "memoria_pico_mb": 420.9,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        },
+        {
+          "intento": 3,
+          "tiempo_s": 1.241,
+          "rtf": 0.003,
+          "memoria_pico_mb": 409.9,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        },
+        {
+          "intento": 4,
+          "tiempo_s": 1.257,
+          "rtf": 0.003,
+          "memoria_pico_mb": 399.7,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        },
+        {
+          "intento": 5,
+          "tiempo_s": 1.274,
+          "rtf": 0.003,
+          "memoria_pico_mb": 388.6,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        },
+        {
+          "intento": 6,
+          "tiempo_s": 1.227,
+          "rtf": 0.0029,
+          "memoria_pico_mb": 410.5,
+          "duracion_s": 418.93,
+          "dictamen": "neutral",
+          "opacidad": 51.8,
+          "error": null
+        }
+      ],
+      "resumen": {
+        "corridas_ok": 6,
+        "corridas_error": 0,
+        "mediana_tiempo_s": 1.249,
+        "mediana_rtf": 0.003,
+        "p95_rtf": 0.0031,
+        "memoria_pico_mb": 420.9
+      }
+    },
+    {
+      "ruta": "videos/Francisco Sagasti juró como presidente y estas fueron sus primeras palabras.srt",
+      "speaker": "Francisco Sagasti",
+      "speech_year": 2021,
+      "runs": [
+        {
+          "intento": 1,
+          "tiempo_s": 4.018,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 422.9,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        },
+        {
+          "intento": 2,
+          "tiempo_s": 3.973,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 427.2,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        },
+        {
+          "intento": 3,
+          "tiempo_s": 3.983,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 426.5,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        },
+        {
+          "intento": 4,
+          "tiempo_s": 4.009,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 408.7,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        },
+        {
+          "intento": 5,
+          "tiempo_s": 3.976,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 427.9,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        },
+        {
+          "intento": 6,
+          "tiempo_s": 3.905,
+          "rtf": 0.0017,
+          "memoria_pico_mb": 427.3,
+          "duracion_s": 2311.56,
+          "dictamen": "truth",
+          "opacidad": 20.5,
+          "error": null
+        }
+      ],
+      "resumen": {
+        "corridas_ok": 6,
+        "corridas_error": 0,
+        "mediana_tiempo_s": 3.979,
+        "mediana_rtf": 0.0017,
+        "p95_rtf": 0.0017,
+        "memoria_pico_mb": 427.9
+      }
+    }
+  ],
+  "summary": {
+    "discursos": 3,
+    "repeticiones": 6,
+    "mediana_rtf_global": 0.003,
+    "p95_rtf_global": 0.0328,
+    "memoria_pico_mb": 427.9,
+    "umbrales": {
+      "mediana_rtf": 0.5,
+      "p95_rtf": 0.8,
+      "memoria_pico_mb": 512.0
+    },
+    "cumple": {
+      "mediana_rtf": true,
+      "p95_rtf": true,
+      "memoria_pico_mb": true
+    },
+    "veredicto": "CUMPLE"
+  }
+}
