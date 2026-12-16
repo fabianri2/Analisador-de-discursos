@@ -8,6 +8,7 @@ from typing import Dict, List, Any
 
 import numpy as np
 import pandas as pd
+import sklearn
 
 from .orchestrator import analyze_video_pipeline
 
@@ -131,6 +132,7 @@ def train_classifier(csv_path: str, cfg: Dict, output_dir: str = "results",
 
     compiled_model = {
         "pipeline": final_pipeline, 
+        "sklearn_version": sklearn.__version__,
         "columns": columns_list, 
         "classes": target_classes, 
         "name": best_model_name,

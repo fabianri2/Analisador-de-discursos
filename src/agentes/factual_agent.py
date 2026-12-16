@@ -622,9 +622,22 @@ def factual_alignment_agent(state: SpeechAnalysisState) -> dict:
                 )
             rag_data = rag_cache_by_sector[sector_name]
 
-            base_discrepancy = sec_info["fact_target"]
+            estado_evidencia = str(rag_data.get("estado_actual", "")).strip().lower()
+            coherencia_evidencia = str(rag_data.get("coherencia", "")).strip().lower()
+            if coherencia_evidencia != "sin_benchmark" and _speaker_government(speaker_name):
+                if "cumplido" in estado_evidencia and "incumplido" not in estado_evidencia:
+                    base_discrepancy = 0.20
+                elif "parcial" in estado_evidencia:
+                    base_discrepancy = 0.50
+                else:
+                    base_discrepancy = sec_info["fact_target"]
+            else:
+                base_discrepancy = sec_info["fact_target"]
+
+
             discrepancy_modifier = (assertives_ratio * 0.4) + (hedges_ratio * 0.3)
             raw_discrepancy = float(np.clip(base_discrepancy + discrepancy_modifier, 0.0, 0.98))
+
             final_segment_discrepancy = raw_discrepancy if is_anchor else float(
                 np.clip(raw_discrepancy * REITERATION_FACTOR, 0.05, 0.60)
             )

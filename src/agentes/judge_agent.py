@@ -169,7 +169,11 @@ def compile_global_features_vector(state: Any, rows: List[Dict] | None = None) -
 
 
 def _load_trained_classifier_model(config: Dict[str, Any]):
-    """Safely handles file system IO to un-pickle the serialized joblib pipeline."""
+    """Safely un-pickles the serialized joblib pipeline, auto-retraining if sklearn version differs."""
+    import warnings
+    import joblib  # type: ignore
+    import sklearn
+
     model_path_str = config.get("trained_model_path", "models/classifier.joblib")
     if not model_path_str:
         return None
@@ -177,8 +181,38 @@ def _load_trained_classifier_model(config: Dict[str, Any]):
     full_path = model_path if model_path.is_absolute() else REPOSITORY_ROOT / model_path
     if not full_path.exists():
         return None
-    import joblib  # type: ignore
-    return joblib.load(full_path)
+
+    def _retrain_for_current_sklearn():
+        csv_default = REPOSITORY_ROOT / "datasets" / "etiquetas_factores.csv"
+        if not csv_default.exists():
+            return None
+        from ..training import train_classifier
+        train_classifier(str(csv_default), {"judge": config}, model_destination=str(full_path))
+        return joblib.load(full_path)
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            loaded = joblib.load(full_path)
+        saved_ver = loaded.get("sklearn_version") if isinstance(loaded, dict) else None
+        if saved_ver and saved_ver != sklearn.__version__:
+            return _retrain_for_current_sklearn()
+        return loaded
+    except Exception:
+        return _retrain_for_current_sklearn()
+
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            loaded = joblib.load(full_path)
+        saved_ver = loaded.get("sklearn_version") if isinstance(loaded, dict) else None
+        if saved_ver and saved_ver != sklearn.__version__:
+            return _retrain_for_current_sklearn()
+        return loaded
+    except Exception:
+        return _retrain_for_current_sklearn()
+
 
 
 def consolidation_judge_agent(state: Any) -> dict:
