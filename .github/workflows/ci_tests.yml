@@ -1,0 +1,125 @@
+# Suite de calidad de 6 tipos de prueba sobre tests/test_api_y_calidad.py.
+#
+# Objetivo de logging: cada caso imprime UNA línea de traza y pytest corre con
+# `-s` (sin captura), `-v` y `log_cli` activo, de modo que GitHub Actions muestre
+# los logs en fila, intercalados en orden de ejecución y sin grupos colapsados.
+#
+# La regresión histórica completa (tests/*) sigue a cargo de ci_auditoria.yml.
+name: CI Suite de Calidad (6 tipos de prueba)
+
+on:
+  push:
+    branches: [main, master, "**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONHASHSEED: "0"
+
+jobs:
+  calidad:
+    name: Unitarias + Integración + Funcionales + Caja Negra + Caja Blanca + Rendimiento 6x
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-render.txt
+            requirements.txt
+
+      - name: Instalar dependencias del proyecto y de prueba
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-render.txt
+          python -m pip install pytest httpx
+
+      - name: Entorno de ejecución
+        run: |
+          python --version
+          python -m pytest --version
+
+      - name: Ejecutar suite de 6 tipos (traza en fila, sin captura)
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          python -m pytest tests/test_api_y_calidad.py \
+            -v -s --tb=short --color=no --durations=10 \
+            -p no:cacheprovider \
+            -o log_cli=true \
+            -o log_cli_level=INFO \
+            -o "log_cli_format=%(asctime)s.%(msecs)03d | %(levelname)-7s | %(name)s | %(message)s" \
+            -o "log_cli_date_format=%H:%M:%S" \
+            --junitxml=reports/junit-calidad.xml
+
+      - name: Resumen por tipo de prueba
+        if: always()
+        run: |
+          python - <<'PY'
+          import pathlib
+          import sys
+          import xml.etree.ElementTree as ET
+
+          reporte = pathlib.Path("reports/junit-calidad.xml")
+          if not reporte.is_file():
+              print("Sin junit XML: la suite no llegó a ejecutarse.")
+              sys.exit(0)
+
+          tipos = {
+              "TestUnitarias": "Unitarias",
+              "TestIntegracion": "Integración",
+              "TestFuncionales": "Funcionales",
+              "TestCajaNegra": "Caja Negra",
+              "TestCajaBlanca": "Caja Blanca",
+              "TestRendimiento": "Rendimiento 6x",
+          }
+          resumen = {etiqueta: {"casos": 0, "fallos": 0, "tiempo": 0.0} for etiqueta in tipos.values()}
+
+          raiz = ET.parse(reporte).getroot()
+          for caso in raiz.iter("testcase"):
+              clase = (caso.get("classname") or "").split(".")[-1]
+              etiqueta = tipos.get(clase)
+              if etiqueta is None:
+                  continue
+              resumen[etiqueta]["casos"] += 1
+              resumen[etiqueta]["tiempo"] += float(caso.get("time") or 0.0)
+              if caso.find("failure") is not None or caso.find("error") is not None:
+                  resumen[etiqueta]["fallos"] += 1
+
+          print(f"{'Tipo de prueba':<18} | {'Casos':>5} | {'Fallos':>6} | {'Tiempo (s)':>10}")
+          print("-" * 52)
+          for etiqueta, datos in resumen.items():
+              print(f"{etiqueta:<18} | {datos['casos']:>5} | {datos['fallos']:>6} | {datos['tiempo']:>10.2f}")
+          print("-" * 52)
+          total_casos = sum(datos["casos"] for datos in resumen.values())
+          total_fallos = sum(datos["fallos"] for datos in resumen.values())
+          print(f"{'TOTAL':<18} | {total_casos:>5} | {total_fallos:>6}")
+          PY
+
+      - name: Publicar reporte JUnit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-calidad
+          path: reports/junit-calidad.xml
+          if-no-files-found: warn
