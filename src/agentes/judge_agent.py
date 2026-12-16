@@ -202,19 +202,6 @@ def _load_trained_classifier_model(config: Dict[str, Any]):
         return _retrain_for_current_sklearn()
 
 
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error")
-            loaded = joblib.load(full_path)
-        saved_ver = loaded.get("sklearn_version") if isinstance(loaded, dict) else None
-        if saved_ver and saved_ver != sklearn.__version__:
-            return _retrain_for_current_sklearn()
-        return loaded
-    except Exception:
-        return _retrain_for_current_sklearn()
-
-
-
 def consolidation_judge_agent(state: Any) -> dict:
     """
     Main function entry point registered in English in the LangGraph orchestration graph.
