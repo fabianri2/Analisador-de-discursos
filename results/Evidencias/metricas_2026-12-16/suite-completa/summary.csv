@@ -1,0 +1,22 @@
+suite,cases,failures,errors,skipped,time_s,source
+test_api_e2e,4,0,0,0,2.806,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Unitarias,10,0,0,0,0.016,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Integración,6,0,0,0,0.034,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Funcionales,6,0,0,0,2.12,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Caja Negra,9,0,0,0,0.049,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Caja Blanca,8,0,0,0,0.059,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+Rendimiento 6x,3,0,0,0,13.128,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+BenchmarkPeriodTest,7,0,0,0,0.003,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+CajaNegraTest,5,0,0,0,0.008,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+DeterminismoCorridasTest,1,0,0,0,0.018,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+DiscrepancyDeduplicationTest,3,0,0,0,2.066,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+EndToEndTest,5,0,0,0,0.066,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+EntrenamientoHonestoTest,3,0,0,0,0.066,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+EvaluarClasificadorTest,2,0,0,0,0.004,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+EvidenciaDeterminismoYAnotacionTest,3,0,0,0,0.053,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+FuncionalesTest,5,0,0,0,0.006,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+SubtitleIngestionTest,2,0,0,0,0.002,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+PlanAndExecuteTest,5,0,0,0,0.986,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+ResumenCalidadTest,4,0,0,0,0.227,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+RobustezEntradasTest,6,0,0,0,0.013,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml
+SupervisorArchitectureTest,7,0,0,0,1.532,C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\junit_full.xml

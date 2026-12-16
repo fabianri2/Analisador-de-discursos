@@ -1,0 +1,8 @@
+﻿Prueba de humo (TestClient) — 2026-12-16
+Entorno: Windows 11, Python 3.12.16, rama quality/evidencia-ci, commit 408146f
+Comando: bloque Python de 9 - Humo.md (GET /, GET /api/videos, POST /api/analizar)
+Resultados:
+GET /: 200 activo 4 arquitecturas
+GET /api/videos: 200 5 archivos (incluye videos/discurso_prueba.srt)
+POST /api/analizar (discurso_prueba.srt, supervisor, heuristic, 2023): 200 supervisor neutral 45.3 3 criticos año 2023
+Resultado: 3/3 comprobaciones OK
