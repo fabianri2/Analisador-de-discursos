@@ -1,0 +1,35 @@
+{
+  "label": "E2 estabilidad de la suite completa",
+  "criterio": "104/104 pruebas aprobadas en 3 repeticiones consecutivas, sin fallos intermitentes",
+  "repeticiones": 3,
+  "runs": [
+    {
+      "intento": 1,
+      "aprobadas": 104,
+      "fallidas": 0,
+      "tiempo_s": 23.92
+    },
+    {
+      "intento": 2,
+      "aprobadas": 104,
+      "fallidas": 0,
+      "tiempo_s": 24.35
+    },
+    {
+      "intento": 3,
+      "aprobadas": 104,
+      "fallidas": 0,
+      "tiempo_s": 24.01
+    }
+  ],
+  "veredicto": "CUMPLE",
+  "cobertura": {
+    "percent_covered": 69.63,
+    "covered_lines": 1728,
+    "num_statements": 2379,
+    "covered_branches": 402,
+    "num_branches": 680,
+    "ramas_pct": 59.12
+  },
+  "nota_python311": "En entorno limpio Python 3.11 / scikit-learn 1.9.1: 103 passed, 1 skipped (CB-04, clasificador versionado no recargable sin vectores verificables)."
+}
