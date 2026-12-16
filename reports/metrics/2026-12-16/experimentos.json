@@ -1,0 +1,261 @@
+{
+  "label": "E4-E6, E8-E9 experimentos",
+  "generated_at": "2026-12-16T15:30:22+00:00",
+  "git": {
+    "commit": "408146fcc55c7b7a2725d6c8abe5dcbbcb9f3173",
+    "branch": "quality/evidencia-ci"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "system": "Windows",
+    "release": "11"
+  },
+  "E4": {
+    "id": "E4",
+    "nombre": "Determinismo en 6 corridas",
+    "repeticiones": 6,
+    "iguales_al_referente": 6,
+    "veredictos": [
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      },
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      },
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      },
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      },
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      },
+      {
+        "label": "neutral",
+        "opacity_index": 45.3
+      }
+    ],
+    "criterio": "6/6 estados normalizados idénticos",
+    "veredicto": "CUMPLE"
+  },
+  "E5": {
+    "id": "E5",
+    "nombre": "Paridad Supervisor vs Plan-and-Execute",
+    "casos": [
+      {
+        "discurso": "discurso_prueba.srt",
+        "supervisor": {
+          "label": "neutral",
+          "opacity_index": 45.3
+        },
+        "plan_and_execute": {
+          "label": "neutral",
+          "opacity_index": 45.3
+        },
+        "comparaciones": {
+          "dictamen": true,
+          "opacidad": true,
+          "tarjetas_sectoriales": true,
+          "omisiones": true,
+          "evidencia_izquierda": true,
+          "evidencia_derecha": true
+        },
+        "coincide": true
+      },
+      {
+        "discurso": "Discurso Dina Boluarte 30 de enero de 2023.srt",
+        "supervisor": {
+          "label": "neutral",
+          "opacity_index": 51.8
+        },
+        "plan_and_execute": {
+          "label": "neutral",
+          "opacity_index": 54.1
+        },
+        "comparaciones": {
+          "dictamen": true,
+          "opacidad": false,
+          "tarjetas_sectoriales": true,
+          "omisiones": true,
+          "evidencia_izquierda": true,
+          "evidencia_derecha": true
+        },
+        "coincide": false
+      },
+      {
+        "discurso": "Francisco Sagasti juró como presidente y estas fueron sus primeras palabras.srt",
+        "supervisor": {
+          "label": "truth",
+          "opacity_index": 20.5
+        },
+        "plan_and_execute": {
+          "label": "truth",
+          "opacity_index": 23.7
+        },
+        "comparaciones": {
+          "dictamen": true,
+          "opacidad": false,
+          "tarjetas_sectoriales": false,
+          "omisiones": true,
+          "evidencia_izquierda": true,
+          "evidencia_derecha": true
+        },
+        "coincide": false
+      }
+    ],
+    "coincidencias": 1,
+    "total": 3,
+    "criterio": "3/3 discursos con dictamen, opacidad, tarjetas, omisiones y prensa iguales",
+    "veredicto": "NO CUMPLE"
+  },
+  "E6": {
+    "id": "E6",
+    "nombre": "Anclaje temporal del benchmark",
+    "casos": [
+      {
+        "sector": "Salud",
+        "speaker": "Martín Vizcarra",
+        "speech_year": 2020,
+        "gobierno_esperado": "Martín Vizcarra",
+        "gobierno_obtenido": "Martín Vizcarra",
+        "coherencia": "periodo_verificado",
+        "benchmark_period": {
+          "from": 2020,
+          "to": 2020
+        },
+        "correcto": true
+      },
+      {
+        "sector": "Economía",
+        "speaker": "Pedro Castillo",
+        "speech_year": 2021,
+        "gobierno_esperado": "Pedro Castillo",
+        "gobierno_obtenido": "Pedro Castillo",
+        "coherencia": "periodo_verificado",
+        "benchmark_period": {
+          "from": 2021,
+          "to": 2022
+        },
+        "correcto": true
+      },
+      {
+        "sector": "Seguridad",
+        "speaker": "Dina Boluarte",
+        "speech_year": 2023,
+        "gobierno_esperado": "Dina Boluarte",
+        "gobierno_obtenido": "Dina Boluarte",
+        "coherencia": "periodo_verificado",
+        "benchmark_period": {
+          "from": 2023,
+          "to": 2023
+        },
+        "correcto": true
+      },
+      {
+        "sector": "Reforma Constitucional",
+        "speaker": "Keiko Fujimori",
+        "speech_year": 2026,
+        "gobierno_esperado": null,
+        "gobierno_obtenido": null,
+        "coherencia": "sin_benchmark",
+        "benchmark_period": null,
+        "correcto": true
+      }
+    ],
+    "aciertos": 4,
+    "total": 4,
+    "criterio": "4/4 casos con el benchmark del periodo/gobierno esperado (o sin_benchmark)",
+    "veredicto": "CUMPLE"
+  },
+  "E8": {
+    "id": "E8",
+    "nombre": "Robustez de entradas",
+    "casos": [
+      {
+        "caso": "vacio.srt",
+        "ok": true,
+        "segmentos": 0,
+        "dictamen": "neutral",
+        "transcription_missing": true
+      },
+      {
+        "caso": "malformado.srt",
+        "ok": true,
+        "segmentos": 0,
+        "dictamen": "neutral",
+        "transcription_missing": true
+      },
+      {
+        "caso": "sin_texto.srt",
+        "ok": true,
+        "segmentos": 0,
+        "dictamen": "neutral",
+        "transcription_missing": true
+      },
+      {
+        "caso": "unico.srt",
+        "ok": true,
+        "segmentos": 1,
+        "dictamen": "truth",
+        "transcription_missing": null
+      },
+      {
+        "caso": "valido.vtt",
+        "ok": true,
+        "segmentos": 1,
+        "dictamen": "truth",
+        "transcription_missing": null
+      },
+      {
+        "caso": "no_existe.srt",
+        "ok": true,
+        "detalle": "FileNotFoundError controlado"
+      }
+    ],
+    "aprobados": 6,
+    "total": 6,
+    "criterio": "6/6 entradas con comportamiento controlado (sin excepción no manejada)",
+    "veredicto": "CUMPLE"
+  },
+  "E9": {
+    "id": "E9",
+    "nombre": "Concurrencia 6x sobre el núcleo analítico",
+    "hilos": 6,
+    "tiempo_total_s": 0.047,
+    "veredictos": [
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      },
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      },
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      },
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      },
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      },
+      {
+        "label": "truth",
+        "opacity_index": 27.3
+      }
+    ],
+    "veredictos_iguales": 6,
+    "criterio": "6/6 hilos sin errores y con resultados idénticos",
+    "veredicto": "CUMPLE"
+  }
+}

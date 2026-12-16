@@ -1,0 +1,18 @@
+{
+  "id": "E1",
+  "label": "Cobertura de la suite completa",
+  "comando": "python -m pytest tests --cov=src --cov=api --cov=app --cov-branch",
+  "criterio": "Líneas >= 65 % y ramas >= 50 %",
+  "umbrales": {
+    "lineas_pct": 65.0,
+    "ramas_pct": 50.0
+  },
+  "lineas_pct": 69.63,
+  "ramas_pct": 59.12,
+  "covered_lines": 1728,
+  "num_statements": 2379,
+  "covered_branches": 402,
+  "num_branches": 680,
+  "pruebas": 104,
+  "veredicto": "CUMPLE"
+}

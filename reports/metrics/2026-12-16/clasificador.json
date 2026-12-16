@@ -1,0 +1,88 @@
+{
+  "label": "E7 clasificador ML",
+  "generated_at": "2026-12-16T15:21:53+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Windows"
+  },
+  "metas": {
+    "accuracy": 0.7,
+    "f1": 0.65,
+    "auc": 0.7
+  },
+  "dataset_entrenamiento": {
+    "archivo": "datasets\\etiquetas_factores.csv",
+    "filas": 4,
+    "oradores": 2,
+    "clases": {
+      "truth": 2,
+      "deviation": 2
+    },
+    "videos_referenciados_faltantes": [
+      "videos/discurso.mp4"
+    ],
+    "conflictos_misma_video_y_orador": [
+      {
+        "video": "videos/discurso.mp4",
+        "speaker": "Presidente_A",
+        "etiquetas": [
+          "deviation",
+          "truth"
+        ]
+      },
+      {
+        "video": "videos/discurso.mp4",
+        "speaker": "Presidente_B",
+        "etiquetas": [
+          "deviation",
+          "truth"
+        ]
+      }
+    ],
+    "evaluable": false
+  },
+  "anotacion_independiente": {
+    "archivo": "datasets\\anotacion_independiente.csv",
+    "filas": 6,
+    "discursos": 3,
+    "oradores": 3,
+    "clases": {
+      "deviation": 3,
+      "truth": 3
+    },
+    "nivel_de_anotacion": "sector / segmento",
+    "discursos_no_encontrados_en_videos": [],
+    "evaluable_para_clasificador_de_discurso": false,
+    "motivo": "La etiqueta es por sector/segmento, no por discurso; el clasificador de src/training.py espera una etiqueta global truth/deviation por fila de video."
+  },
+  "modelos": [
+    {
+      "modelo": "logistic_regression",
+      "accuracy": null,
+      "f1": null,
+      "auc": null,
+      "estado": "NO EVALUABLE",
+      "motivo": "No existen vectores de características verificables para las filas etiquetadas."
+    },
+    {
+      "modelo": "random_forest",
+      "accuracy": null,
+      "f1": null,
+      "auc": null,
+      "estado": "NO EVALUABLE",
+      "motivo": "No existen vectores de características verificables para las filas etiquetadas."
+    }
+  ],
+  "modelo_versionado": {
+    "ruta": "models\\classifier.joblib",
+    "existe": true
+  },
+  "motivos": [
+    "El dataset de entrenamiento referencia videos inexistentes: videos/discurso.mp4",
+    "Hay etiquetas contradictorias para el mismo video y orador.",
+    "Solo hay 4 filas etiquetadas para GroupKFold.",
+    "La anotación independiente tiene 6 filas a nivel de sector."
+  ],
+  "veredicto": "INCONCLUSO",
+  "nota": "No se ejecutó GroupKFold ni se rellenaron métricas con valores de respaldo. El veredicto quedaría INCONCLUSO por tamaño muestral incluso con los archivos presentes."
+}

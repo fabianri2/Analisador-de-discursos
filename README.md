@@ -67,7 +67,9 @@ streamlit run app.py
 
 ### 1.e Pruebas y evaluación:
 ```bash
-python -m unittest discover -s tests -v          # pruebas unitarias
+python -m pytest tests -v                        # suite completa
+python -m pytest tests/test_api_y_calidad.py -v -s   # suite de 6 tipos con traza en fila
+python -m pytest tests --cov=src --cov=api --cov=app --cov-branch --cov-report=term-missing
 python scripts/evaluar_plan_and_execute.py       # métricas locales del plan
 python scripts/evaluar_plan_and_execute.py --langsmith   # experimento en LangSmith (opcional)
 ```
@@ -172,6 +174,32 @@ El árbol de directorios del proyecto sigue una arquitectura limpia y modular en
 
 ---
 
+## Calidad, pruebas y evidencia
+
+Cada push o pull request ejecuta dos flujos en GitHub Actions:
+
+* **CI Suite de Calidad (6 tipos de prueba)** (`ci_tests.yml`): ejecuta `tests/test_api_y_calidad.py` con traza línea por línea y publica el artefacto **`evidencia-calidad-suite-<run_id>`** con el log completo, el JUnit, la cobertura (XML/JSON) y `summary.json/md/csv`. El resumen también aparece en la pestaña *Summary* del run.
+* **CI Auditoría Forense** (`ci_auditoria.yml`): ejecuta las pruebas completas y publica el artefacto **`evidencia-calidad-completa-<run_id>`** con el mismo esquema.
+
+Los resultados medidos se versionan en [`reports/metrics/`](reports/metrics/README.md), con:
+
+* [`reports/metrics/HISTORIAL.md`](reports/metrics/HISTORIAL.md): resultados E1–E10 y su veredicto.
+* [`reports/metrics/negativos.md`](reports/metrics/negativos.md): resultados no cumplidos o inconclusos, documentados sin maquillar.
+* `reports/metrics/2026-12-16/`: snapshots de rendimiento, experimentos E4–E6/E8/E9 y evaluación del clasificador E7.
+
+Scripts reutilizables:
+
+```bash
+python scripts/resumen_calidad.py --junit reports/junit-calidad.xml --coverage reports/coverage/coverage.json --log reports/logs/calidad.log --output-dir reports/metrics/calidad
+python scripts/benchmark_rendimiento.py --repeticiones 6
+python scripts/ejecutar_experimentos.py
+python scripts/evaluar_clasificador.py
+```
+
+El protocolo de cada experimento fija N y metas antes de correr; si no se cumple la meta no se reintenta indefinidamente: el resultado queda registrado como `NO CUMPLE` o `INCONCLUSO`. En particular, `src/training.py` ya no rellena métricas con valores de respaldo ni inventa vectores de características: si los datos no permiten validar, falla de forma explícita.
+
+---
+
 ## Referencias
 
 - Bond, C. F., y DePaulo, B. M. (2006). Accuracy of deception judgments. *Personality and Social Psychology Review, 10*(3), 214–234.
@@ -184,4 +212,3 @@ El árbol de directorios del proyecto sigue una arquitectura limpia y modular en
 
 * **Código fuente:** Distribuido bajo la licencia [MIT](LICENSE).
 * **Datos y corpus procesados:** Distribuidos bajo la licencia [CC BY 4.0](LICENSE-DATA).
-

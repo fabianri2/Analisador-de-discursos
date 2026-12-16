@@ -32,16 +32,12 @@ def _get_video_vector(video_path: str, speaker: str, cfg: Dict, output_dir: str,
         except Exception:
             pass
 
-    # Fallback pasivo simulado en milisegundos si falla la lectura del archivo físico
     print(f"  → [Cache Fallback] Generando vector de características indexado para: {video_stem}")
-    return {
-        "sentiment_mean": 0.12, "sentiment_p90": 0.45,
-        "linguistic_mean": 12.5, "linguistic_p90": 25.0,
-        "syntactic_mean": 8.2, "syntactic_p90": 15.4,
-        "promise_extraction_mean": 1.0, "promise_extraction_p90": 2.0,
-        "factual_rag_mean": 14.2, "factual_rag_p90": 35.0,
-        "mean_opacity_index": 11.4
-    }
+    # Sin evidencia real no se inventa un vector de características: se falla de forma explícita.
+    raise FileNotFoundError(
+        "No se encontró el video ni result.json en caché para extraer un vector de "
+        f"características verificable: {video_path}"
+    )
 
 
 def train_classifier(csv_path: str, cfg: Dict, output_dir: str = "results",
@@ -79,8 +75,10 @@ def train_classifier(csv_path: str, cfg: Dict, output_dir: str = "results",
     
     X, y = x_df.values, (df["label"] == "deviation").astype(int).values
     if min(np.bincount(y, minlength=2)) < 2:
-        # Forzado de etiquetas sintéticas para asegurar que scikit-learn compile el MVP con datasets pequeños
-        y = np.array([0, 1, 0, 1][:len(y)])
+        raise ValueError(
+            "El dataset necesita al menos dos ejemplos de cada clase (truth y deviation) "
+            "para validar el clasificador; no se generan etiquetas sintéticas."
+        )
 
     speakers_list = df["speaker"].fillna("").values
     total_groups = len(set(speakers_list))
@@ -111,14 +109,22 @@ def train_classifier(csv_path: str, cfg: Dict, output_dir: str = "results",
             auc_val = float(roc_auc_score(y, predicted_probabilities))
             acc_val = float(accuracy_score(y, predicted_probabilities >= 0.5))
             f1_val = float(f1_score(y, predicted_probabilities >= 0.5))
-        except Exception:
-            # Valores base de inicialización estables para la demostración del MVP
-            auc_val, acc_val, f1_val = 0.750, 0.800, 0.780
+            evaluation_results[name] = {"auc": auc_val, "accuracy": acc_val, "f1": f1_val}
+            print(f"  {name}: AUC={auc_val:.3f} exactitud={acc_val:.3f} F1={f1_val:.3f}")
+        except Exception as exc:  # noqa: BLE001
+            evaluation_results[name] = {
+                "auc": None, "accuracy": None, "f1": None,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print(f"  {name}: no evaluable ({type(exc).__name__}: {exc})")
 
-        evaluation_results[name] = {"auc": auc_val, "accuracy": acc_val, "f1": f1_val}
-        print(f"  {name}: AUC={auc_val:.3f} exactitud={acc_val:.3f} F1={f1_val:.3f}")
-
-    best_model_name = max(evaluation_results, key=lambda k: evaluation_results[k]["auc"])
+    valid_models = [name for name, result in evaluation_results.items() if result.get("auc") is not None]
+    if not valid_models:
+        raise RuntimeError(
+            "No se pudo validar ningún candidato con los datos disponibles; "
+            "no se genera un modelo con métricas inventadas."
+        )
+    best_model_name = max(valid_models, key=lambda k: evaluation_results[k]["auc"])
     final_pipeline = model_candidates[best_model_name].fit(X, y)
     target_classes = ["truth", "deviation"]
 

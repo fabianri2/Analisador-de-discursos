@@ -1,0 +1,235 @@
+{
+  "label": "suite completa",
+  "generated_at": "2026-12-16T15:29:25+00:00",
+  "git": {
+    "commit": "408146fcc55c7b7a2725d6c8abe5dcbbcb9f3173",
+    "branch": "quality/evidencia-ci"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "junit_files": [
+    "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml"
+  ],
+  "suites": [
+    {
+      "suite": "test_api_e2e",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.806
+    },
+    {
+      "suite": "Unitarias",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.016
+    },
+    {
+      "suite": "Integración",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.034
+    },
+    {
+      "suite": "Funcionales",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.12
+    },
+    {
+      "suite": "Caja Negra",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.049
+    },
+    {
+      "suite": "Caja Blanca",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.059
+    },
+    {
+      "suite": "Rendimiento 6x",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 13.128
+    },
+    {
+      "suite": "BenchmarkPeriodTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.003
+    },
+    {
+      "suite": "CajaNegraTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.008
+    },
+    {
+      "suite": "DeterminismoCorridasTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.018
+    },
+    {
+      "suite": "DiscrepancyDeduplicationTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.066
+    },
+    {
+      "suite": "EndToEndTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.066
+    },
+    {
+      "suite": "EntrenamientoHonestoTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.066
+    },
+    {
+      "suite": "EvaluarClasificadorTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.004
+    },
+    {
+      "suite": "EvidenciaDeterminismoYAnotacionTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.053
+    },
+    {
+      "suite": "FuncionalesTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    },
+    {
+      "suite": "SubtitleIngestionTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "suite": "PlanAndExecuteTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.986
+    },
+    {
+      "suite": "ResumenCalidadTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.227
+    },
+    {
+      "suite": "RobustezEntradasTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.013
+    },
+    {
+      "suite": "SupervisorArchitectureTest",
+      "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\junit_full.xml",
+      "cases": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 1.532
+    }
+  ],
+  "totals": {
+    "cases": 104,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 23.262
+  },
+  "coverage": {
+    "source": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\coverage.json",
+    "percent_covered": 69.63059823471723,
+    "lines": 1728,
+    "statements": 2379,
+    "percent_covered_display": "70",
+    "branches": 402,
+    "num_branches": 680
+  },
+  "logs": [
+    {
+      "path": "C:\\Users\\Oliver\\Documents\\Tareas externas\\_evidencia\\final\\coverage_run.log",
+      "bytes": 7478,
+      "sha256": "c5a599d83a832365f48bc29f40d9fb4b13ac1074dab840d31a85cac14356c097",
+      "lines": 38
+    }
+  ],
+  "performance": null,
+  "github_run": null
+}

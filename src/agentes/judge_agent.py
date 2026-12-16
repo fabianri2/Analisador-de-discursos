@@ -186,9 +186,14 @@ def _load_trained_classifier_model(config: Dict[str, Any]):
         csv_default = REPOSITORY_ROOT / "datasets" / "etiquetas_factores.csv"
         if not csv_default.exists():
             return None
-        from ..training import train_classifier
-        train_classifier(str(csv_default), {"judge": config}, model_destination=str(full_path))
-        return joblib.load(full_path)
+        try:
+            from ..training import train_classifier
+            train_classifier(str(csv_default), {"judge": config}, model_destination=str(full_path))
+            return joblib.load(full_path)
+        except Exception as exc:  # noqa: BLE001 - degradación controlada al modo heurístico
+            print(f"  → [Juez] No se pudo recargar el clasificador; se usará el modo "
+                  f"heurístico: {type(exc).__name__}: {exc}")
+            return None
 
     try:
         with warnings.catch_warnings():
@@ -200,19 +205,6 @@ def _load_trained_classifier_model(config: Dict[str, Any]):
         return loaded
     except Exception:
         return _retrain_for_current_sklearn()
-
-
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error")
-            loaded = joblib.load(full_path)
-        saved_ver = loaded.get("sklearn_version") if isinstance(loaded, dict) else None
-        if saved_ver and saved_ver != sklearn.__version__:
-            return _retrain_for_current_sklearn()
-        return loaded
-    except Exception:
-        return _retrain_for_current_sklearn()
-
 
 
 def consolidation_judge_agent(state: Any) -> dict:
