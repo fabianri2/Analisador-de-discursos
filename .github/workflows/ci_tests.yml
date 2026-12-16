@@ -4,6 +4,9 @@
 # `-s` (sin captura), `-v` y `log_cli` activo, de modo que GitHub Actions muestre
 # los logs en fila, intercalados en orden de ejecución y sin grupos colapsados.
 #
+# Evidencia publicada: log completo, JUnit, cobertura y summary.{json,md,csv}
+# como artefactos del run, más el resumen en $GITHUB_STEP_SUMMARY.
+#
 # La regresión histórica completa (tests/*) sigue a cargo de ci_auditoria.yml.
 name: CI Suite de Calidad (6 tipos de prueba)
 
@@ -50,7 +53,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-render.txt
-          python -m pip install pytest httpx
+          python -m pip install pytest pytest-cov httpx
 
       - name: Entorno de ejecución
         run: |
@@ -62,7 +65,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: |
           set -o pipefail
-          mkdir -p reports
+          mkdir -p reports/logs reports/coverage reports/metrics
           python -m pytest tests/test_api_y_calidad.py \
             -v -s --tb=short --color=no --durations=10 \
             -p no:cacheprovider \
@@ -70,51 +73,34 @@ jobs:
             -o log_cli_level=INFO \
             -o "log_cli_format=%(asctime)s.%(msecs)03d | %(levelname)-7s | %(name)s | %(message)s" \
             -o "log_cli_date_format=%H:%M:%S" \
-            --junitxml=reports/junit-calidad.xml
+            --cov=src \
+            --cov=api \
+            --cov=app \
+            --cov-branch \
+            --cov-report=xml:reports/coverage/coverage.xml \
+            --cov-report=json:reports/coverage/coverage.json \
+            --junitxml=reports/junit-calidad.xml 2>&1 | tee reports/logs/calidad.log
 
-      - name: Resumen por tipo de prueba
+      - name: Generar resumen de calidad
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/resumen_calidad.py \
+            --label "suite de 6 tipos" \
+            --junit reports/junit-calidad.xml \
+            --coverage reports/coverage/coverage.json \
+            --log reports/logs/calidad.log \
+            --output-dir reports/metrics/calidad \
+            --run-id "${{ github.run_id }}" \
+            --run-url "$RUN_URL"
+
+      - name: Publicar resumen en el job
         if: always()
         run: |
-          python - <<'PY'
-          import pathlib
-          import sys
-          import xml.etree.ElementTree as ET
-
-          reporte = pathlib.Path("reports/junit-calidad.xml")
-          if not reporte.is_file():
-              print("Sin junit XML: la suite no llegó a ejecutarse.")
-              sys.exit(0)
-
-          tipos = {
-              "TestUnitarias": "Unitarias",
-              "TestIntegracion": "Integración",
-              "TestFuncionales": "Funcionales",
-              "TestCajaNegra": "Caja Negra",
-              "TestCajaBlanca": "Caja Blanca",
-              "TestRendimiento": "Rendimiento 6x",
-          }
-          resumen = {etiqueta: {"casos": 0, "fallos": 0, "tiempo": 0.0} for etiqueta in tipos.values()}
-
-          raiz = ET.parse(reporte).getroot()
-          for caso in raiz.iter("testcase"):
-              clase = (caso.get("classname") or "").split(".")[-1]
-              etiqueta = tipos.get(clase)
-              if etiqueta is None:
-                  continue
-              resumen[etiqueta]["casos"] += 1
-              resumen[etiqueta]["tiempo"] += float(caso.get("time") or 0.0)
-              if caso.find("failure") is not None or caso.find("error") is not None:
-                  resumen[etiqueta]["fallos"] += 1
-
-          print(f"{'Tipo de prueba':<18} | {'Casos':>5} | {'Fallos':>6} | {'Tiempo (s)':>10}")
-          print("-" * 52)
-          for etiqueta, datos in resumen.items():
-              print(f"{etiqueta:<18} | {datos['casos']:>5} | {datos['fallos']:>6} | {datos['tiempo']:>10.2f}")
-          print("-" * 52)
-          total_casos = sum(datos["casos"] for datos in resumen.values())
-          total_fallos = sum(datos["fallos"] for datos in resumen.values())
-          print(f"{'TOTAL':<18} | {total_casos:>5} | {total_fallos:>6}")
-          PY
+          if [ -f reports/metrics/calidad/summary.md ]; then
+            cat reports/metrics/calidad/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Publicar reporte JUnit
         if: always()
@@ -122,4 +108,16 @@ jobs:
         with:
           name: junit-calidad
           path: reports/junit-calidad.xml
+          if-no-files-found: warn
+
+      - name: Publicar evidencia de calidad (log, cobertura y métricas)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-calidad-suite-${{ github.run_id }}
+          path: |
+            reports/logs
+            reports/coverage
+            reports/metrics
+            reports/junit-calidad.xml
           if-no-files-found: warn
