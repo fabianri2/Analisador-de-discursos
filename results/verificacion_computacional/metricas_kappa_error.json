@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-16T16:16:10.035674+00:00",
+  "total_casos": 10,
+  "coincidencias_exactas": 10,
+  "concordancia_porcentaje": 100.0,
+  "tasa_error_porcentaje": 0.0,
+  "banda_error_maxima_permitida_porcentaje": 15.0,
+  "cohen_kappa": 1.0,
+  "umbral_kappa_requerido": 0.85,
+  "estado_auditoria": "APROBADO",
+  "etiquetas_matriz": [
+    "truth",
+    "neutral",
+    "deviation"
+  ],
+  "matriz_confusion": [
+    [
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5
+    ]
+  ],
+  "reporte_por_clase": {
+    "truth": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0
+    },
+    "deviation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5
+    },
+    "micro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10
+    },
+    "macro avg": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 10
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10
+    }
+  }
+}

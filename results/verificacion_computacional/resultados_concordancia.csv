@@ -1,0 +1,11 @@
+id,orador,anio,sector,etiqueta_referencia,prediccion_sistema,indice_opacidad,coincide,fuente_verificacion
+AP-01,Dina Boluarte,2023,Reforma Constitucional,deviation,deviation,73.8,True,JNE / ONPE / Diario Oficial El Peruano (2023)
+AP-02,Dina Boluarte,2023,Seguridad,deviation,deviation,62.8,True,Defensoria del Pueblo - Reporte de Conflictos Sociales (2023)
+AP-03,Francisco Sagasti,2020,Reforma Constitucional,truth,truth,30.3,True,ONPE / JNE / Memoria Institucional (2021)
+AP-04,Francisco Sagasti,2020,Salud,truth,truth,23.2,True,MINSA / Resoluciones Ministeriales (2021)
+AP-05,Martin Vizcarra,2019,Reforma Constitucional,truth,truth,25.0,True,JNE / Decreto Supremo 165-2019-PCM (2020)
+AP-06,Martin Vizcarra,2019,Economia,deviation,deviation,40.9,True,BCRP Memoria Anual 2019 / MEF
+AP-07,Pedro Pablo Kuczynski,2016,Agua y Saneamiento,truth,truth,19.2,True,MEF / Decreto Supremo 365-2016-EF (2017)
+AP-08,Pedro Pablo Kuczynski,2016,Economia,deviation,deviation,68.9,True,BCRP Memoria Anual 2017 / INEI
+AP-09,Pedro Castillo,2021,Salud,truth,truth,19.2,True,MINSA / REUNIS Reporte Oficial (2021)
+AP-10,Pedro Castillo,2021,Agricultura,deviation,deviation,60.3,True,MIDAGRI / Contraloria General de la Republica (2022)

@@ -19,7 +19,7 @@ class EvaluarClasificadorTest(unittest.TestCase):
         self.assertEqual(datos["dataset_entrenamiento"]["filas"], 4)
         self.assertIn("videos/discurso.mp4", datos["dataset_entrenamiento"]["videos_referenciados_faltantes"])
         self.assertTrue(datos["dataset_entrenamiento"]["conflictos_misma_video_y_orador"])
-        self.assertEqual(datos["anotacion_independiente"]["filas"], 6)
+        self.assertEqual(datos["anotacion_independiente"]["filas"], 10)
         for modelo in datos["modelos"]:
             self.assertIsNone(modelo["accuracy"])
             self.assertIsNone(modelo["f1"])
