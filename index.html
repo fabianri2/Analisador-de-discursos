@@ -199,7 +199,10 @@
     </div>
   </main>
 <script>
-  const API_BASE = "https://auditoria-discursos-upao-brb0a6c9h9a5bnfw.brazilsouth-01.azurewebsites.net/";
+  const _isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+  const API_BASE = (window.API_BASE_OVERRIDE || (_isLocal
+    ? "http://localhost:8000"
+    : "https://auditoria-discursos-upao-brb0a6c9h9a5bnfw.brazilsouth-01.azurewebsites.net")).replace(/\/+$/, "");
   let currentMode = "youtube";
   let lastResult = null;
 
