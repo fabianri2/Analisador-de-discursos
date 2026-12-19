@@ -57,7 +57,6 @@ def _detect_speaker_name(*, youtube_url: str = "", filename: str = "", transcrip
         return manual_speaker.strip(), "ingresado manualmente"
     vid = _extract_youtube_id(youtube_url) if youtube_url.strip() else None
     yt_title = _youtube_metadata(vid).get("title", "") if vid else ""
-    combined = f"{yt_title} {filename} {transcript_text[:4000]}".lower()
     candidates = [
         ("Dina Boluarte", ["dina boluarte", "boluarte"]),
         ("Pedro Castillo", ["pedro castillo", "castillo"]),
@@ -67,9 +66,18 @@ def _detect_speaker_name(*, youtube_url: str = "", filename: str = "", transcrip
         ("Keiko Fujimori", ["keiko fujimori", "fujimori"]),
         ("Ollanta Humala", ["ollanta humala", "humala"]),
     ]
-    for canonical, aliases in candidates:
-        if any(a in combined for a in aliases):
-            return canonical, "detectado automáticamente del origen"
+    # Prioridad estricta: título de YouTube > nombre de archivo > transcripción
+    for source_label, text in (
+        ("título del enlace de YouTube", yt_title),
+        ("nombre del archivo", filename),
+        ("transcripción", transcript_text[:4000]),
+    ):
+        haystack = (text or "").lower()
+        if not haystack.strip():
+            continue
+        for canonical, aliases in candidates:
+            if any(re.search(rf"(?<![a-z0-9]){re.escape(a)}(?![a-z0-9])", haystack) for a in aliases):
+                return canonical, f"detectado automáticamente ({source_label})"
     if detected_year:
         if detected_year >= 2023:
             return "Dina Boluarte", f"deducido por periodo ({detected_year})"

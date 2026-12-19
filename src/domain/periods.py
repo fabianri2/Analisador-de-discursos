@@ -30,7 +30,7 @@ SPEAKER_ALIASES = {
     "fujimori": "Keiko Fujimori",
 }
 
-_YEAR_PATTERN = re.compile(r"\b(19\d{2}|20\d{2})\b")
+_YEAR_PATTERN = re.compile(r"(?<![0-9])(19\d{2}|20\d{2})(?![0-9])")
 
 
 def normalize_name(raw_text: Optional[str]) -> str:
