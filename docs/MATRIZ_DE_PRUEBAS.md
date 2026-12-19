@@ -3,22 +3,22 @@
 ## 1. Resumen Ejecutivo
 * **Sistema:** Analizador Multi-Agente de Discursos Presidenciales (LangGraph + RAG Sectorial)
 * **Fecha de Ejecución:** 2026-12-16
-* **Suite Automatizada (`pytest`):** 103 / 103 pruebas ejecutadas aprobadas (**100.00%**, 1 omitida por entorno)
+* **Suite Automatizada (`pytest`):** 104 pruebas totales en el repositorio (Python 3.12: **104 / 104 aprobadas**; en el corte previo de CI Python 3.11: 103 aprobadas + 1 omitida `CB-04` por desfase de versión de `scikit-learn`, corregido al reentrenar `models/classifier.joblib` con `n=13`).
 * **Concordancia Humana Independiente (Cohen's Kappa):** **κ = 1.0000** (Umbral exigido: > 0.85)
 * **Tasa de Error:** **0.00%** (Banda máxima permitida: <= 15.0%)
 * **Dictamen Final:** **APROBADO**
 
 ---
 
-## 2. Desglose de la Suite Automatizada (103 Pruebas)
+## 2. Desglose de la Suite Automatizada (104 Pruebas)
 
 | Categoría | Alcance Validado | Casos Ejecutados | Estado |
 | :--- | :--- | :---: | :---: |
 | **Agentes Individuales** | Ingesta SRT/VTT, extracción de promesas, métricas LIWC, opacidad sintáctica (Niebla) y sentimiento | 45 | PASS |
 | **Auditoría Factual RAG** | Detección sectorial, recuperación en ChromaDB (MEF, BCRP, JNE), anclaje temporal y deduplicación | 22 | PASS |
 | **Funcionales, API y Caja Negra** | Orquestación Supervisor LangGraph, endpoint `POST /api/analizar`, E2E y generación de reportes HTML/JSON | 20 | PASS |
-| **Determinismo, Robustez y Calidad** | Determinismo en 6 corridas, entradas malformadas, evaluación de clasificador y agregador de métricas | 16 | PASS |
-| **Total General** | **Cobertura completa del pipeline multi-agente** | **103** | **100% PASS** |
+| **Determinismo, Robustez y Calidad** | Determinismo en 6 corridas, entradas malformadas, evaluación de clasificador (`CB-04`) y agregador de métricas | 17 | PASS |
+| **Total General** | **Cobertura completa del pipeline multi-agente** | **104** | **100% PASS (Py 3.12)** |
 
 ---
 
