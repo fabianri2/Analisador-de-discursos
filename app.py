@@ -151,7 +151,20 @@ def _fetch_youtube_as_srt_bytes(url_or_id: str) -> tuple[str, bytes]:
                 "Para auditar este discurso ahora mismo: selecciona '📂 Corpus local (videos/)' "
                 "o sube su archivo de subtítulos (.srt) en '⬆️ Subir archivo (.mp4 / .srt)'."
             ) from exc
-        raise
+        if "TranscriptsDisabled" in type(exc).__name__ or "NoTranscriptFound" in type(exc).__name__:
+            raise RuntimeError(
+                "Este video de YouTube no tiene subtítulos públicos disponibles en español ni inglés. "
+                "Usa el corpus local o sube un archivo .srt."
+            ) from exc
+        if "VideoUnavailable" in type(exc).__name__ or "InvalidVideoId" in type(exc).__name__:
+            raise RuntimeError(
+                "El video de YouTube no está disponible o el enlace es inválido. "
+                "Verifica la URL, usa el corpus local o sube un archivo .srt."
+            ) from exc
+        raise RuntimeError(
+            "No se pudieron obtener los subtítulos del video de YouTube en este momento. "
+            "Para continuar con la auditoría, usa el corpus local o sube un archivo .srt."
+        ) from exc
 
     # Agrupar subtítulos cortos (~3s) en bloques coherentes de ~25s o hasta signo de puntuación
     grouped_blocks: list[tuple[float, float, str]] = []
