@@ -37,7 +37,7 @@ class AnalyzeSpeechPayload(BaseModel):
     speaker: Optional[str] = None
     architecture: str = "supervisor"
     algorithm_mode: str = "heuristic"
-    speech_year: Optional[int] = None
+    speech_year: Optional[int] = Field(default=None, ge=2016, le=2026)
     output_dir: str = "results"
 
 

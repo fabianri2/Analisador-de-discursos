@@ -625,8 +625,8 @@ def main() -> None:
         speech_year = st.number_input(
             "Año del discurso (N)",
             min_value=2016,
-            max_value=2030,
-            value=detected_year,
+            max_value=2026,
+            value=min(max(int(detected_year), 2016), 2026),
             step=1,
             key=f"periodo_manual_{detected_year}",
         )
