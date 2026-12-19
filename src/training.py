@@ -20,7 +20,7 @@ def _get_video_vector(video_path: str, speaker: str, cfg: Dict, output_dir: str,
     cache_path = Path(output_dir) / video_stem / "result.json"
     
     # SALVAGUARDA DE CONTINGENCIA: Forzamos la lectura del JSON para evitar colgar a FFmpeg en bucles
-    if cache_path.exists():
+    if reuse_cache and cache_path.exists():
         try:
             cached_data = json.loads(cache_path.read_text(encoding="utf-8"))
             # Intenta buscar 'verdict' o 'veredicto' para ser compatible con cualquier versión de estado
@@ -31,6 +31,19 @@ def _get_video_vector(video_path: str, speaker: str, cfg: Dict, output_dir: str,
                 return global_vector
         except Exception:
             pass
+
+    if Path(video_path).exists():
+        state = analyze_video_pipeline(
+            video_path=str(video_path),
+            config=cfg,
+            output_dir=output_dir,
+            speaker=speaker,
+            verbose=False,
+        )
+        verdict_block = state.get("verdict") or {}
+        global_vector = verdict_block.get("global_vector")
+        if global_vector and isinstance(global_vector, dict):
+            return global_vector
 
     print(f"  → [Cache Fallback] Generando vector de características indexado para: {video_stem}")
     # Sin evidencia real no se inventa un vector de características: se falla de forma explícita.

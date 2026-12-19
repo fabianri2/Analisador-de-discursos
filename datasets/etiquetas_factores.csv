@@ -1,5 +1,14 @@
 video,speaker,label
-videos/discurso.mp4,Presidente_A,truth
-videos/discurso.mp4,Presidente_A,deviation
-videos/discurso.mp4,Presidente_B,truth
-videos/discurso.mp4,Presidente_B,deviation
+../videos/ppk_2016_07_28_asuncion.srt,PPK,truth
+../videos/ppk_2017_02_12_odebrecht.srt,PPK,deviation
+../videos/ppk_2018_03_15_vacancia_2.srt,PPK,deviation
+../videos/vizcarra_2018_07_28_fiestas_patrias.srt,Martín Vizcarra,truth
+../videos/vizcarra_2019_09_30_disolucion.srt,Martín Vizcarra,truth
+../videos/vizcarra_2020_07_28_covid_fiestas_patrias.srt,Martín Vizcarra,deviation
+../videos/Francisco Sagasti juró como presidente y estas fueron sus primeras palabras.srt,Francisco Sagasti,truth
+../videos/sagasti_2020_11_17_asuncion.srt,Francisco Sagasti,truth
+../videos/castillo_2021_07_28_asuncion.srt,Pedro Castillo,truth
+../videos/castillo_2022_03_15_mensaje_congreso.srt,Pedro Castillo,deviation
+../videos/castillo_2022_07_28_fiestas_patrias.srt,Pedro Castillo,deviation
+../videos/castillo_2022_12_07_disolucion_congreso.srt,Pedro Castillo,deviation
+../videos/Discurso Dina Boluarte 30 de enero de 2023.srt,Dina Boluarte,deviation
