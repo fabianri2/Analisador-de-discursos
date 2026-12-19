@@ -1,0 +1,37 @@
+........................................................................ [ 69%]
+................................                                         [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.16-final-0 _______________
+
+Name                                          Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------
+api.py                                           70      5     10      2    91%   61, 72, 106-107, 114
+app.py                                          351    276    130      9    20%   33-52, 75, 77, 79, 82-83, 91-96, 102, 113, 116-117, 122-126, 135-185, 190, 224-263, 268-278, 314-327, 332-426, 432-478, 483-645, 649
+src\__init__.py                                   8      2      4      1    75%   10->9, 13-14
+src\adapters\analysis_gateway.py                 53      7     12      4    83%   37-38, 62->70, 67-68, 72->78, 75-76, 85
+src\adapters\supervisor_adapter.py               83     13     14      3    77%   73->76, 113-129, 141->143
+src\agentes\factual_agent.py                    298     28     90     13    88%   13-14, 211, 217, 221-222, 250, 256, 262, 267-268, 273-274, 292, 322-326, 353, 363-364, 388-391, 407, 438-439, 497->505, 631
+src\agentes\ingestion_agent.py                   81     47     26      3    36%   19-27, 32-37, 42-52, 71-72, 76, 118-160
+src\agentes\judge_agent.py                      187     24     56      5    87%   39-40, 137, 159->161, 161->157, 186-196, 204, 206-207, 225-226, 301, 324-326, 355-356
+src\agentes\linguistic_agent.py                  39      1      4      1    95%   95
+src\agentes\report_agent.py                     239     37     90     16    80%   48-52, 67, 101, 146, 167, 172, 177, 184, 196-197, 240-241, 262-264, 291, 316-332, 359-360, 417, 561->564
+src\agentes\sentiment_agent.py                   48      3     14      2    92%   54-55, 82
+src\agentes\syntactic_agent.py                   37      3      8      1    91%   45-47
+src\agentes\transcription_agent.py              148     70     40      5    54%   22-23, 33-37, 70-81, 86-96, 101-108, 118-130, 135-137, 142-161, 174-177, 216-218, 248->252, 255-265
+src\application\speech_analysis_use_case.py      29      2      8      1    86%   46-47
+src\application\supervisor_policy.py             38      1     18      1    96%   24
+src\arquitecturas\plan_and_execute.py           119      3     34      3    96%   78, 84, 165
+src\arquitecturas\supervisor.py                  22      4      4      0    77%   38-41
+src\domain\interfaces.py                         28      6      0      0    79%   20, 30, 35, 52, 65, 74
+src\domain\models.py                             13     13      0      0     0%   1-21
+src\infrastructure\supervisor_graph.py           63     26     26      1    49%   44, 47-50, 107-133
+src\orchestrator.py                              83     48     26      2    34%   53, 58-76, 84-103, 109-122, 131, 149-152
+src\training.py                                  89     28     22      5    67%   30->35, 32-33, 62, 64, 91-93, 109-113, 127-155
+src\utilities.py                                 40      4     18      0    93%   34-37
+-----------------------------------------------------------------------------------------
+TOTAL                                          2379    651    680     78    70%
+
+11 files skipped due to complete coverage.
+Coverage XML written to file C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\coverage.xml
+Coverage JSON written to file C:\Users\Oliver\Documents\Tareas externas\_evidencia\final\coverage.json
+104 passed in 28.65s

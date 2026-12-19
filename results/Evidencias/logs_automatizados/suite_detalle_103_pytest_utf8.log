@@ -1,0 +1,129 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.7, pytest-6.2.4, py-1.10.0, pluggy-0.13.1 -- C:\ProgramData\Anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Usuario\Desktop\CICLO X\TALLER 1\analizador_discursos, configfile: pytest.ini, testpaths: tests
+plugins: anyio-4.12.1, langsmith-0.4.37
+collecting ... collected 104 items
+
+tests/test_api_e2e.py::test_health_check_funcional PASSED                [  0%]
+tests/test_api_e2e.py::test_listar_videos_corpus PASSED                  [  1%]
+tests/test_api_e2e.py::test_analizar_caja_negra_archivo_inexistente PASSED [  2%]
+tests/test_api_e2e.py::test_analizar_end_to_end_agentic PASSED           [  3%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_01_safe_mean_ignora_nan_y_none PASSED [  4%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_02_escala_opacidad_0_100 PASSED [  5%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_03_zscore_desviacion_factual PASSED [  6%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_04_redondeo_anidado_json_seguro PASSED [  7%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_05_busqueda_de_segmento_por_timestamp PASSED [  8%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_06_configuracion_por_defecto_y_mezcla PASSED [  9%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_07_periodos_presidenciales_y_normalizacion PASSED [ 10%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_08_extraccion_de_promesas_y_densidad PASSED [ 11%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_09_opacidad_sintactica_y_silabas PASSED [ 12%]
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_10_marcadores_liwc_y_polaridad_espanola PASSED [ 13%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_01_cadena_de_agentes_coherente PASSED [ 14%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_02_artefactos_json_y_html PASSED [ 15%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_03_caso_de_uso_con_gateway_simulado PASSED [ 16%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_04_arquitectura_invalida_y_repositorio_tolerante PASSED [ 17%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_05_fabrica_api_expone_arquitecturas PASSED [ 18%]
+tests/test_api_y_calidad.py::TestIntegracion::test_int_06_transcripcion_de_subtitulos_y_ventanas PASSED [ 19%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_01_health_check PASSED [ 20%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_02_corpus_disponible PASSED [ 21%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_03_subida_de_archivo PASSED [ 22%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_04_analisis_completo_de_discurso PASSED [ 23%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_05_reporte_html_generado PASSED [ 24%]
+tests/test_api_y_calidad.py::TestFuncionales::test_func_06_deteccion_de_orador_y_anio PASSED [ 25%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_01_ruta_inexistente PASSED [ 25%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_02_payload_sin_origen PASSED [ 26%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_03_archivo_inexistente PASSED [ 27%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_04_cuerpo_no_objeto PASSED [ 28%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_05_tipo_de_dato_invalido PASSED [ 29%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_06_parametro_obligatorio_ausente PASSED [ 30%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_07_upload_sin_archivo PASSED [ 31%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_08_contrato_de_salud_y_cors PASSED [ 32%]
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_09_url_de_youtube_invalida PASSED [ 33%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_01_umbrales_del_veredicto PASSED [ 34%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_02_deduplicacion_por_tema PASSED [ 35%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_03_sin_transcripcion_no_concluyente PASSED [ 36%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_04_carga_del_clasificador_ml SKIPPED [ 37%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_05_promedio_ponderado_por_segmento PASSED [ 38%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_06_vector_global_de_features PASSED [ 39%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_07_rama_de_inferencia_ml PASSED [ 40%]
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_08_helpers_de_origen_y_metadatos PASSED [ 41%]
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_01_seis_ejecuciones_secuenciales_api PASSED [ 42%]
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_02_seis_ejecuciones_concurrentes PASSED [ 43%]
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_03_estabilidad_sin_degradacion PASSED [ 44%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_government_is_parsed_from_document_text PASSED [ 45%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_matching_period_and_government_wins PASSED [ 46%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_old_benchmark_is_rejected_for_a_2026_speech PASSED [ 47%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_period_coverage_uses_n_and_n_plus_one PASSED [ 48%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_period_is_parsed_from_hitos PASSED [ 49%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_speaker_aliases_resolve_to_canonical_government PASSED [ 50%]
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_speaker_year_is_inferred_when_not_explicit PASSED [ 50%]
+tests/test_caja_negra.py::CajaNegraTest::test_2_1_archivo_inexistente_particion_invalida PASSED [ 51%]
+tests/test_caja_negra.py::CajaNegraTest::test_2_2_url_externa_sin_archivo_local_particion_invalida PASSED [ 52%]
+tests/test_caja_negra.py::CajaNegraTest::test_2_3_umbral_juez_limite_inferior_truth PASSED [ 53%]
+tests/test_caja_negra.py::CajaNegraTest::test_2_4_escala_opacidad_y_umbral_critico PASSED [ 54%]
+tests/test_caja_negra.py::CajaNegraTest::test_2_5_archivo_srt_valido_particion_equivalente PASSED [ 55%]
+tests/test_determinismo_corridas.py::DeterminismoCorridasTest::test_seis_corridas_producen_el_mismo_veredicto_y_metricas PASSED [ 56%]
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_factual_reports_a_single_primary_finding_per_topic PASSED [ 57%]
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_judge_emits_one_finding_and_report_shows_one_block PASSED [ 58%]
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_reiterations_do_not_reach_the_critical_threshold PASSED [ 59%]
+tests/test_e2e.py::EndToEndTest::test_5_1_flujo_completo_discurso_con_promesa PASSED [ 60%]
+tests/test_e2e.py::EndToEndTest::test_5_2_flujo_completo_discurso_informativo_neutro PASSED [ 61%]
+tests/test_e2e.py::EndToEndTest::test_5_3_integridad_estado_entre_agentes PASSED [ 62%]
+tests/test_e2e.py::EndToEndTest::test_5_4_generacion_artefactos_en_directorio_salida PASSED [ 63%]
+tests/test_e2e.py::EndToEndTest::test_5_5_resiliencia_pipeline_ante_discurso_breve PASSED [ 64%]
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_no_inventa_vector_cuando_falta_video_y_cache PASSED [ 65%]
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_no_usa_metricas_de_respaldo_si_falla_la_validacion PASSED [ 66%]
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_rechaza_dataset_con_una_sola_clase PASSED [ 67%]
+tests/test_evaluar_clasificador.py::EvaluarClasificadorTest::test_diagnostica_dataset_incompleto_sin_fabricar_metricas PASSED [ 68%]
+tests/test_evaluar_clasificador.py::EvaluarClasificadorTest::test_markdown_declara_inconcluso_y_modelos_no_evaluables PASSED [ 69%]
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_cambio_real_de_evidencia_altera_dictamen_y_puntaje PASSED [ 70%]
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_concordancia_con_anotacion_independiente PASSED [ 71%]
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_determinismo_estricto_en_multiples_corridas PASSED [ 72%]
+tests/test_funcionales.py::FuncionalesTest::test_3_1_extraccion_promesas_de_gestion PASSED [ 73%]
+tests/test_funcionales.py::FuncionalesTest::test_3_2_analisis_polaridad_sentimiento PASSED [ 74%]
+tests/test_funcionales.py::FuncionalesTest::test_3_3_conteo_y_metricas_linguisticas PASSED [ 75%]
+tests/test_funcionales.py::FuncionalesTest::test_3_4_calculo_opacidad_sintactica PASSED [ 75%]
+tests/test_funcionales.py::FuncionalesTest::test_3_5_generacion_reporte_auditoria PASSED [ 76%]
+tests/test_ingestion_subtitles.py::SubtitleIngestionTest::test_srt_input_skips_audio_and_exposes_duration PASSED [ 77%]
+tests/test_ingestion_subtitles.py::SubtitleIngestionTest::test_transcription_reads_the_subtitle_file PASSED [ 78%]
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_executor_resolves_every_planned_step PASSED [ 79%]
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_output_matches_judge_schema_and_deduplicates_topics PASSED [ 80%]
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_plan_emits_sector_audit_sections_like_the_factual_agent PASSED [ 81%]
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_plan_only_includes_claims PASSED [ 82%]
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_replanner_recovers_claim_without_strict_keyword PASSED [ 83%]
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_agrega_suites_fallos_omitidos_y_totales PASSED [ 84%]
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_cli_escribe_json_md_csv PASSED [ 85%]
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_ignora_junit_inexistente_y_sin_ficheros PASSED [ 86%]
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_markdown_contiene_suites_cobertura_y_logs PASSED [ 87%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_archivo_inexistente_lanza_filenotfound PASSED [ 88%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_segmento_unico_no_rompe_el_juicio PASSED [ 89%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_malformado_es_controlado PASSED [ 90%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_sin_texto_es_controlado PASSED [ 91%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_vacio_es_controlado PASSED [ 92%]
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_vtt_valido_se_procesa PASSED [ 93%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_analyze_speech_use_case_clean_architecture_isolation PASSED [ 94%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_clean_architecture_dependency_rule PASSED [ 95%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_domain_entities_integrity PASSED [ 96%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_critical_discrepancy_alert PASSED [ 97%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_full_graph_execution PASSED [ 98%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_hitl_full_graph_execution PASSED [ 99%]
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_policy_progression PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\ProgramData\Anaconda3\lib\site-packages\win32\lib\pywintypes.py:2
+  C:\ProgramData\Anaconda3\lib\site-packages\win32\lib\pywintypes.py:2: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    import imp, sys, os
+
+..\..\..\..\..\..\ProgramData\Anaconda3\lib\site-packages\scipy\__init__.py:146
+  C:\ProgramData\Anaconda3\lib\site-packages\scipy\__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.26.4
+    warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+
+tests/test_api_e2e.py::test_analizar_end_to_end_agentic
+  C:\Users\Usuario\AppData\Roaming\Python\Python39\site-packages\langgraph\cache\base\__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_api_y_calidad.py:720: el clasificador versionado no es recargable con los datos disponibles en este entorno
+================= 103 passed, 1 skipped, 3 warnings in 27.62s =================

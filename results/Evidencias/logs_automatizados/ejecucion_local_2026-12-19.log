@@ -1,0 +1,701 @@
+Comando: C:\Users\gokus\AppData\Local\Temp\opencode\venv_analizador\Scripts\python.exe -m pytest tests -v -s --tb=short --color=no --durations=10 -p no:cacheprovider --junitxml=C:\Users\gokus\OneDrive\Documentos\Proyecto predeterminado\pruebas_caja_negra\evidencia\logs\junit_local_2026-12-19.xml
+Directorio: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador
+Entorno: Python 3.11.9, venv limpio con requirements-render.txt + pytest + httpx
+====================================================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gokus\AppData\Local\Temp\opencode\venv_analizador\Scripts\python.exe
+rootdir: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador
+configfile: pytest.ini
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.0, cov-7.1.0
+collecting ... collected 104 items
+
+tests/test_api_e2e.py::test_health_check_funcional PASSED
+tests/test_api_e2e.py::test_listar_videos_corpus PASSED
+tests/test_api_e2e.py::test_analizar_caja_negra_archivo_inexistente PASSED
+tests/test_api_e2e.py::test_analizar_end_to_end_agentic   [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: results\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_01_safe_mean_ignora_nan_y_none [Unitarias  ] UNIT-01  | safe_mean descarta NaN/None y promedia lo válido               | PASS |       0.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_02_escala_opacidad_0_100 [Unitarias  ] UNIT-02  | normalize_to_opacity_scale: límites 0/100 y monotonía          | PASS |       2.9 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_03_zscore_desviacion_factual [Unitarias  ] UNIT-03  | z-score factual: baseline insuficiente y caso calculable       | PASS |       0.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_04_redondeo_anidado_json_seguro [Unitarias  ] UNIT-04  | round_nested_data: NaN->None, numpy->nativo, 3 decimales       | PASS |       0.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_05_busqueda_de_segmento_por_timestamp [Unitarias  ] UNIT-05  | find_speech_segment_id respeta [start, end)                    | PASS |       0.0 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_06_configuracion_por_defecto_y_mezcla [Unitarias  ] UNIT-06  | cargar_config: pesos normalizados y merge de JSON externo      | PASS |      13.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_07_periodos_presidenciales_y_normalizacion [Unitarias  ] UNIT-07  | periodos: año desde texto, inicio de gobierno y alias          | PASS |       0.1 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_08_extraccion_de_promesas_y_densidad   → [PromiseExtractor] Aisladas 3 promesas y compromisos de gestión en el discurso.
+[Unitarias  ] UNIT-08  | promises: 3 disparadores -> score 100 y catálogo JSON          | PASS |       0.3 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_09_opacidad_sintactica_y_silabas [Unitarias  ] UNIT-09  | Fog Index: sílabas, texto vacío y clip 12-95                   | PASS |       0.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestUnitarias::test_unit_10_marcadores_liwc_y_polaridad_espanola [Unitarias  ] UNIT-10  | LIWC por 100 palabras y polaridad léxica ES                    | PASS |       1.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_01_cadena_de_agentes_coherente   → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_int_01_cadena_de_agentes_0\trabajo\report.html
+[Integración] INT-01   | ingesta->transcripción->analizadores->juez comparten IDs       | PASS |      23.3 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_02_artefactos_json_y_html   → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_int_02_artefactos_json_y_0\reporte\report.html
+[Integración] INT-02   | result.json parseable y report.html autocontenido              | PASS |      54.7 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_03_caso_de_uso_con_gateway_simulado [Integración] INT-03   | AnalyzeSpeechUseCase inyecta gateway y repositorio reales      | PASS |      24.8 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_04_arquitectura_invalida_y_repositorio_tolerante [Integración] INT-04   | ValueError por arquitectura y artefactos ausentes tolerados    | PASS |       0.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_05_fabrica_api_expone_arquitecturas [Integración] INT-05   | create_speech_analysis_use_case coincide con la API            | PASS |       0.1 ms
+PASSED
+tests/test_api_y_calidad.py::TestIntegracion::test_int_06_transcripcion_de_subtitulos_y_ventanas [Integración] INT-06   | SRT -> segmentos y degradación por ventanas fijas              | PASS |      12.7 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_01_health_check [Funcionales] FUNC-01  | GET / informa estado y arquitecturas soportadas                | PASS |       7.1 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_02_corpus_disponible [Funcionales] FUNC-02  | GET /api/videos lista el corpus .srt local                     | PASS |      16.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_03_subida_de_archivo [Funcionales] FUNC-03  | POST /api/upload persiste el archivo con nombre saneado        | PASS |      30.7 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_04_analisis_completo_de_discurso   [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\analisis_corpus0\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+[Funcionales] FUNC-04  | POST /api/analizar audita el corpus y fija el año              | PASS |       2.3 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_05_reporte_html_generado [Funcionales] FUNC-05  | GET /api/reporte-html sirve el HTML del análisis               | PASS |      50.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestFuncionales::test_func_06_deteccion_de_orador_y_anio [Funcionales] FUNC-06  | detección de orador y año desde archivo/origen                 | PASS |       0.3 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_01_ruta_inexistente [Caja Negra ] CN-01    | ruta desconocida -> 404 JSON                                   | PASS |       9.9 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_02_payload_sin_origen [Caja Negra ] CN-02    | POST /api/analizar {} -> 400 con guía de campos                | PASS |      10.1 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_03_archivo_inexistente [Caja Negra ] CN-03    | video_path inexistente -> 404 citando la ruta                  | PASS |      10.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_04_cuerpo_no_objeto [Caja Negra ] CN-04    | cuerpo JSON no objeto -> 422                                   | PASS |       9.7 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_05_tipo_de_dato_invalido [Caja Negra ] CN-05    | speech_year no numérico -> 422                                 | PASS |       8.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_06_parametro_obligatorio_ausente [Caja Negra ] CN-06    | GET /api/reporte-html sin path -> 422                          | PASS |      11.8 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_07_upload_sin_archivo [Caja Negra ] CN-07    | POST /api/upload sin file -> 422                               | PASS |       8.4 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_08_contrato_de_salud_y_cors [Caja Negra ] CN-08    | contrato de / y cabecera CORS abierta                          | PASS |      15.4 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaNegra::test_cn_09_url_de_youtube_invalida [Caja Negra ] CN-09    | youtube_url sin ID válido -> 400                               | PASS |       8.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_01_umbrales_del_veredicto [Caja Blanca] CB-01    | fronteras 40.0/65.0 de _get_categorical_label                  | PASS |       0.0 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_02_deduplicacion_por_tema   → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 59.7 -> Clasificación: neutral (Críticos: 1)
+[Caja Blanca] CB-02    | una discrepancia por tema: 2 menciones -> 1 hallazgo           | PASS |       2.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_03_sin_transcripcion_no_concluyente   → [Juez Agent] Sin texto transcrito: dictamen no concluyente (neutral).
+[Caja Blanca] CB-03    | sin texto: neutral, transcription_missing y confianza 0        | PASS |       0.4 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_04_carga_del_clasificador_ml [1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+SKIPPED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_05_promedio_ponderado_por_segmento [Caja Blanca] CB-05    | índice ponderado 0.15/0.15/0.20/0.20/0.30 = 34.5               | PASS |       0.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_06_vector_global_de_features [Caja Blanca] CB-06    | compile_global_features_vector expone medias y p90             | PASS |       2.5 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_07_rama_de_inferencia_ml   → [Juez Agent] Veredicto emitido vía Modelo Inteligente Optimizado (RandomForest Falso). Índice: 18.8 -> Clasificación: deviation (Críticos: 0)
+[Caja Blanca] CB-07    | rama ML del juez con clasificador inyectado                    | PASS |       2.0 ms
+PASSED
+tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_08_helpers_de_origen_y_metadatos [Caja Blanca] CB-08    | extract_youtube_id / speaker / year: ramas internas            | PASS |       0.2 ms
+PASSED
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_01_seis_ejecuciones_secuenciales_api 
+  #  |  segundos |    RTF | veredicto/índice
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_1\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   1 |      0.35 |  0.005 | neutral/45.3
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_2\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   2 |      0.29 |  0.004 | neutral/45.3
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_3\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   3 |      0.40 |  0.006 | neutral/45.3
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_4\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   4 |      0.34 |  0.005 | neutral/45.3
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_5\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   5 |      0.43 |  0.006 | neutral/45.3
+  [Supervisor | Ciclo 1] Fase: INITIALIZING → Asignado a: 'ingestion_transcription' | Motivo: No se cuenta con transcripción ni segmentos. Delegar en especialista de Ingesta y Transcripción.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  [Supervisor | Ciclo 2] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  [Supervisor | Ciclo 4] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  [Supervisor | Ciclo 5] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 1 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 12 | Sectores detectados: 3 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 2
+  [Supervisor | Ciclo 6] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 3 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 45.3 -> Clasificación: neutral (Críticos: 3)
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (neutral). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_01_seis_ejecuciones_0\corrida_6\discurso_prueba\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+   6 |      0.32 |  0.004 | neutral/45.3
+[Rendimiento] PERF-01  | 6 ejecuciones del pipeline completo (RTF <= 0.5)               | PASS |    2139.9 ms
+PASSED
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_02_seis_ejecuciones_concurrentes   → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Ingesta Agent] Entrada de subtítulos validada: 12 segmentos, duración 72.0s.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_0\report.html
+  → [Transcription] Ingestados 12 segmentos desde subtítulos locales.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.25, Volatilidad: 0.34
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 140
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 58.0%
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 27.3 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_1\report.html
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_2\report.html
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_5\report.html
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_3\report.html
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\pytest-of-gokus\pytest-0\test_perf_02_seis_ejecuciones_0\concurrente_4\report.html
+  6 hilos |     0.16 s total | 0.03 s/corrida
+[Rendimiento] PERF-02  | 6 hilos concurrentes sobre el núcleo analítico                 | PASS |     156.6 ms
+PASSED
+tests/test_api_y_calidad.py::TestRendimiento::test_perf_03_estabilidad_sin_degradacion   media 0.35 s | desvío 0.054 s | máx/mín 1.50
+[Rendimiento] PERF-03  | sin degradación: máx/mín <= 4 y sin tendencia alcista          | PASS |       2.9 ms
+PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_government_is_parsed_from_document_text PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_matching_period_and_government_wins PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_old_benchmark_is_rejected_for_a_2026_speech PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_period_coverage_uses_n_and_n_plus_one PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_period_is_parsed_from_hitos PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_speaker_aliases_resolve_to_canonical_government PASSED
+tests/test_benchmark_periods.py::BenchmarkPeriodTest::test_speaker_year_is_inferred_when_not_explicit PASSED
+tests/test_caja_negra.py::CajaNegraTest::test_2_1_archivo_inexistente_particion_invalida PASSED
+tests/test_caja_negra.py::CajaNegraTest::test_2_2_url_externa_sin_archivo_local_particion_invalida PASSED
+tests/test_caja_negra.py::CajaNegraTest::test_2_3_umbral_juez_limite_inferior_truth [1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 20.2 -> Clasificación: truth (Críticos: 0)
+PASSED
+tests/test_caja_negra.py::CajaNegraTest::test_2_4_escala_opacidad_y_umbral_critico PASSED
+tests/test_caja_negra.py::CajaNegraTest::test_2_5_archivo_srt_valido_particion_equivalente   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 4.5s.
+PASSED
+tests/test_determinismo_corridas.py::DeterminismoCorridasTest::test_seis_corridas_producen_el_mismo_veredicto_y_metricas PASSED
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_factual_reports_a_single_primary_finding_per_topic   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 4 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+PASSED
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_judge_emits_one_finding_and_report_shows_one_block   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 4 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 59.7 -> Clasificación: neutral (Críticos: 1)
+PASSED
+tests/test_discrepancy_deduplication.py::DiscrepancyDeduplicationTest::test_reiterations_do_not_reach_the_critical_threshold   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 4 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+PASSED
+tests/test_e2e.py::EndToEndTest::test_5_1_flujo_completo_discurso_con_promesa   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 6.0s.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.75, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 16
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 53.8%
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 26.8 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmp9do6z2ze\report.html
+PASSED
+tests/test_e2e.py::EndToEndTest::test_5_2_flujo_completo_discurso_informativo_neutro   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 4.0s.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 78.1%
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 31.6 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmpfhwxmc8s\report.html
+PASSED
+tests/test_e2e.py::EndToEndTest::test_5_3_integridad_estado_entre_agentes   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 4.0s.
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 8
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 38.7%
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 16.7 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmp0ys31je9\report.html
+PASSED
+tests/test_e2e.py::EndToEndTest::test_5_4_generacion_artefactos_en_directorio_salida   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 4.0s.
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 6
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 89.4%
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 33.9 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmp7q4xjhpk\report.html
+PASSED
+tests/test_e2e.py::EndToEndTest::test_5_5_resiliencia_pipeline_ante_discurso_breve   → [Ingesta Agent] Entrada de subtítulos validada: 1 segmentos, duración 2.0s.
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 4
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 12.0%
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 11.4 -> Clasificación: truth (Críticos: 0)
+  → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmpd5shrazl\report.html
+PASSED
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_no_inventa_vector_cuando_falta_video_y_cache [1/2] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+PASSED
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_no_usa_metricas_de_respaldo_si_falla_la_validacion [1/4] Extrayendo vectores factuales de de: uno.mp4
+[2/4] Extrayendo vectores factuales de de: uno.mp4
+[3/4] Extrayendo vectores factuales de de: dos.mp4
+[4/4] Extrayendo vectores factuales de de: dos.mp4
+  logistic_regression: no evaluable (RuntimeError: sin folds)
+  random_forest: no evaluable (RuntimeError: sin folds)
+PASSED
+tests/test_entrenamiento_honesto.py::EntrenamientoHonestoTest::test_rechaza_dataset_con_una_sola_clase [1/2] Extrayendo vectores factuales de de: uno.mp4
+[2/2] Extrayendo vectores factuales de de: uno.mp4
+PASSED
+tests/test_evaluar_clasificador.py::EvaluarClasificadorTest::test_diagnostica_dataset_incompleto_sin_fabricar_metricas PASSED
+tests/test_evaluar_clasificador.py::EvaluarClasificadorTest::test_markdown_declara_inconcluso_y_modelos_no_evaluables PASSED
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_cambio_real_de_evidencia_altera_dictamen_y_puntaje   → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 13
+  → [PromiseExtractor] Aisladas 2 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 50.5%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 5
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 63.7 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 13
+  → [PromiseExtractor] Aisladas 2 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 50.5%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 5
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 34.6 -> Clasificación: truth (Críticos: 0)
+PASSED
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_concordancia_con_anotacion_independiente   → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 13
+  → [PromiseExtractor] Aisladas 2 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 60.2%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 73.8 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.76, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 12
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 63.3%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 62.8 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 30.3 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.75, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 12
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 63.3%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 5
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 23.2 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 12
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 84.3%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 0 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 25.0 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 10
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 72.0%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 66.2 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 15
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 55.5%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 0 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 19.2 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.75, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 13
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 69.9%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 68.9 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.75, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 15
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 55.5%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 0 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 19.2 -> Clasificación: truth (Críticos: 0)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 13
+  → [PromiseExtractor] Aisladas 0 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 79.5%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 5
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 60.3 -> Clasificación: deviation (Críticos: 1)
+PASSED
+tests/test_evidencia_y_determinismo.py::EvidenciaDeterminismoYAnotacionTest::test_determinismo_estricto_en_multiples_corridas   → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 70.7 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 70.7 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 70.7 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 70.7 -> Clasificación: deviation (Críticos: 1)
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 9
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 64.1%
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 1 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 70.7 -> Clasificación: deviation (Críticos: 1)
+PASSED
+tests/test_funcionales.py::FuncionalesTest::test_3_1_extraccion_promesas_de_gestion   → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+PASSED
+tests/test_funcionales.py::FuncionalesTest::test_3_2_analisis_polaridad_sentimiento   → [Sentiment Agent] Análisis completado. Polaridad Media: 0.38, Volatilidad: 0.75
+PASSED
+tests/test_funcionales.py::FuncionalesTest::test_3_3_conteo_y_metricas_linguisticas   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 26
+PASSED
+tests/test_funcionales.py::FuncionalesTest::test_3_4_calculo_opacidad_sintactica   → [Syntactic Agent] Opacidad sintáctica media calculada: 69.2%
+PASSED
+tests/test_funcionales.py::FuncionalesTest::test_3_5_generacion_reporte_auditoria   → [Reportero Agent] Reporte HTML generado con éxito en: C:\Users\gokus\AppData\Local\Temp\tmpzgy90jn0\report.html
+PASSED
+tests/test_ingestion_subtitles.py::SubtitleIngestionTest::test_srt_input_skips_audio_and_exposes_duration   → [Ingesta Agent] Entrada de subtítulos validada: 3 segmentos, duración 10.0s.
+PASSED
+tests/test_ingestion_subtitles.py::SubtitleIngestionTest::test_transcription_reads_the_subtitle_file   → [Ingesta Agent] Entrada de subtítulos validada: 3 segmentos, duración 10.0s.
+  → [Transcription] Ingestados 3 segmentos desde subtítulos locales.
+PASSED
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_executor_resolves_every_planned_step   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [PromiseExtractor] Aisladas 5 promesas y compromisos de gestión en el discurso.
+PASSED
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_output_matches_judge_schema_and_deduplicates_topics   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [PromiseExtractor] Aisladas 5 promesas y compromisos de gestión en el discurso.
+  → [PlanAndExecute] Plan ejecutado: 3 pasos, 3 con evidencia (0 por replanificación), cobertura 100%.
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 64.0 -> Clasificación: neutral (Críticos: 1)
+PASSED
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_plan_emits_sector_audit_sections_like_the_factual_agent   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [PromiseExtractor] Aisladas 5 promesas y compromisos de gestión en el discurso.
+  → [PlanAndExecute] Plan ejecutado: 3 pasos, 3 con evidencia (0 por replanificación), cobertura 100%.
+PASSED
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_plan_only_includes_claims   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  → [PromiseExtractor] Aisladas 5 promesas y compromisos de gestión en el discurso.
+PASSED
+tests/test_plan_and_execute.py::PlanAndExecuteTest::test_replanner_recovers_claim_without_strict_keyword   → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 10
+  → [PromiseExtractor] Aisladas 1 promesas y compromisos de gestión en el discurso.
+PASSED
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_agrega_suites_fallos_omitidos_y_totales PASSED
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_cli_escribe_json_md_csv # Evidencia de calidad — cli
+
+- Generado: 2026-12-19T18:36:16+00:00
+- Commit: `abc123` · Rama: `main`
+- Entorno: Python 3.11.9 · Windows 10
+
+## Suites
+
+| Suite | Casos | Fallos | Errores | Omitidos | Tiempo (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unitarias | 1 | 0 | 0 | 0 | 0.25 |
+| Funcionales | 2 | 1 | 0 | 1 | 2.25 |
+| SupervisorArchitectureTest | 1 | 0 | 0 | 0 | 0.50 |
+| **Total** | **4** | **1** | **0** | **1** | **3.00** |
+
+## Cobertura
+
+- Líneas: **61.50 %** (123/200 sentencias)
+- Ramas: **40.00 %** (4/10)
+
+## Logs
+
+- `C:\Users\gokus\AppData\Local\Temp\tmpbxh1qo7t\calidad.log` — 56 bytes, 2 líneas, sha256 `90517fcecb09…`
+
+Escrito en: C:\Users\gokus\AppData\Local\Temp\tmpbxh1qo7t\salida\summary.json · C:\Users\gokus\AppData\Local\Temp\tmpbxh1qo7t\salida\summary.md · C:\Users\gokus\AppData\Local\Temp\tmpbxh1qo7t\salida\summary.csv
+PASSED
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_ignora_junit_inexistente_y_sin_ficheros PASSED
+tests/test_resumen_calidad.py::ResumenCalidadTest::test_markdown_contiene_suites_cobertura_y_logs PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_archivo_inexistente_lanza_filenotfound PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_segmento_unico_no_rompe_el_juicio PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_malformado_es_controlado PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_sin_texto_es_controlado PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_srt_vacio_es_controlado PASSED
+tests/test_robustez_entradas.py::RobustezEntradasTest::test_vtt_valido_se_procesa PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_analyze_speech_use_case_clean_architecture_isolation PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_clean_architecture_dependency_rule PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_domain_entities_integrity PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_critical_discrepancy_alert PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_full_graph_execution   [Supervisor | Ciclo 1] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 6 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 2] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 66.5%
+  [Supervisor | Ciclo 4] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 6 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 4 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+  [Supervisor | Ciclo 5] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 1 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 65.9 -> Clasificación: deviation (Críticos: 1)
+  [Supervisor | Ciclo 6] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (deviation). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: results\_prueba_supervisor\report.html
+  [Supervisor | Ciclo 7] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_hitl_full_graph_execution   [Supervisor | Ciclo 1] Fase: EXTRACTING_PROMISES → Asignado a: 'promise_extraction' | Motivo: Transcripción disponible. Delegar en especialista de Promesas para aislar compromisos verificables.
+  → [PromiseExtractor] Aisladas 6 promesas y compromisos de gestión en el discurso.
+  [Supervisor | Ciclo 2] Fase: ANALYZING_STYLE → Asignado a: 'linguistic_analysis' | Motivo: Faltan marcadores léxicos LIWC. Delegar en especialista Lingüístico.
+  → [Sentiment Agent] Análisis completado. Polaridad Media: 0.00, Volatilidad: 0.00
+  → [Linguistic Agent] Conteo completado. Palabras totales auditadas: 49
+  [Supervisor | Ciclo 3] Fase: ANALYZING_STYLE → Asignado a: 'syntactic_analysis' | Motivo: Falta cálculo de opacidad sintáctica (Índice de Niebla). Delegar en especialista Sintáctico.
+  → [Syntactic Agent] Opacidad sintáctica media calculada: 66.5%
+  [Supervisor | Ciclo 4] Fase: AUDITING_FACTS → Asignado a: 'factual_audit' | Motivo: Métricas estilísticas completas y 6 promesas aisladas. Delegar en especialista Factual RAG para contrastación regulatoria contra MEF/BCRP/JNE.
+  → [FactualAlignment Agent] Auditoría RAG Sectorial completada. Segmentos: 4 | Sectores detectados: 1 | Contraste ChromaDB (Izq/Der): 0/0 | Omisiones: 6
+  [Supervisor | Ciclo 5] Fase: CONSOLIDATING_VERDICT → Asignado a: 'judge_consolidation' | Motivo: Evidencia factual completa. ¡ALERTA CRÍTICA! Se detectaron 1 segmentos con discrepancia severa. Delegar en Agente Juez para arbitraje multi-modal.
+[1/4] Extrayendo vectores factuales de de: discurso.mp4
+  → [Cache Fallback] Generando vector de características indexado para: discurso
+  → [Juez] No se pudo recargar el clasificador; se usará el modo heurístico: FileNotFoundError: No se encontró el video ni result.json en caché para extraer un vector de características verificable: C:\Users\gokus\AppData\Local\Temp\opencode\repo-analizador\datasets\videos\discurso.mp4
+  → [Juez Agent] Veredicto emitido vía Algoritmo Heurístico Agéntico Multi-Modal. Índice: 65.9 -> Clasificación: deviation (Críticos: 1)
+  [Supervisor | Ciclo 6] Fase: HUMAN_IN_THE_LOOP → Asignado a: 'hitl_review' | Motivo: Veredicto emitido (deviation). Control perimetral Human-in-the-Loop activo: requiere revisión y validación del auditor antes de autorizar la emisión del reporte.
+  [Supervisor | Ciclo 7] Fase: GENERATING_REPORT → Asignado a: 'report_generation' | Motivo: Veredicto emitido (deviation). Delegar en Agente Reportero para generar HTML y JSON.
+  → [Reportero Agent] Reporte HTML generado con éxito en: results\_prueba_supervisor_hitl\report.html
+  [Supervisor | Ciclo 8] Fase: COMPLETED → Asignado a: 'FINISH' | Motivo: Todos los artefactos forenses (transcripción, análisis, RAG, veredicto y reporte) han sido generados exitosamente.
+PASSED
+tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_policy_progression PASSED
+
+- generated xml file: C:\Users\gokus\OneDrive\Documentos\Proyecto predeterminado\pruebas_caja_negra\evidencia\logs\junit_local_2026-12-19.xml -
+============================ slowest 10 durations =============================
+3.33s call     tests/test_api_e2e.py::test_analizar_end_to_end_agentic
+2.14s call     tests/test_api_y_calidad.py::TestRendimiento::test_perf_01_seis_ejecuciones_secuenciales_api
+1.16s call     tests/test_api_y_calidad.py::TestCajaBlanca::test_cb_04_carga_del_clasificador_ml
+0.46s call     tests/test_resumen_calidad.py::ResumenCalidadTest::test_agrega_suites_fallos_omitidos_y_totales
+0.33s call     tests/test_resumen_calidad.py::ResumenCalidadTest::test_markdown_contiene_suites_cobertura_y_logs
+0.31s setup    tests/test_api_y_calidad.py::TestFuncionales::test_func_04_analisis_completo_de_discurso
+0.24s call     tests/test_resumen_calidad.py::ResumenCalidadTest::test_ignora_junit_inexistente_y_sin_ficheros
+0.22s call     tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_hitl_full_graph_execution
+0.19s call     tests/test_supervisor.py::SupervisorArchitectureTest::test_supervisor_full_graph_execution
+0.16s call     tests/test_api_y_calidad.py::TestRendimiento::test_perf_02_seis_ejecuciones_concurrentes
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_api_y_calidad.py:720: el clasificador versionado no es recargable con los datos disponibles en este entorno
+======================= 103 passed, 1 skipped in 21.34s =======================
