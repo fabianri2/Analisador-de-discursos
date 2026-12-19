@@ -55,12 +55,28 @@ def listar_videos():
     return list_corpus_media_files("videos")
 
 
+ALLOWED_UPLOAD_EXTENSIONS = {".srt", ".vtt", ".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v"}
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MB
+
+
 @app.post("/api/upload")
 async def subir_archivo(file: UploadFile = File(...)):
     if not file.filename:
         raise HTTPException(status_code=400, detail="Nombre de archivo inválido.")
-    ruta_guardada = persist_uploaded_media(file.filename, await file.read())
-    return {"video_path": ruta_guardada, "filename": file.filename}
+    safe_name = Path(file.filename).name
+    ext = Path(safe_name).suffix.lower()
+    if ext not in ALLOWED_UPLOAD_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Extensión no permitida ({ext or 'sin extensión'}). Usa: {', '.join(sorted(ALLOWED_UPLOAD_EXTENSIONS))}.",
+        )
+    content = await file.read()
+    if not content or not content.strip():
+        raise HTTPException(status_code=400, detail="El archivo está vacío o no contiene texto/datos válidos.")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=400, detail="El archivo excede el tamaño máximo permitido (100 MB).")
+    ruta_guardada = persist_uploaded_media(safe_name, content)
+    return {"video_path": ruta_guardada, "filename": safe_name}
 
 
 @app.post("/api/analizar")

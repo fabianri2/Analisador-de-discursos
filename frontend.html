@@ -281,7 +281,14 @@
 
       lastResult = data;
       renderizarResultados(data);
-      status.innerHTML = `<div class="ok-box">✅ ¡Auditoría Finalizada con Éxito! · Orador: <strong>${esc(data.speaker)}</strong> · Periodo: <strong>${esc(data.resolved_year || yearVal || "Auto")}</strong></div>`;
+      const errs = Array.isArray(data.errors) ? data.errors.filter(Boolean) : [];
+      const sinTexto = Boolean((data.verdict || {}).transcription_missing);
+      if (sinTexto || errs.length > 0) {
+        const detalle = errs.length ? errs.map(esc).join(" · ") : "No se obtuvo transcripción utilizable del archivo.";
+        status.innerHTML = `<div class="bad-box">⚠️ <strong>Auditoría incompleta / sin transcripción válida:</strong> ${detalle}</div>`;
+      } else {
+        status.innerHTML = `<div class="ok-box">✅ ¡Auditoría Finalizada con Éxito! · Orador: <strong>${esc(data.speaker)}</strong> · Periodo: <strong>${esc(data.resolved_year || yearVal || "Auto")}</strong></div>`;
+      }
     } catch (err) {
       status.innerHTML = `<div class="bad-box">❌ No se pudo completar el análisis: ${esc(err.message)}</div>`;
     } finally {
