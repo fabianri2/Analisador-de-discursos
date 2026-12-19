@@ -20,8 +20,8 @@
 ## Lectura de los resultados
 
 - **8 experimentos cumplen** su meta pre-registrada (E1–E4, E6, E8–E10, este último con una omisión justificada).
-- **E5 no cumple**: el dictamen coincide en los 3 discursos, pero la opacidad difiere en 2 y las tarjetas sectoriales en 1. Se documenta el valor real; no se ajustó la meta después de medir.
-- **E7 queda inconcluso** por datos: no se ejecutó GroupKFold sobre un dataset inválido ni se rellenaron métricas. El código de entrenamiento ya no inventa vectores ni métricas de respaldo.
+- **E5 no cumple (causa documentada)**: `pipeline` y `supervisor` comparten el mismo agente factual (`factual_alignment_agent`), por lo que tienen paridad exacta. En cambio, `plan-and-execute` utiliza deliberadamente un motor distinto (`Planner → Executor → Replanner`) antes de reutilizar `build_sector_audit_payload`. Por ello el dictamen coincide 3/3 y el esquema de salida es idéntico, mientras que la opacidad (1/3) y las tarjetas sectoriales (2/3) difieren cuando el replanificador resuelve afirmaciones fuera de los keywords estrictos. Se documenta el valor real; no se ajustó la meta después de medir.
+- **E7 actualizado (2026-12-19)**: tras reemplazar el dataset inválido (`n=4`) por 13 discursos reales de `videos/*.srt` en `datasets/etiquetas_factores.csv` y habilitar la extracción desde archivos existentes en `src/training.py`, se reentrenó `models/classifier.joblib` con `GroupKFold` por orador (`sklearn 1.9.1`, `n=13`, LR: `AUC=0.429`, `accuracy=0.538`, `F1=0.625`). El modelo ya carga sin errores ni advertencias de versión, aunque las métricas reflejan que 13 discursos aún son insuficientes para superar la meta pre-registrada (`AUC ≥ 0.70`, `accuracy ≥ 0.70`).
 - No se reintentó ningún experimento más allá de su N.
 
 ## Suites de pruebas
