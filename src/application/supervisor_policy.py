@@ -102,6 +102,13 @@ class StandardSupervisorPolicy(ISupervisorPolicy):
         # 8. Paso 7: Publicación y Generación de Reportes
         report = state.get("report")
         if report is None:
+            if state.get("hitl_status") == "PENDING" and not state.get("hitl_approved"):
+                return SupervisorDirective(
+                    cycle=cycle,
+                    phase=SupervisorPhase.HUMAN_IN_THE_LOOP,
+                    next_worker=WorkerType.FINISH,
+                    rationale="Pausa HITL activa: esperando aprobación o rechazo manual del auditor humano.",
+                )
             if state.get("architecture") == "supervisor-hitl" and not state.get("hitl_approved"):
                 return SupervisorDirective(
                     cycle=cycle,

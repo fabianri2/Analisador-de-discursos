@@ -161,7 +161,18 @@ def judge_consolidation_worker(state: Dict[str, Any]) -> Dict[str, Any]:
 
 def hitl_review_worker(state: Dict[str, Any]) -> Dict[str, Any]:
     """Especialista en Control Perimetral Human-in-the-Loop (HITL).
-    Valida las alertas críticas y autoriza formalmente la generación del reporte."""
+    Si hitl_pending_mode está activo y no hay aprobación previa, pausa en estado PENDING."""
+    if state.get("hitl_pending_mode") and not state.get("hitl_approved"):
+        return {
+            "hitl_approved": False,
+            "hitl_status": "PENDING",
+            "hitl_checkpoint": "pre_report_approval",
+            "hitl_reviewer": None,
+            "logs": [
+                "[HITL] Ejecución pausada en punto de control 'pre_report_approval': "
+                "esperando aprobación o rechazo manual del auditor humano."
+            ],
+        }
     reviewer = state.get("hitl_reviewer") or "Auditor Forense Institucional (HITL)"
     return {
         "hitl_approved": True,

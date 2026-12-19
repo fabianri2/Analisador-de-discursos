@@ -107,6 +107,56 @@ def analizar_discurso(payload: AnalyzeSpeechPayload):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+class HitlDecisionPayload(BaseModel):
+    video_path: str
+    decision: str = "APPROVED"
+    reviewer: str = "Auditor Forense"
+    comment: str = ""
+
+
+@app.post("/api/hitl/decision")
+def resolver_hitl(payload: HitlDecisionPayload):
+    stem = Path(payload.video_path).stem
+    pending_file = Path("results") / stem / "hitl_pending.json"
+    if not pending_file.exists():
+        raise HTTPException(status_code=404, detail="No hay una revisión HITL pendiente para este discurso.")
+    import json
+    state = json.loads(pending_file.read_text(encoding="utf-8"))
+    decision = payload.decision.upper()
+    if decision not in ("APPROVED", "REJECTED"):
+        raise HTTPException(status_code=400, detail="La decisión HITL debe ser 'APPROVED' o 'REJECTED'.")
+    state["hitl_reviewer"] = payload.reviewer.strip() or "Auditor Forense"
+    state["hitl_status"] = decision
+    state["hitl_approved"] = decision == "APPROVED"
+    if decision == "REJECTED":
+        pending_file.unlink(missing_ok=True)
+        return {
+            "architecture": "supervisor-hitl",
+            "hitl_approved": False,
+            "hitl_status": "REJECTED",
+            "hitl_reviewer": state["hitl_reviewer"],
+            "verdict": state.get("verdict") or {},
+            "errors": [f"Auditoría rechazada por {state['hitl_reviewer']}: {payload.comment or 'Sin observaciones'}"],
+        }
+    from src.agentes.report_agent import report_generator_agent
+    rep = report_generator_agent(state)
+    state.update(rep)
+    pending_file.unlink(missing_ok=True)
+    return {
+        "architecture": "supervisor-hitl",
+        "hitl_approved": True,
+        "hitl_status": "APPROVED",
+        "hitl_reviewer": state["hitl_reviewer"],
+        "hitl_checkpoint": "pre_report_approval",
+        "verdict": state.get("verdict") or {},
+        "report_html_path": (state.get("report") or {}).get("html"),
+        "report_json_path": (state.get("report") or {}).get("json"),
+        "sector_audit_cards": state.get("sector_audit_cards") or [],
+        "supervisor_metrics": state.get("supervisor_metrics"),
+        "supervisor_trace": state.get("supervisor_trace") or [],
+    }
+
+
 @app.get("/api/reporte-html", response_class=HTMLResponse)
 def obtener_ultimo_reporte_html(path: str):
     archivo_html = Path(path)
