@@ -401,7 +401,16 @@
     }
     container.innerHTML = cards.map(c => {
       const est = c.estado_actual || "Parcial";
-      const badge = est === "Cumplido" ? "🟢 CUMPLIDO" : est === "Incumplido" ? "🔴 INCUMPLIDO" : est === "Sin datos" ? "⚪ SIN EVIDENCIA" : "🟡 CUMPLIMIENTO PARCIAL";
+      const sinBenchmark = est === "Sin datos" || c.coherencia === "sin_benchmark";
+      const badge = est === "Cumplido" ? "🟢 CUMPLIDO" : est === "Incumplido" ? "🔴 INCUMPLIDO" : sinBenchmark ? "⚪ SIN DATOS" : "🟡 CUMPLIMIENTO PARCIAL";
+      const scoreHtml = sinBenchmark
+        ? `<span class="mut">Discrepancia Factual: <strong>Sin datos (sin benchmark N ± 1)</strong></span>`
+        : `<span class="mut">Discrepancia Factual: <strong>${Number(c.discrepancy_score || 0).toFixed(1)}/100</strong></span>`;
+      const bp = c.benchmark_period;
+      const periodLabel = bp && bp.from ? `${bp.from}${bp.to && bp.to !== bp.from ? "–" + bp.to : ""}` : "";
+      const periodHtml = periodLabel
+        ? `<p class="mut" style="margin:4px 0 8px">🗓️ <strong>Ventana temporal N ± 1:</strong> ${esc(periodLabel)}</p>`
+        : (sinBenchmark ? `<p class="mut" style="margin:4px 0 8px">🗓️ <strong>Ventana temporal N ± 1:</strong> Sin cobertura en el corpus (2016–2023)</p>` : "");
       const tl = (c.timeline || []).map((h, idx) => {
         const parts = String(h).split("|");
         const fecha = parts.length > 1 ? parts[0].trim() : `Hito ${idx + 1}`;
@@ -413,8 +422,9 @@
         <div class="card" style="background:var(--card2)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <h3 style="margin:0">📌 Sector: ${esc(c.sector)} — ${badge}</h3>
-            <span class="mut">Discrepancia Factual: <strong>${Number(c.discrepancy_score || 0).toFixed(1)}/100</strong></span>
+            ${scoreHtml}
           </div>
+          ${periodHtml}
           <p><strong>Afirmación en el discurso (seg. ${Number(c.timestamp_start || 0).toFixed(1)}s):</strong> <em>“${esc(c.promise_excerpt)}”</em></p>
           <p><strong>Evidencia Oficial Actual (${esc(c.source || "Fuente Oficial")}):</strong> ${esc(c.evidencia_actual || "")}</p>
           ${tl ? `<div><strong>⏳ Línea de Tiempo Histórica del Compromiso</strong><div class="tl-track">${tl}</div></div>` : ""}
