@@ -327,31 +327,40 @@ def consolidation_judge_agent(state: Any) -> dict:
         
     if classifier_model is not None and has_transcript:
         try:
-            features_vector = verdict["global_vector"]
-            columns_mapping = classifier_model["columns"]
-            input_matrix = np.array([[features_vector.get(col, 0.0) for col in columns_mapping]])
-            class_index = list(classifier_model["classes"]).index("deviation")
-            probability_score = float(classifier_model["pipeline"].predict_proba(input_matrix)[0][class_index])
-            model_confidence = float(abs(probability_score - 0.5) * 2)
-            
-            # Si el modelo tiene frontera discriminativa entrenada
-            if model_confidence >= 0.15:
-                verdict.update({
-                    "method": f"Modelo Inteligente Optimizado ({classifier_model.get('name', 'Random Forest')})",
-                    "deviation_probability": probability_score,
-                    "label": _get_categorical_label(100 * probability_score, judge_config),
-                    "confidence": model_confidence,
-                    "model_metrics": classifier_model.get("metrics", {}),
-                })
+            model_metrics = classifier_model.get("metrics") or {}
+            model_auc = model_metrics.get("auc")
+            force_ml = bool(judge_config.get("force_ml", False))
+            meets_quality_gate = isinstance(model_auc, (int, float)) and float(model_auc) >= 0.70
+
+            if force_ml or meets_quality_gate:
+                features_vector = verdict["global_vector"]
+                columns_mapping = classifier_model["columns"]
+                input_matrix = np.array([[features_vector.get(col, 0.0) for col in columns_mapping]])
+                class_index = list(classifier_model["classes"]).index("deviation")
+                probability_score = float(classifier_model["pipeline"].predict_proba(input_matrix)[0][class_index])
+                model_confidence = float(abs(probability_score - 0.5) * 2)
+
+                # Si el modelo tiene frontera discriminativa entrenada y supera el umbral mínimo
+                if model_confidence >= 0.15:
+                    verdict.update({
+                        "method": f"Modelo Inteligente Optimizado ({classifier_model.get('name', 'Random Forest')})",
+                        "deviation_probability": probability_score,
+                        "label": _get_categorical_label(100 * probability_score, judge_config),
+                        "confidence": model_confidence,
+                        "model_metrics": model_metrics,
+                    })
+                else:
+                    # El modelo está indeterminado; se preserva el cálculo multiagente consolidado
+                    verdict.update({
+                        "method": "Algoritmo Heurístico Agéntico Multi-Modal",
+                        "deviation_probability": mean_index / 100.0,
+                        "label": _get_categorical_label(mean_index, judge_config),
+                        "confidence": verdict["confidence"],
+                        "model_metrics": model_metrics,
+                    })
             else:
-                # El modelo está indeterminado; se preserva el cálculo multiagente consolidado
-                verdict.update({
-                    "method": "Algoritmo Heurístico Agéntico Multi-Modal",
-                    "deviation_probability": mean_index / 100.0,
-                    "label": _get_categorical_label(mean_index, judge_config),
-                    "confidence": verdict["confidence"],
-                    "model_metrics": classifier_model.get("metrics", {}),
-                })
+                # Compuerta de calidad: un modelo con AUC < 0.70 no sobrescribe el veredicto heurístico
+                verdict["model_metrics"] = model_metrics
         except Exception as e:
             logged_errors.append(f"Falla de inferencia en el modelo de Machine Learning: {e}")
 

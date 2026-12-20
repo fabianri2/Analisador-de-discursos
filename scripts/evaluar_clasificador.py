@@ -64,8 +64,13 @@ def diagnosticar_entrenamiento() -> dict[str, Any]:
         for (v, s), et in etiquetas_por_video.items() if len(et) > 1
     ]
     faltantes = sorted({r["video"] for r in referencias if not r["existe"]})
+    archivo_label = (
+        str(DATASET_ENTRENAMIENTO.relative_to(REPOSITORY_ROOT))
+        if DATASET_ENTRENAMIENTO.is_relative_to(REPOSITORY_ROOT)
+        else DATASET_ENTRENAMIENTO.name
+    )
     return {
-        "archivo": str(DATASET_ENTRENAMIENTO.relative_to(REPOSITORY_ROOT)),
+        "archivo": archivo_label,
         "filas": len(filas),
         "oradores": len(oradores),
         "clases": por_clase,
