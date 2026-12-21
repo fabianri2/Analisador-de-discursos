@@ -122,6 +122,29 @@ function renderizarResultados(r) {
     hitlCard.classList.add("hidden");
   }
 
+  const mlBanner = document.getElementById("mlGateBanner");
+  if (mlBanner) {
+    const mm = v.model_metrics;
+    const methodStr = String(v.method || "");
+    const algoSel = (document.getElementById("algoSelect") || {}).value;
+    if (mm && typeof mm.auc === "number") {
+      const aucTxt = mm.auc.toFixed(2);
+      const nTxt = mm.n ?? "?";
+      if (methodStr.includes("Modelo Inteligente")) {
+        mlBanner.className = "ok-box";
+        mlBanner.innerHTML = `🤖 <strong>Clasificador ML activo:</strong> ${esc(methodStr)} (<code>n=${esc(nTxt)}</code>, <code>AUC=${esc(aucTxt)}</code>).`;
+      } else {
+        mlBanner.className = "info-box";
+        mlBanner.innerHTML = `🤖 <strong>Compuerta de calidad ML:</strong> <code>models/classifier.joblib</code> cargó correctamente (<code>n=${esc(nTxt)}</code>, <code>AUC=${esc(aucTxt)} &lt; 0.70</code>); se conserva el dictamen <strong>heurístico</strong> para resguardar la precisión.`;
+      }
+    } else if (algoSel === "ml") {
+      mlBanner.className = "info-box";
+      mlBanner.innerHTML = `🤖 <strong>Modo ML:</strong> Se aplicó el dictamen <strong>${esc(methodStr || "Heurístico")}</strong>.`;
+    } else {
+      mlBanner.className = "info-box hidden";
+    }
+  }
+
   const supPanel = document.getElementById("supervisorPanel");
   const trace = r.supervisor_trace || [];
   const metrics = r.supervisor_metrics || {};
