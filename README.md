@@ -60,10 +60,14 @@ python main.py analyze "videos/discurso_2026.srt" --arquitectura supervisor --sp
 ```
 La recuperación RAG exige que el benchmark oficial se haya formulado en el año del discurso `N ± 1`; entre los compatibles prefiere el mismo gobierno, luego el año más cercano y finalmente la menor distancia vectorial. Si el corpus no cubre ese periodo, la tarjeta sectorial se marca `estado_actual: "Sin datos"` con `coherencia: "sin_benchmark"` y **no se reutiliza** evidencia de otro gobierno. En la interfaz web el año se deduce del propio origen —fecha de publicación del video de YouTube, año en el título del enlace, nombre del archivo, transcripción o gobierno del orador— y se muestra como una línea discreta bajo la sección de carga, con un ajuste manual opcional. El corpus vectorial actual cubre los gobiernos de 2016 a 2023; para auditar discursos posteriores hay que ingerir sus benchmarks con `ingest_chroma.py`.
 
-### 1.d Ejecutar la Interfaz Web (Streamlit bajo Clean Architecture):
+### 1.d Ejecutar la Interfaz Web (Framework FastAPI + Jinja2 bajo Clean Architecture — sin Streamlit):
 ```bash
-streamlit run app.py
+uvicorn api:app --reload --port 8000
 ```
+Abre `http://localhost:8000` (o `http://localhost:8000/app`) en tu navegador. El servidor FastAPI sirve las plantillas Jinja2 (`templates/`), los activos estáticos (`static/`) y la API REST (`/api/videos`, `/api/upload`, `/api/analizar`, `/api/hitl/decision`, `/api/reporte-html`, `/api/health`) completamente desacoplados de Streamlit.
+
+- **Flujo Human-in-the-Loop (HITL) real:** al seleccionar `Supervisor + Human-in-the-Loop (HITL)`, el análisis pausa en estado `PENDING` (`pre_report_approval`) antes de emitir el reporte oficial y habilita en la interfaz la aprobación o rechazo humano vía `POST /api/hitl/decision`.
+- *(Compatibilidad heredada: `streamlit run app.py` sigue disponible únicamente por retrocompatibilidad de pruebas).*
 
 ### 1.e Pruebas y evaluación:
 ```bash
@@ -146,13 +150,16 @@ La validación cruzada se ejecuta mediante la estrategia **`GroupKFold` agrupada
 El árbol de directorios del proyecto sigue una arquitectura limpia y modular en estricto orden de ingeniería de software:
 
 ```text
+├── api.py                      # Framework Web FastAPI + Jinja2 + REST API (desacoplado de Streamlit)
+├── templates/                  # Plantillas Jinja2 (base.html, index.html)
+├── static/                     # Activos web estáticos (css/styles.css, js/app.js)
 ├── main.py                     # Interfaz de Línea de Comandos (CLI Portal)
-├── app.py                      # Interfaz Web Streamlit (Capa de Presentación Clean Arch)
+├── app.py                      # Interfaz heredada Streamlit (compatibilidad de tests)
 ├── ingest_chroma.py            # Ingesta vectorial ChromaDB + YouTube RAG
 └── src/                        # Código fuente del sistema unificado
-    ├── domain/                 # Capa Dominio: Entidades e interfaces puras (Clean Architecture)
-    ├── application/            # Capa Aplicación: Casos de uso y política del Supervisor
-    ├── adapters/               # Capa Adaptadores: Gateways UI y adaptadores de workers
+    ├── domain/                 # Capa Dominio: Entidades, interfaces puras y periodos N ± 1
+    ├── application/            # Capa Aplicación: Casos de uso y política del Supervisor/HITL
+    ├── adapters/               # Capa Adaptadores: Gateways, workers y media_helpers.py
     ├── infrastructure/         # Capa Infraestructura: Grafo Hub-and-Spoke en LangGraph
     ├── arquitecturas/          # Fachadas de arquitecturas (supervisor, plan-and-execute)
     ├── orchestrator.py         # Orquestador unificado del flujo (LangGraph Core)
