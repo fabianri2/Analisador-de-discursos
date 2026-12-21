@@ -82,8 +82,8 @@ def _health_payload() -> dict:
     }
 
 
-@app.get("/")
-def health_check(request: Optional[Request] = None):
+@app.get("/", response_model=None)
+def health_check(request: Request = None):  # type: ignore[assignment]
     accept = request.headers.get("accept", "") if request is not None else ""
     if request is not None and "text/html" in accept and templates is not None:
         return templates.TemplateResponse(request=request, name="index.html", context=_web_context())
