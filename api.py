@@ -7,12 +7,14 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
-from app import (
+from src.adapters.media_helpers import (
     _detect_speaker_name,
     _detect_speech_year,
     _fetch_youtube_as_srt_bytes,
@@ -28,9 +30,38 @@ from src.domain.entities import AlgorithmMode, AnalysisRequest
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - [%(levelname)s] - %(name)s - %(message)s")
 logger = logging.getLogger("api.auditoria")
 
-app = FastAPI(title="API Auditoría Forense de Discursos", version="1.1.0")
+app = FastAPI(title="API Auditoría Forense de Discursos", version="1.2.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 use_case = create_speech_analysis_use_case()
+
+BASE_DIR = Path(__file__).resolve().parent
+TEMPLATES_DIR = BASE_DIR / "templates"
+STATIC_DIR = BASE_DIR / "static"
+
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+try:
+    templates = Jinja2Templates(directory=str(TEMPLATES_DIR)) if TEMPLATES_DIR.is_dir() else None
+except Exception:  # noqa: BLE001 — degradación controlada si jinja2 no está instalado
+    templates = None
+
+WEB_ARCHITECTURES = [
+    {"key": "supervisor", "label": "Supervisor Multi-Agente (Clean Architecture — Hub & Spoke)"},
+    {"key": "supervisor-hitl", "label": "Supervisor + Human-in-the-Loop (HITL)"},
+    {"key": "pipeline", "label": "Pipeline Paralelo / Secuencial"},
+    {"key": "plan-and-execute", "label": "Plan-and-Execute (Planner / Executor / Replanner)"},
+]
+
+
+def _web_context() -> dict:
+    return {
+        "architectures": WEB_ARCHITECTURES,
+        "corpus_files": list_corpus_media_files("videos"),
+        "app_version": app.version,
+        "min_year": 2016,
+        "max_year": 2026,
+    }
 
 
 class AnalyzeSpeechPayload(BaseModel):
@@ -43,13 +74,33 @@ class AnalyzeSpeechPayload(BaseModel):
     output_dir: str = "results"
 
 
-@app.get("/")
-def health_check():
+def _health_payload() -> dict:
     return {
         "estado": "activo",
         "servicio": "API Auditoría Forense de Discursos",
         "arquitecturas_soportadas": list(use_case.SUPPORTED_ARCHITECTURES),
     }
+
+
+@app.get("/")
+def health_check(request: Optional[Request] = None):
+    accept = request.headers.get("accept", "") if request is not None else ""
+    if request is not None and "text/html" in accept and templates is not None:
+        return templates.TemplateResponse(request=request, name="index.html", context=_web_context())
+    return _health_payload()
+
+
+@app.get("/api/health")
+def api_health_check():
+    return _health_payload()
+
+
+@app.get("/app", response_class=HTMLResponse)
+@app.get("/web", response_class=HTMLResponse)
+def web_app(request: Request):
+    if templates is None:
+        raise HTTPException(status_code=503, detail="Plantillas Jinja2 no disponibles en este entorno.")
+    return templates.TemplateResponse(request=request, name="index.html", context=_web_context())
 
 
 @app.get("/api/videos", response_model=List[str])

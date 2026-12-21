@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<aside>
+  <h2 style="margin:0">⚙️ Configuración</h2>
+  <div>
+    <label for="speakerInput">Nombre del Orador / Presidente (opcional)</label>
+    <input type="text" id="speakerInput" placeholder="Ej. Francisco Sagasti, Martín Vizcarra, Dina Boluarte...">
+  </div>
+  <div>
+    <label for="archSelect">Arquitectura Agéntica</label>
+    <select id="archSelect">
+      {% for arch in architectures %}
+      <option value="{{ arch.key }}">{{ arch.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="algoSelect">Criterio Algorítmico</label>
+    <select id="algoSelect">
+      <option value="heuristic">Modo Heurístico Documental</option>
+      <option value="ml">Clasificador Machine Learning</option>
+    </select>
+  </div>
+  <details>
+    <summary>📅 Ajustar periodo manualmente</summary>
+    <div style="margin-top:10px">
+      <label for="yearInput">Año del discurso (N) — vacío = autodetectar</label>
+      <input type="number" id="yearInput" min="{{ min_year }}" max="{{ max_year }}" placeholder="Autodetectar del origen">
+    </div>
+  </details>
+  <div class="info-box">
+    <strong>Framework Web (Clean Architecture):</strong><br>
+    <code>FastAPI + Jinja2</code> → <code>Aplicación (UseCase)</code> → <code>Adaptadores</code> → <code>Infraestructura (LangGraph)</code>
+  </div>
+  <div class="mut" id="apiHealthBadge">🟢 Motor FastAPI + Jinja2 v{{ app_version }}</div>
+</aside>
+
+<main>
+  <h1>🎙️ Analizador Agéntico Multiagente de Discursos Presidenciales</h1>
+  <p class="mut" style="margin-top:0">Aplicación Web sobre <strong>FastAPI + Jinja2</strong> bajo Clean Architecture · Orquestación Multi-Agente, ChromaDB RAG (N ± 1) y Reporte Forense</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">📂 Seleccionar Origen del Discurso</h2>
+    <div class="radio-group">
+      <label class="radio-pill active" onclick="seleccionarModo('corpus', this)">
+        <input type="radio" name="srcMode" value="corpus" checked> 📂 Corpus local (videos/)
+      </label>
+      <label class="radio-pill" onclick="seleccionarModo('youtube', this)">
+        <input type="radio" name="srcMode" value="youtube"> 🌐 Enlace de YouTube
+      </label>
+      <label class="radio-pill" onclick="seleccionarModo('upload', this)">
+        <input type="radio" name="srcMode" value="upload"> ⬆️ Subir archivo (.mp4 / .srt)
+      </label>
+    </div>
+
+    <div id="box-corpus">
+      <label for="corpusSelect">Archivos disponibles en videos/ ({{ corpus_files | length }})</label>
+      <select id="corpusSelect">
+        {% if corpus_files %}
+          {% for f in corpus_files %}
+          <option value="{{ f }}">{{ f }}</option>
+          {% endfor %}
+        {% else %}
+          <option value="">No se encontraron archivos en videos/</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div id="box-youtube" class="hidden">
+      <label for="ytUrlInput">Pega la URL o ID del video de YouTube</label>
+      <input type="text" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+
+    <div id="box-upload" class="hidden">
+      <label for="fileInput">Selecciona un video presidencial (.mp4, .mkv, .webm) o subtítulos (.srt, .vtt)</label>
+      <input type="file" id="fileInput" accept=".mp4,.mkv,.mov,.avi,.webm,.m4v,.srt,.vtt">
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn" id="btnRun" onclick="iniciarAuditoria()">🚀 Iniciar Auditoría Forense Computacional</button>
+    </div>
+    <div id="statusArea" style="margin-top:12px"></div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <hr>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="mut">Dictamen</div><div class="kpi-val" id="kLabel">-</div></div>
+      <div class="kpi"><div class="mut">Índice IOF</div><div class="kpi-val" id="kIof">-</div></div>
+      <div class="kpi"><div class="mut">Confianza</div><div class="kpi-val" id="kConf">-</div></div>
+      <div class="kpi"><div class="mut">Arquitectura</div><div class="kpi-val" style="font-size:18px" id="kArch">-</div></div>
+    </div>
+
+    <div id="hitlBanner" class="ok-box hidden"></div>
+
+    <div id="hitlReviewCard" class="card hidden" style="border-left:4px solid var(--mid)">
+      <h2 style="margin-top:0">🛡️ Revisión Humana Requerida (Human-in-the-Loop)</h2>
+      <p class="mut" style="margin-top:0">El Supervisor pausó la emisión del reporte oficial en el checkpoint <code>pre_report_approval</code>. Revisa las métricas y evidencias abajo y decide si autorizas publicar el informe.</p>
+      <div class="hitl-grid">
+        <div>
+          <label for="hitlReviewer">Nombre del auditor</label>
+          <input type="text" id="hitlReviewer" placeholder="Ej. Auditor Forense Institucional">
+        </div>
+        <div>
+          <label for="hitlComment">Observaciones (opcional)</label>
+          <input type="text" id="hitlComment" placeholder="Comentario o motivo de aprobación/rechazo">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="btnHitlApprove" onclick="enviarDecisionHitl('APPROVED')">✅ Aprobar y Emitir Reporte</button>
+        <button class="btn btn-sec" id="btnHitlReject" onclick="enviarDecisionHitl('REJECTED')">⛔ Rechazar Auditoría</button>
+      </div>
+    </div>
+
+    <div id="supervisorPanel" class="card hidden">
+      <h2>🧭 Gobernanza del Agente Supervisor (Clean Architecture)</h2>
+      <div class="kpi-grid" id="supKpis"></div>
+      <div id="supTableContainer" style="overflow-x:auto"></div>
+    </div>
+
+    <div id="planPanel" class="card hidden">
+      <h2>🗺️ Plan de Verificación (Plan-and-Execute)</h2>
+      <div class="kpi-grid" id="planKpis"></div>
+      <div id="planTableContainer" style="overflow-x:auto"></div>
+    </div>
+
+    <div class="card">
+      <h2>🏛️ Auditoría Factual RAG por Sector, Cumplimiento Actual y Línea de Tiempo</h2>
+      <div id="sectorFilterBox" class="hidden" style="max-width:340px;margin-bottom:14px">
+        <label for="sectorFilter">Filtrar auditoría por sector gubernamental:</label>
+        <select id="sectorFilter" onchange="filtrarSectores()"></select>
+      </div>
+      <div id="sectorCardsContainer"></div>
+    </div>
+
+    <div class="card two-col">
+      <div>
+        <h2>🚨 Omisiones Sectoriales</h2>
+        <div id="omissionsContainer"></div>
+      </div>
+      <div>
+        <h2>⚖️ Contraste Mediático (ChromaDB)</h2>
+        <div class="spec-grid">
+          <div class="spec-col">
+            <h3>🔴 Perspectiva Izquierda / Crítica</h3>
+            <div id="leftWingContainer"></div>
+          </div>
+          <div class="spec-col">
+            <h3>🔵 Perspectiva Derecha / Oficialista</h3>
+            <div id="rightWingContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📄 Reporte Forense Completo</h2>
+      <div style="margin-bottom:10px">
+        <button class="btn btn-sec" onclick="descargarJson()">⬇️ Descargar result.json</button>
+        <button class="btn btn-sec" onclick="descargarHtml()">⬇️ Descargar report.html</button>
+      </div>
+      <iframe id="reportFrame" title="Reporte Forense"></iframe>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/app.js"></script>
+{% endblock %}

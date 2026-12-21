@@ -24,12 +24,13 @@ faster-whisper>=1.1
 chromadb>=0.5.0
 youtube-transcript-api>=0.6.2
 
-# Interfaz Web (Streamlit y FastAPI REST)
-streamlit>=1.38.0
+# Interfaz Web (FastAPI + Jinja2 Templates y compatibilidad Streamlit)
 fastapi>=0.110.0
 uvicorn>=0.29.0
+jinja2>=3.1.0
 pydantic>=2.6.0
 python-multipart>=0.0.9
+streamlit>=1.38.0
 
 # Evaluación, Monitoreo y Pruebas Automatizadas
 psutil>=5.9.0
