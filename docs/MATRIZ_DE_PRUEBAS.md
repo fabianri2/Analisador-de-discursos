@@ -2,23 +2,24 @@
 
 ## 1. Resumen Ejecutivo
 * **Sistema:** Analizador Multi-Agente de Discursos Presidenciales (LangGraph + RAG Sectorial)
-* **Fecha de Ejecución:** 2026-12-16
-* **Suite Automatizada (`pytest`):** 104 pruebas totales en el repositorio (Python 3.12: **104 / 104 aprobadas**; en el corte previo de CI Python 3.11: 103 aprobadas + 1 omitida `CB-04` por desfase de versión de `scikit-learn`, corregido al reentrenar `models/classifier.joblib` con `n=13`).
+* **Fecha de Ejecución:** 2026-12-20
+* **Suite Automatizada (`pytest`):** **112 pruebas totales** en la rama `feature/integracion-ui-supervisor` (104 base + 3 de Humo/Carga en `tests/test_humo_y_carga.py` + 1 de pausa real HITL `PENDING` en `tests/test_supervisor.py` + 4 de Framework Web FastAPI + Jinja2 sin Streamlit en `tests/test_web_framework.py`).
 * **Concordancia Humana Independiente (Cohen's Kappa):** **κ = 1.0000** (Umbral exigido: > 0.85)
 * **Tasa de Error:** **0.00%** (Banda máxima permitida: <= 15.0%)
 * **Dictamen Final:** **APROBADO**
 
 ---
 
-## 2. Desglose de la Suite Automatizada (104 Pruebas)
+## 2. Desglose de la Suite Automatizada (112 Pruebas)
 
 | Categoría | Alcance Validado | Casos Ejecutados | Estado |
 | :--- | :--- | :---: | :---: |
 | **Agentes Individuales** | Ingesta SRT/VTT, extracción de promesas, métricas LIWC, opacidad sintáctica (Niebla) y sentimiento | 45 | PASS |
-| **Auditoría Factual RAG** | Detección sectorial, recuperación en ChromaDB (MEF, BCRP, JNE), anclaje temporal y deduplicación | 22 | PASS |
-| **Funcionales, API y Caja Negra** | Orquestación Supervisor LangGraph, endpoint `POST /api/analizar`, E2E y generación de reportes HTML/JSON | 20 | PASS |
+| **Auditoría Factual RAG** | Detección sectorial (8 sectores), recuperación en ChromaDB (MEF, BCRP, JNE), anclaje temporal `N ± 1` y deduplicación | 22 | PASS |
+| **Funcionales, API, HITL y Caja Negra** | Orquestación Supervisor + HITL (`PENDING`/`APPROVED`), `POST /api/analizar`, E2E y reportes HTML/JSON | 21 | PASS |
 | **Determinismo, Robustez y Calidad** | Determinismo en 6 corridas, entradas malformadas, evaluación de clasificador (`CB-04`) y agregador de métricas | 17 | PASS |
-| **Total General** | **Cobertura completa del pipeline multi-agente** | **104** | **100% PASS (Py 3.12)** |
+| **Humo, Carga y Framework Web** | `tests/test_humo_y_carga.py` (API smoke + carga < 1 GB RAM) y `tests/test_web_framework.py` (FastAPI + Jinja2 sin Streamlit) | 7 | PASS |
+| **Total General** | **Cobertura completa del pipeline multi-agente y framework web** | **112** | **100% PASS** |
 
 ---
 
