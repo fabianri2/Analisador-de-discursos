@@ -147,6 +147,25 @@
 
       <div id="hitlBanner" class="ok-box hidden"></div>
 
+      <div id="hitlReviewCard" class="card hidden" style="border-left:4px solid var(--mid)">
+        <h2 style="margin-top:0">🛡️ Revisión Humana Requerida (Human-in-the-Loop)</h2>
+        <p class="mut" style="margin-top:0">El Supervisor pausó la emisión del reporte oficial en el checkpoint <code>pre_report_approval</code>. Revisa las métricas y evidencias abajo y decide si autorizas publicar el informe.</p>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:12px 0">
+          <div>
+            <label for="hitlReviewer">Nombre del auditor</label>
+            <input type="text" id="hitlReviewer" placeholder="Ej. Auditor Forense Institucional">
+          </div>
+          <div>
+            <label for="hitlComment">Observaciones (opcional)</label>
+            <input type="text" id="hitlComment" placeholder="Comentario o motivo de aprobación/rechazo">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="btnHitlApprove" onclick="enviarDecisionHitl('APPROVED')">✅ Aprobar y Emitir Reporte</button>
+          <button class="btn btn-sec" id="btnHitlReject" onclick="enviarDecisionHitl('REJECTED')">⛔ Rechazar Auditoría</button>
+        </div>
+      </div>
+
       <div id="supervisorPanel" class="card hidden">
         <h2>🧭 Gobernanza del Agente Supervisor (Clean Architecture)</h2>
         <div class="kpi-grid" id="supKpis"></div>
@@ -286,7 +305,9 @@
       renderizarResultados(data);
       const errs = Array.isArray(data.errors) ? data.errors.filter(Boolean) : [];
       const sinTexto = Boolean((data.verdict || {}).transcription_missing);
-      if (sinTexto || errs.length > 0) {
+      if (data.hitl_status === "PENDING") {
+        status.innerHTML = `<div class="info-box">⏸️ <strong>Revisión Humana (HITL) pendiente:</strong> Revisa los hallazgos preliminares y aprueba o rechaza la emisión del reporte oficial.</div>`;
+      } else if (sinTexto || errs.length > 0) {
         const detalle = errs.length ? errs.map(esc).join(" · ") : "No se obtuvo transcripción utilizable del archivo.";
         status.innerHTML = `<div class="bad-box">⚠️ <strong>Auditoría incompleta / sin transcripción válida:</strong> ${detalle}</div>`;
       } else {
@@ -314,11 +335,22 @@
     document.getElementById("kArch").textContent = r.architecture || "-";
 
     const hitl = document.getElementById("hitlBanner");
-    if (r.hitl_approved || r.architecture === "supervisor-hitl") {
-      hitl.classList.remove("hidden");
+    const hitlCard = document.getElementById("hitlReviewCard");
+    if (r.hitl_status === "PENDING") {
+      hitl.className = "info-box";
+      hitl.innerHTML = `⏸️ <strong>Control Perimetral Human-in-the-Loop (HITL) PENDIENTE:</strong> Esperando validación humana en checkpoint <code>${esc(r.hitl_checkpoint || "pre_report_approval")}</code> antes de emitir el reporte oficial.`;
+      hitlCard.classList.remove("hidden");
+    } else if (r.hitl_status === "REJECTED") {
+      hitl.className = "bad-box";
+      hitl.innerHTML = `⛔ <strong>Control Perimetral Human-in-the-Loop (HITL) RECHAZADO:</strong> Revisado por <strong>${esc(r.hitl_reviewer || "Auditor Forense")}</strong>. No se emitió reporte oficial.`;
+      hitlCard.classList.add("hidden");
+    } else if (r.hitl_approved || r.architecture === "supervisor-hitl") {
+      hitl.className = "ok-box";
       hitl.innerHTML = `🛡️ <strong>Control Perimetral Human-in-the-Loop (HITL) Activo:</strong> Estado: <strong>${esc(r.hitl_status || "APPROVED")}</strong> · Validado por: <strong>${esc(r.hitl_reviewer || "Auditor Forense Institucional")}</strong> · Checkpoint: <code>${esc(r.hitl_checkpoint || "pre_report_approval")}</code>`;
+      hitlCard.classList.add("hidden");
     } else {
       hitl.classList.add("hidden");
+      hitlCard.classList.add("hidden");
     }
 
     const supPanel = document.getElementById("supervisorPanel");
@@ -378,11 +410,53 @@
     document.getElementById("rightWingContainer").innerHTML = right.length
       ? right.map(i => `<div class="spec-item"><div class="mut">${esc(i.source_channel || "Fuente")} · ${esc(i.related_topic || "General")}</div><p style="margin:5px 0 0">“${esc(i.excerpt)}”</p></div>`).join("")
       : `<div class="mut">Sin evidencias recuperadas en este eje.</div>`;
-          const iframe = document.getElementById("reportFrame");
+    const iframe = document.getElementById("reportFrame");
     if (r.report_html_content) {
+      iframe.removeAttribute("src");
       iframe.srcdoc = r.report_html_content;
     } else if (r.report_html_path) {
+      iframe.removeAttribute("srcdoc");
       iframe.src = `${API_BASE}/api/reporte-html?path=${encodeURIComponent(r.report_html_path)}`;
+    } else {
+      iframe.removeAttribute("src");
+      iframe.srcdoc = `<p style="font-family:system-ui;padding:24px;color:#666">El reporte oficial se generará cuando el auditor apruebe la revisión HITL.</p>`;
+    }
+  }
+
+  async function enviarDecisionHitl(decision) {
+    if (!lastResult || !lastResult.video_path) return;
+    const status = document.getElementById("statusArea");
+    const btnA = document.getElementById("btnHitlApprove");
+    const btnR = document.getElementById("btnHitlReject");
+    btnA.disabled = true;
+    btnR.disabled = true;
+    try {
+      const reviewer = (document.getElementById("hitlReviewer").value || "").trim() || "Auditor Forense Institucional";
+      const comment = (document.getElementById("hitlComment").value || "").trim();
+      const res = await fetch(`${API_BASE}/api/hitl/decision`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          video_path: lastResult.video_path,
+          decision,
+          reviewer,
+          comment,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "No se pudo registrar la decisión HITL.");
+      lastResult = { ...lastResult, ...data };
+      renderizarResultados(lastResult);
+      if (decision === "APPROVED") {
+        status.innerHTML = `<div class="ok-box">✅ Auditoría aprobada por <strong>${esc(data.hitl_reviewer)}</strong>. Reporte oficial emitido.</div>`;
+      } else {
+        status.innerHTML = `<div class="bad-box">⛔ Auditoría rechazada por <strong>${esc(data.hitl_reviewer)}</strong>.</div>`;
+      }
+    } catch (err) {
+      status.innerHTML = `<div class="bad-box">❌ Error al registrar decisión HITL: ${esc(err.message)}</div>`;
+    } finally {
+      btnA.disabled = false;
+      btnR.disabled = false;
     }
   }
 

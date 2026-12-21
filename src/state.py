@@ -64,5 +64,6 @@ class SpeechAnalysisState(TypedDict, total=False):
     hitl_status: str
     hitl_checkpoint: str
     hitl_reviewer: str
+    hitl_pending_mode: bool
 
     

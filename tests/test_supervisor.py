@@ -288,6 +288,21 @@ class SupervisorArchitectureTest(unittest.TestCase):
         self.assertIn("Supervisor + Human-in-the-Loop (HITL)", html_content)
         self.assertIn("Control Perimetral Human-in-the-Loop (HITL)", html_content)
 
+    def test_supervisor_hitl_pending_pauses_before_report(self):
+        """En hitl_pending_mode=True el Supervisor pausa en PENDING sin generar reporte."""
+        base_state = _build_base_state()
+        base_state["working_dir"] = "results/_prueba_supervisor_hitl_pending"
+        base_state["architecture"] = "supervisor-hitl"
+        base_state["hitl_pending_mode"] = True
+
+        final_state = analyze_with_supervisor(base_state, verbose=False, hitl=True)
+
+        self.assertFalse(final_state.get("hitl_approved"))
+        self.assertEqual(final_state.get("hitl_status"), "PENDING")
+        self.assertEqual(final_state.get("hitl_checkpoint"), "pre_report_approval")
+        self.assertIsNone(final_state.get("report"))
+        self.assertIn("verdict", final_state)
+
     def test_clean_architecture_dependency_rule(self):
         """Valida mediante AST la regla de dependencia de Clean Architecture entre capas."""
 

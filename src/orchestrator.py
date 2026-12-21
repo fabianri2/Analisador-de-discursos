@@ -140,6 +140,7 @@ def analyze_video_pipeline(video_path: str, config: Dict, output_dir: str = "res
         "config": config,
         "architecture": architecture,
         "speech_year": speech_year if speech_year is not None else configured_year,
+        "hitl_pending_mode": bool(config.get("hitl_pending_mode")) if isinstance(config, dict) else False,
         "logs": [],
         "errors": [],
     }

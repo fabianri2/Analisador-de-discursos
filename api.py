@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import logging
+from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 from typing import List, Optional
@@ -103,6 +105,56 @@ def analizar_discurso(payload: AnalyzeSpeechPayload):
         final_year = payload.speech_year if payload.speech_year is not None else detected_year
         modo = AlgorithmMode.ML if payload.algorithm_mode.lower() == "ml" else AlgorithmMode.HEURISTIC
 
+        if payload.architecture == "supervisor-hitl":
+            from src.config import cargar_config
+            from src.orchestrator import analyze_video_pipeline
+
+            cfg = deepcopy(cargar_config(None))
+            judge_cfg = cfg.setdefault("judge", {})
+            if modo == AlgorithmMode.HEURISTIC:
+                judge_cfg["trained_model_path"] = None
+            cfg["hitl_pending_mode"] = True
+            cfg.setdefault("audit", {})["speech_year"] = int(final_year)
+
+            raw_state = analyze_video_pipeline(
+                video_path=target_path,
+                config=cfg,
+                output_dir=payload.output_dir,
+                speaker=detected_speaker,
+                verbose=False,
+                architecture="supervisor-hitl",
+                speech_year=int(final_year),
+            )
+            pending_file = _pending_file_for(target_path, payload.output_dir)
+            pending_file.parent.mkdir(parents=True, exist_ok=True)
+            pending_file.write_text(
+                json.dumps(dict(raw_state), ensure_ascii=False, indent=2, default=str),
+                encoding="utf-8",
+            )
+            return {
+                "architecture": "supervisor-hitl",
+                "video_path": raw_state.get("video", target_path),
+                "speaker": raw_state.get("speaker") or detected_speaker or "Desconocido",
+                "resolved_year": int(final_year),
+                "verdict": raw_state.get("verdict") or {},
+                "supervisor_metrics": raw_state.get("supervisor_metrics"),
+                "supervisor_trace": list(raw_state.get("supervisor_trace") or []),
+                "left_wing_evidence": list(raw_state.get("left_wing_evidence") or []),
+                "right_wing_evidence": list(raw_state.get("right_wing_evidence") or []),
+                "omitted_topics": list(raw_state.get("omitted_topics") or []),
+                "sector_audit_cards": list(raw_state.get("sector_audit_cards") or []),
+                "hitl_approved": False,
+                "hitl_status": raw_state.get("hitl_status") or "PENDING",
+                "hitl_checkpoint": raw_state.get("hitl_checkpoint") or "pre_report_approval",
+                "hitl_reviewer": None,
+                "report_html_path": None,
+                "report_json_path": None,
+                "report_html_content": "",
+                "report_json_data": {},
+                "logs": list(raw_state.get("logs") or []),
+                "errors": list(raw_state.get("errors") or []),
+            }
+
         request = AnalysisRequest(
             video_path=target_path,
             speaker=detected_speaker,
@@ -123,53 +175,92 @@ def analizar_discurso(payload: AnalyzeSpeechPayload):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+def _pending_file_for(video_path: str, output_dir: str = "results") -> Path:
+    stem = Path(video_path).stem
+    if not stem or stem in (".", "..") or "/" in stem or "\\" in stem:
+        raise HTTPException(status_code=400, detail="Ruta de video inválida para HITL.")
+    base_dir = Path(output_dir).resolve()
+    target = (base_dir / stem / "hitl_pending.json").resolve()
+    if base_dir not in target.parents:
+        raise HTTPException(status_code=400, detail="Ruta de checkpoint HITL fuera del directorio permitido.")
+    return target
+
+
 class HitlDecisionPayload(BaseModel):
     video_path: str
     decision: str = "APPROVED"
     reviewer: str = "Auditor Forense"
     comment: str = ""
+    output_dir: str = "results"
 
 
 @app.post("/api/hitl/decision")
 def resolver_hitl(payload: HitlDecisionPayload):
-    stem = Path(payload.video_path).stem
-    pending_file = Path("results") / stem / "hitl_pending.json"
+    pending_file = _pending_file_for(payload.video_path, payload.output_dir)
     if not pending_file.exists():
         raise HTTPException(status_code=404, detail="No hay una revisión HITL pendiente para este discurso.")
-    import json
     state = json.loads(pending_file.read_text(encoding="utf-8"))
     decision = payload.decision.upper()
     if decision not in ("APPROVED", "REJECTED"):
         raise HTTPException(status_code=400, detail="La decisión HITL debe ser 'APPROVED' o 'REJECTED'.")
-    state["hitl_reviewer"] = payload.reviewer.strip() or "Auditor Forense"
+    reviewer = payload.reviewer.strip() or "Auditor Forense"
+    comment = payload.comment.strip()
+    state["hitl_reviewer"] = reviewer
     state["hitl_status"] = decision
     state["hitl_approved"] = decision == "APPROVED"
+    state.setdefault("logs", []).append(
+        f"[HITL] Decisión humana '{decision}' registrada por '{reviewer}'"
+        + (f" ({comment})" if comment else "")
+    )
     if decision == "REJECTED":
         pending_file.unlink(missing_ok=True)
         return {
             "architecture": "supervisor-hitl",
+            "video_path": state.get("video", payload.video_path),
+            "speaker": state.get("speaker") or "Desconocido",
+            "resolved_year": state.get("speech_year"),
             "hitl_approved": False,
             "hitl_status": "REJECTED",
-            "hitl_reviewer": state["hitl_reviewer"],
+            "hitl_checkpoint": state.get("hitl_checkpoint") or "pre_report_approval",
+            "hitl_reviewer": reviewer,
             "verdict": state.get("verdict") or {},
-            "errors": [f"Auditoría rechazada por {state['hitl_reviewer']}: {payload.comment or 'Sin observaciones'}"],
+            "sector_audit_cards": state.get("sector_audit_cards") or [],
+            "left_wing_evidence": state.get("left_wing_evidence") or [],
+            "right_wing_evidence": state.get("right_wing_evidence") or [],
+            "omitted_topics": state.get("omitted_topics") or [],
+            "supervisor_metrics": state.get("supervisor_metrics"),
+            "supervisor_trace": state.get("supervisor_trace") or [],
+            "errors": [f"Auditoría rechazada por {reviewer}: {comment or 'Sin observaciones'}"],
         }
     from src.agentes.report_agent import report_generator_agent
     rep = report_generator_agent(state)
     state.update(rep)
     pending_file.unlink(missing_ok=True)
+    html_path = (state.get("report") or {}).get("html")
+    json_path = (state.get("report") or {}).get("json")
+    html_content = Path(html_path).read_text(encoding="utf-8") if html_path and Path(html_path).exists() else ""
+    json_data = json.loads(Path(json_path).read_text(encoding="utf-8")) if json_path and Path(json_path).exists() else {}
     return {
         "architecture": "supervisor-hitl",
+        "video_path": state.get("video", payload.video_path),
+        "speaker": state.get("speaker") or "Desconocido",
+        "resolved_year": state.get("speech_year"),
         "hitl_approved": True,
         "hitl_status": "APPROVED",
-        "hitl_reviewer": state["hitl_reviewer"],
+        "hitl_reviewer": reviewer,
         "hitl_checkpoint": "pre_report_approval",
         "verdict": state.get("verdict") or {},
-        "report_html_path": (state.get("report") or {}).get("html"),
-        "report_json_path": (state.get("report") or {}).get("json"),
+        "report_html_path": html_path,
+        "report_json_path": json_path,
+        "report_html_content": html_content,
+        "report_json_data": json_data,
         "sector_audit_cards": state.get("sector_audit_cards") or [],
+        "left_wing_evidence": state.get("left_wing_evidence") or [],
+        "right_wing_evidence": state.get("right_wing_evidence") or [],
+        "omitted_topics": state.get("omitted_topics") or [],
         "supervisor_metrics": state.get("supervisor_metrics"),
         "supervisor_trace": state.get("supervisor_trace") or [],
+        "errors": list(state.get("errors") or []),
     }
 
 
